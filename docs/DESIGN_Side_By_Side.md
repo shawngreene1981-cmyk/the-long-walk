@@ -123,3 +123,83 @@ chain. Nothing in `index.html` or `data/` is touched on this branch.
 check first — it is independent of the layout and it can be proven on today's page —
 then the two-column layout behind a width query, then the frames again, built beside
 these mockups.
+
+## 5. WHAT WAS BUILT, AND TWO FAULTS FOUND WHILE BUILDING IT
+
+Added 2026-11-29, after the founder ruled the 760 px map and the compacted chips.
+
+### The layout, as built
+
+58/42 above 1,100 px, the hud spanning both columns so the scrubber — and with it the
+tick strip, the lanes and the story — keeps its full width. The map is **760 px** by
+ruling, the panel the same, and only the panel's rows scroll. Below 1,100 px the three
+are a plain column in the published order; the phone is untouched and still takes
+`min(58vh, 380px)` for the map.
+
+### Six rows, and what it took
+
+The ruled height alone did not give six rows: at 760 px the panel showed **four**. The
+six moment buttons were taking **161 px of a 450 px column**, wrapping onto four lines.
+
+**A single row of chips was measured and rejected.** In a 415 px chip box, six buttons
+fit on one line only if every label is **under five characters**. Scrolling that row
+sideways would put two or three of the six moments behind a swipe, and the test the
+ruling set was that all six stay one click away. A dropdown fails the same test — it
+costs a click to open before the click that chooses.
+
+**What was built instead:** each chip's date is its own span and the title has a short
+form, both dropped into the narrow column by CSS alone. The short labels are a `short`
+field in the moment data, never a string typed into the page — the rule story mode's
+step-4 labels already follow. All six stay visible, on two lines, 42 px instead of 161.
+
+| moment | rows that fit | room left under the sixth |
+|---|---|---|
+| the crucifixion | 6 of 9 | **+14 px** — the binding case |
+| the Lapita reach | 6 of 9 | +51 px |
+| the Great Pyramid | 7 of 9 | +119 px |
+| the Younger Dryas, the collapse, Long Count zero | 8 of 9 | +105 to +137 px |
+
+Identical at 1280, 1400 and 1920: the page is capped at about 1,132 px. **Fourteen
+pixels is a thin margin**, and m16 is what holds it — a longer row anywhere in the
+crucifixion's nine regions takes the sixth row back, and the check will say so.
+
+### Fault one, in the page: a stale re-assert drags the map back
+
+A flight sets a timer 1.6 s out to re-assert itself. That timer was not cancelled when
+a new flight began, so **a reader who clicked a second Meanwhile row within 1.6 seconds
+was pulled back to the first**: the old timer woke, found its own place off screen
+*because a newer flight was in progress*, and flew home. Found on the live page while
+measuring flights about 1.3 s apart — the fourth never arrived, while the browser was
+drawing a healthy 25 frames a second. **This is the likeliest cause of the "one run in
+two" flakiness that has been blamed on three other things, this document included.**
+The timer is now held and cleared when a new flight starts, and **m17** holds it.
+
+### Fault two, in the harness: the browser stops animating
+
+**And a correction.** `sbs/shot_built.py` carried a note blaming `captureBeyondViewport`
+for "the click doing nothing", and said the capture left something behind that survived
+a reload. **Both claims were wrong, and the reorder that appeared to fix it only moved
+the flight earlier, before the real fault.** The click always fired.
+
+What actually stops is the browser's supply of animation frames. Headless Edge's
+compositor dies partway through a run and `requestAnimationFrame` drops to about one
+tick in six seconds, for the whole browser and permanently. Leaflet's `flyTo` **is** a
+`requestAnimationFrame` loop, so every flight after that silently does nothing.
+
+```
+ten Oceania flights, no screenshots   dies at flight 4, 6 and 8 in three browsers
+           with --disable-gpu         thirty flights, every one 490-569 ms
+frames after each big screenshot      44/s -> 33/s -> 25/s -> none, dead
+with --force-device-scale-factor=2    eleven flights become six, then dead
+reloading the page                    does NOT revive it. Only a new browser does.
+```
+
+`--disable-gpu` is now on all 21 scripts that launch a browser, with the numbers in
+`shoot.py`. The flight checks **count frames**, so a starved harness can no longer be
+reported as a broken page: m11, m17 and L27 each say so in their own words. Flights are
+measured before any screenshot, and in `shot_live.py` in a browser of their own with
+none of the photography flags.
+
+**It is not solved on a loaded machine.** With other browsers running, the frame rate at
+the start of a live run fell from 63 a second to 7. The live L27 must be run on a quiet
+machine, and it reports the frame counts when it cannot be trusted.

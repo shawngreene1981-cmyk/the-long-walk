@@ -17,6 +17,7 @@
   {
    "key": "30ce",
    "title": "The crucifixion",
+   "short": "Crucifixion",
    "year": 30,
    "shown": "c. 30–33 CE",
    "window": 150,
@@ -176,6 +177,7 @@
   {
    "key": "yd",
    "title": "The Younger Dryas begins",
+   "short": "Younger Dryas",
    "year": -10900,
    "shown": "c. 10,900 BCE",
    "window": 1000,
@@ -215,6 +217,7 @@
   {
    "key": "pyramid",
    "title": "The Great Pyramid",
+   "short": "Great Pyramid",
    "year": -2560,
    "shown": "c. 2560 BCE",
    "window": 150,
@@ -271,6 +274,7 @@
   {
    "key": "collapse",
    "title": "The Bronze Age collapse",
+   "short": "Bronze Age collapse",
    "year": -1177,
    "shown": "c. 1177 BCE",
    "window": 125,
@@ -306,6 +310,7 @@
   {
    "key": "lczero",
    "title": "Long Count zero and the Kali Yuga",
+   "short": "Long Count zero",
    "year": -3110,
    "shown": "3114 / 3102 BCE",
    "window": 150,
@@ -336,6 +341,7 @@
   {
    "key": "lapita",
    "title": "The Lapita reach the open Pacific",
+   "short": "Lapita",
    "year": -1000,
    "shown": "c. 1000 BCE",
    "window": 150,
