@@ -9,6 +9,33 @@ Last reviewed 2026-11-26.
 
 ---
 
+## PUBLISHED AGAIN — 2026-11-29, SIDE BY SIDE AND THE 760 px MAP
+
+**Founder-ruled**, on the frames. The Meanwhile panel sits beside the map on desktop,
+the map is 760 px, and six of the nine regions are readable before scrolling. Live at
+https://shawngreene1981-cmyk.github.io/the-long-walk/
+
+| | |
+|---|---|
+| merge commit | **`42c1a28`** — `--no-ff`, parents `fc616ca` and `1bb7c2b` |
+| rollback point | **`fc616ca`**, the tip of `main` before this merge |
+| published `index.html` | sha256 `0e9c3548dea8d226…`, 1,380,989 bytes on disk |
+| hash check | committed blob and live page **identical**, about 40 seconds after the push |
+| checks at the gate | **181** — 98 desktop, 22 phone, 40 story, 21 moment |
+| live checks | **28, all passed**, including **L27: 11 of 11 flights arrived, 2 Pacific, the slowest in 500 ms** |
+
+**L27 is why this publication is worth recording twice.** Run against the OLD page
+minutes before the merge, with the browser drawing 125–247 frames a flight, five of the
+eleven took **2.1 to 4.1 seconds**. Against the new page the same eleven took **368–500
+ms**. The difference is one line: the flight's 1.6-second re-assert is now cancelled
+when a new flight starts, so a second Meanwhile row clicked within that window no longer
+drags the reader back to the first.
+
+**The branch rule returned with this push.** `side-by-side` is the working branch and
+nothing is pushed without a new ruling.
+
+---
+
 ## PUBLISHED AGAIN — 2026-11-27, STORY MODE
 
 **Founder-ruled.** The guided sequence leads and the panel is Explore. Live at
