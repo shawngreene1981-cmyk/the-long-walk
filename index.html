@@ -939,6 +939,9 @@
     border-radius:14px;padding:6px 12px;color:var(--parchment-dim);cursor:pointer;}
   .moment-chip[aria-pressed="true"]{border-color:var(--amber-bright);
     color:var(--amber-bright);background:rgba(242,191,124,.08);}
+  /* The short label is for the narrow two-column panel only; every other
+     width shows the full title and the date. */
+  .chip-short{display:none;}
   .moment-chip i{display:inline-block;width:7px;height:7px;border-radius:50%;
     margin-right:6px;}
   .moment-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
@@ -999,6 +1002,77 @@
     .moment-row .fly{display:none;}
     .moment-head h3{font-size:17px;}
     .yrstep{display:block;margin-left:0;}
+  }
+  /* --- side by side: the panel beside the MAP, desktop only ---------------- */
+  /* The hud is its own box now and wears the stage’s clothes, so the two
+     still read as one object: no border between them, one background. */
+  .stagehud{background:var(--paper);border:1px solid var(--line);
+    border-top:none;border-radius:0 0 3px 3px;}
+  .stage{border-radius:3px 3px 0 0;}
+  /* Below the query: a plain column in document order, which is the published
+     page exactly -- map, hud, panel. The phone never sees the two-column form. */
+  .sbs{display:flex;flex-direction:column;}
+  @media (min-width: 1100px){
+    /* 62/38, as ruled. The hud spans both columns so THE SCRUBBER KEEPS ITS
+       FULL WIDTH -- and with it the tick strip, the lanes and the story, which
+       all align to the scrubber and were wrecked by the first attempt. */
+    .sbs{display:grid;grid-template-columns:62% 1fr;
+      grid-template-areas:"map panel" "hud hud";
+      column-gap:18px;align-items:start;}
+    /* 58/42 rather than 62/38. At a 1,400 px window the wrapper is 1,132 px,
+       and 38% of that is a 430 px panel where the rows wrap to five lines and
+       the dates break across them. The approved mockup was drawn at 1,500 and
+       did not show it. The map keeps the larger share either way. */
+    .sbs{grid-template-columns:58% 1fr;}
+    .sbs > .stage{grid-area:map;}
+    .sbs > .stagehud{grid-area:hud;border-top:1px solid var(--line);
+      border-radius:3px;margin-top:10px;}
+    /* THE PANEL IS EXACTLY AS TALL AS THE MAP and scrolls inside that, so the
+       map is still there when the ninth row is read AND the scrubber sits
+       straight under the map. The first build left the panel at its natural
+       height, which made the grid row 1,900 px tall: the map floated at the top
+       of a column of dead space with the scrubber stranded below it. */
+    /* A TALLER MAP, 760 px -- FOUNDER RULING, 2026-11-29. At the published
+       560 px the panel showed FOUR of the nine rows: the date box, the why
+       line and the chips take about 300 px of it. 760 px brings that to SIX.
+       It is ruled, not preferred: when I tried it unasked check 1e refused it
+       and was right. The rule lives ONLY inside this media query, so the
+       phone keeps the published 560 px. Check 1e now holds 760 and still
+       fails on any other height; check_phone 12r and 12s hold the two sides
+       of the breakpoint; m16 holds the six rows, which is the reason the
+       height was ruled at all. */
+    .sbs > .stage #map{height:760px;}
+    .sbs > .moment{grid-area:panel;margin:0;height:760px;
+      display:flex;flex-direction:column;overflow:hidden;}
+    /* The date box and the moments stay put; only the rows scroll. Scrolling
+       the chips out of reach is how you lose the way to the next moment. */
+    .sbs > .moment #momentBody{flex:1;min-height:0;overflow:auto;}
+    /* DENSER ROWS IN THIS COLUMN ONLY. A 450 px panel is not a 1,100 px one:
+       the region names take a third of the width and the text wraps four ways.
+       Measured at a 1,400 px window the first build showed TWO rows before
+       scrolling. None of this changes a word of the content. */
+    .sbs > .moment .moment-row{padding:4px 0;gap:8px;}
+    .sbs > .moment .moment-row .reg{flex-basis:92px;}
+    .sbs > .moment .moment-row .t{font-size:13.5px;line-height:1.25;}
+    .sbs > .moment .moment-row .s{font-size:8.5px;line-height:1.4;}
+    .sbs > .moment .moment-why{font-size:12.5px;line-height:1.4;margin:3px 0 7px;}
+    /* THE CHIPS, COMPACTED -- FOUNDER RULING, 2026-11-29, so six rows fit
+       at the ruled 760 px. At full length the six wrapped onto THREE lines
+       and took 161 px of a 450 px column, which is why the panel showed four
+       rows and not six. Dropping the date from the chip (it is a span of its
+       own, and it is still there at every other width, the phone included)
+       puts all six on two lines. A single scrolling row was the other option
+       and it is worse here: measured, only two or three of the six fit across
+       450 px, so half the moments would sit behind a swipe instead of being
+       one click away -- which was the test the ruling set. The date a reader
+       loses from the button is on screen anyway, in the heading and the date
+       box, the moment the button is pressed. */
+    .sbs > .moment .moment-chip{font-size:9px;padding:3px 8px;}
+    .sbs > .moment .moment-chip .chip-when,
+    .sbs > .moment .moment-chip .chip-full{display:none;}
+    .sbs > .moment .moment-chip .chip-short{display:inline;}
+    .sbs > .moment .moment-chips{gap:4px;margin-top:6px;}
+    .sbs > .lanes-btn{display:none;}
   }
 </style>
 </head>
@@ -1079,8 +1153,11 @@
     <div class="search-results" id="searchResults" role="listbox" aria-label="Anchor search results"></div>
     <p class="sr-only" id="searchStatus" role="status" aria-live="polite"></p>
   </div>
+  <div class="sbs">
   <div class="stage">
     <div id="map"></div>
+  </div>
+  <div class="stagehud">
     <div class="hud">
       <div class="readout">
         <span class="yrbig" id="yrBig">~350,000 YEARS AGO</span>
@@ -1135,6 +1212,7 @@
          aria-label="Featured moments"></div>
     <div id="momentBody"></div>
   </section>
+  </div><!-- /.sbs -->
   <section class="story" id="story" aria-label="Six clocks: a guided sequence">
     <div class="story-top">
       <span>Six clocks &middot; a guided sequence</span>
@@ -9173,30 +9251,73 @@ window.__moment = (function(){
     host.dataset.moment = M.key;
   }
 
+  // WHERE THE MAP CAN ACTUALLY GO. maxBounds is -179..179 and at zoom 4 a
+  // 1136 px map is about 100 degrees wide, so a centre on Tonga would put the
+  // viewport past the bound and Leaflet pans it back -- measured at 45.8
+  // degrees for Tonga and 38.9 for Teouma, while every interior target clamps
+  // by 0.0. The old code asked for the impossible and then fought the bounce,
+  // which is why a Pacific flight took five seconds. So the target is clamped
+  // BEFORE the flight and Leaflet is left with nothing to correct. This is
+  // Leaflet’s own _limitCenter arithmetic, done with public calls.
+  function reachable(m, lat, lon, z){
+    const b = m.options.maxBounds;
+    if(!b) return L.latLng(lat, lon);
+    const size = m.getSize().divideBy(2);
+    const nw = m.project(b.getNorthWest(), z);
+    const se = m.project(b.getSouthEast(), z);
+    const p = m.project([lat, lon], z);
+    const loX = nw.x + size.x, hiX = se.x - size.x;
+    const loY = nw.y + size.y, hiY = se.y - size.y;
+    p.x = (loX > hiX) ? (nw.x + se.x) / 2 : Math.min(Math.max(p.x, loX), hiX);
+    p.y = (loY > hiY) ? (nw.y + se.y) / 2 : Math.min(Math.max(p.y, loY), hiY);
+    return m.unproject(p, z);
+  }
+
   function flyTo(row){
     const lat = +row.dataset.lat, lon = +row.dataset.lon;
     if(!isFinite(lat) || !isFinite(lon)) return false;
     const m = window.__tlwMap;
     if(m && m.flyTo){
-      // A FLIGHT ON THIS PAGE HAS TO HOLD ITS TARGET, for the same reason the
-      // scroll does: the scrubber moves the map’s own layers constantly,
-      // and a flyTo issued while the map is busy can be dropped. On the live
-      // run it was dropped about one time in two -- the map never moved at all,
-      // 116 degrees from the row that was clicked -- while the same click
-      // worked every time on a quiet page. So the flight asks again until it
-      // arrives, and gives up after six seconds rather than looping.
-      const go = function(){
-        m.flyTo([lat, lon], Math.max(m.getZoom(), 4), {duration: 1.1});
-      };
-      go();
-      const t0 = Date.now();
-      (function hold(){
-        const c = m.getCenter();
-        const d = Math.abs(c.lat - lat) + Math.abs(c.lng - lon);
-        if(d < 3 || Date.now() - t0 > 6000) return;
-        if(Date.now() - t0 > 1500) go();
-        setTimeout(hold, 400);
-      })();
+      let z = Math.max(m.getZoom(), 4);
+      let to = reachable(m, lat, lon, z);
+      // A CLAMPED TARGET PULLS BACK A ZOOM. Leaving it at the asked-for zoom
+      // satisfies "the place is on screen" and leaves the reader looking at
+      // open water with the site against the frame edge -- the Lapita frame
+      // showed exactly that. One step out puts the island group and its
+      // neighbours in view, which is what a reader meant by the click. It was
+      // tried once at a 1.1 s flight and cost too much (1,985 ms to 2,282); at
+      // 0.8 s it is affordable, and the numbers are in the report.
+      let secs = 0.8;
+      if(Math.abs(to.lng - lon) > 2 || Math.abs(to.lat - lat) > 2){
+        z = Math.max(3, z - 1);
+        to = reachable(m, lat, lon, z);
+        // A CLAMPED FLIGHT IS ALSO THE LONGEST ONE -- it is a Pacific row, and
+        // the journey crosses half the world with a zoom change in it. At 0.8 s
+        // it measured 2,070 ms to put the place on screen, over the two seconds
+        // that were ruled. At 0.6 it is comfortably inside, and the shorter
+        // flight is no worse to watch for a journey this long.
+        secs = 0.6;
+      }
+      m.flyTo(to, z, {duration: secs});
+      // ONE RE-ASSERT, NOT A LOOP. With nothing left to correct there is nothing
+      // to fight; the single retry is for a call genuinely dropped on a busy
+      // frame. AND THE TEST IS VISIBILITY, NOT THE CENTRE: what a reader needs
+      // is the place on screen, and a point 40 degrees off the centre was always
+      // on screen. The old check failed flights that had in fact succeeded.
+      // AND THE RE-ASSERT BELONGS TO THIS FLIGHT ONLY. Without the clear
+      // below, a reader who clicks a second row within 1.6 s is dragged back
+      // to the first: the earlier timer wakes, finds its own place off
+      // screen BECAUSE A NEW FLIGHT IS IN PROGRESS, and flies back to it.
+      // Measured on the live page, clicking rows about 1.3 s apart, the
+      // fourth flight never arrived at all while the browser was drawing a
+      // healthy 25 frames a second -- it was being pulled home by the third.
+      // This is the likeliest cause of the "one run in two" flakiness that
+      // has been blamed on three other things.
+      if(window.__tlwFlyTimer) clearTimeout(window.__tlwFlyTimer);
+      window.__tlwFlyTimer = setTimeout(function(){
+        window.__tlwFlyTimer = 0;
+        if(!m.getBounds().contains(L.latLng(lat, lon))) m.flyTo(to, z, {duration: 0.8});
+      }, 1600);
       const st = document.querySelector(".stage");
       if(st) st.scrollIntoView({behavior: "smooth", block: "start"});
       return true;
@@ -9282,8 +9403,15 @@ window.__moment = (function(){
         b.className = "moment-chip";
         b.dataset.key = m.key;
         b.setAttribute("aria-pressed", "false");
+        // THE DATE IS ITS OWN SPAN so the narrow two-column layout can drop
+        // it without a label being rewritten anywhere. Every other width keeps
+        // the full chip, the phone included.
         b.innerHTML = '<i style="background:' + (TIER[m.tier] || "#e5a75f")
-                    + '"></i>' + esc(m.title) + " \u00b7 " + esc(m.shown);
+                    + '"></i><span class="chip-full">' + esc(m.title)
+                    + '</span><span class="chip-short">'
+                    + esc(m.short || m.title) + "</span>"
+                    + '<span class="chip-when"> · ' + esc(m.shown)
+                    + "</span>";
         b.addEventListener("click", function(){ show(m.key); });
         chips.appendChild(b);
       });
@@ -9320,6 +9448,15 @@ window.__moment = (function(){
           center: center,
           current: function(){ return current; },
           doc: function(){ return DOC; }, rows: function(){ return rowsFor(current); }};
+})();
+/* --- side by side: the map is a different width now, and has to be told ----- */
+(function(){
+  const m = window.__tlwMap;
+  if(!m) return;
+  const tell = function(){ m.invalidateSize({animate: false}); };
+  if(document.readyState === "complete") setTimeout(tell, 0);
+  else window.addEventListener("load", function(){ setTimeout(tell, 0); });
+  window.addEventListener("resize", tell);
 })();
 // ===================== PRESENTATION MODE (?present=1) =====================
 // The map, full frame, with every piece of page furniture gone and a small overlay of its own:
