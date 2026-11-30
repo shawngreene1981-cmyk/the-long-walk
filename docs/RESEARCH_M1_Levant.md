@@ -346,6 +346,57 @@ and check `n10` fails if a typed one comes back.
 
 ---
 
+## 8b. THE SECOND RULING OF 2026-11-30 — THE DOOR, AND THE PULSE
+
+### The door names what it shuts
+
+`c_exit_north` was **"Northern exit — the Nile corridor"**. It is not the river. Every
+window it has is a Green Sahara window — viable ~246,000–96,000 ya with final pulses at
+~78,000 and ~67,000 ya — and its own note already said *gated entirely by the Green
+Sahara*. The Nile never shuts; the desert on either side of it does.
+
+The old name is what made the map contradict itself in a way it took a sourcing pass to
+see: `r00` runs up that valley at 55,000–45,000 ya, ten thousand years after "the Nile
+corridor" had supposedly closed, and `eg13` Taramsa says people were there.
+
+**Renamed to "Northern exit — the Saharan gate", everywhere it is read:** the connector's
+label and note, the ERA entry that opens it at 246,000 ya, and `r00`'s note, which quotes
+the label. The connector's note keeps one sentence recording what it used to be called,
+because this map keeps its corrections on the page.
+
+**Check `n13`** fails if the phrase comes back for this door. It does **not** ban the
+words: `r89` is the Bronze Age Egypt–Nubia route and is correctly called the Nile
+corridor, and `eg14` sits on it. The check names the places the phrase is allowed —
+including the one retirement clause in the door's own note, matched exactly — and fails
+on any other.
+
+### Meltwater Pulse 1A — the figure kept, and sourced
+
+The pause said "roughly 16–20 metres in under 500 years" **with no citation at all**, and
+the new curve reads 1.3 m across that window. Founder-ruled: keep the figure, cite it,
+and say in one line why the curve does not show it.
+
+The honest version needed one thing more, and it is on the page: **the magnitude is
+itself contested.**
+
+| source | magnitude |
+|---|---|
+| Hanebuth *et al.* 2000, Sunda Shelf, doi:10.1126/science.288.5468.1033 | **~16 m** |
+| Bard *et al.* 1990, Barbados, doi:10.1038/346456a0 | **19 m** |
+| Deschamps *et al.* 2012, Tahitian corals, doi:10.1038/nature10902 | **14–18 m**, between 14,650 and 14,310 ya |
+| Liu *et al.* 2016, GIA-corrected reanalysis, *Nat. Geosci.* 9:130–134, doi:10.1038/ngeo2616 | **global mean 8.6–14.6 m** (95%) |
+
+The map keeps 16–20 m — the range the older site records support — names all four, and
+says plainly that the size is contested while the event is not.
+
+**And the curve's limit is stated rather than hidden:** Grant *et al.* 2012's record is
+smoothed with a 1 kyr Gaussian filter and its points here are centuries apart, so a rise
+of this size inside three or four hundred years is averaged away. Across 14,700–14,300 ya
+the curve rises about 1.3 m. A record built to resolve 150,000 years cannot resolve a
+pulse this short. **Check `n14`** holds the four DOIs, the kept figure, and that line.
+
+---
+
 ## 9. STILL OPEN
 
 - **`g07` Bir Tarfawi's 175,000 end** — settling it means the Bluszcz 1993 chapter, which
@@ -353,10 +404,6 @@ and check `n10` fails if a typed one comes back.
 - **Dederiyeh**, not researched.
 - **Sinai**, nothing dated found in two searches.
 - **Kebara's coordinate**, 3.3 km between `il10` and OpenStreetMap's cave entrance.
-- **MWP-1A**, where the page's 16–20 m pulse and this record's 1.3 m do not agree, for
-  the honest reason that a Red Sea record does not resolve it at that width.
-- **`c_exit_north`'s label**, which says "the Nile corridor" for a gate that is really
-  the Saharan interior.
 - **Beyer 2020's own land mask** as a moving coastline for 120–40 ka — already an approved
   source on this map, evaluated and not built.
 - **Grant *et al.* 2014** (doi:10.1038/ncomms6076), the same series over five glacial
