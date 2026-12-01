@@ -397,6 +397,153 @@ pulse this short. **Check `n14`** holds the four DOIs, the kept figure, and that
 
 ---
 
+## 8c. THE THIRD RULING OF 2026-11-30 — THE CARRIED RELIC, AND THE WATER
+
+### Qafzeh is an anchor now: `il16`
+
+32.6885 N, 35.3180 E, drawn at **92,000 ya**, tier **solid**. Coordinate from **Wikidata
+Q2121357** (CC0), the source this map already used for the Taş Tepeler anchors —
+OpenStreetMap has no Qafzeh Cave feature at all, and neither dating paper publishes a
+coordinate.
+
+**The date, by two methods the authors themselves reconcile.** TL on burnt flint from the
+burial layers: a mean of **92 ± 5 ka**, individual determinations from 82.4 ± 7.7 to
+109 ± 9.9 ka, no systematic change with depth (Valladas *et al.* 1988, *Nature*
+331:614–616, doi:10.1038/331614a0). ESR on tooth enamel — **from large mammals, not from
+the hominins** — in the same layers: **96 ± 13 ka** on early uranium uptake, **115 ± 15
+ka** on linear uptake (Schwarcz *et al.* 1988, *J. Hum. Evol.* 17:733–737,
+doi:10.1016/0047-2484(88)90063-2).
+
+**It is NOT marked contested, and that is a reading of the papers, not a preference.**
+The ruling said to mark it contested if the papers disagree. They do not: Schwarcz *et
+al.* write that "the EU estimate overlaps that obtained by TL analysis … while the LU
+estimate is only marginally larger at the 1σ level". That is not the Sodmein case, where
+two teams got incompatible answers, nor Ksar Akil, where they reached opposite
+conclusions. The full spread, **130,000–83,000**, is in the `dated` block, and the ESR
+linear figure is carried as an `alt` so nothing is hidden.
+
+**What the layers held:** seven adults and several juveniles in graves, almost all in
+layer XVII, one child (H.11) in layer XXII; **ten *Glycymeris insubrica* valves** from
+layers XXIV–XXI below them; and red ochre in quantity, most of it in layers XIX and XXI.
+
+### A new field: `finds` — the things in the dated layer that are not the date
+
+Founder-ruled for the Skhul beads, and used for Qafzeh's shells and ochre too. Each
+record carries `what`, `from`/`to`, `method`, **`caveat`** and `source` with a DOI.
+
+**The caveat field is not decoration.** At Skhul and at Qafzeh both, the perforations in
+the shells are **natural, not drilled**. The case for ornament rests on selection, wear
+and context — at Qafzeh, naturally holed valves are a minority of the beach population,
+four of the seven umbo-bearing valves have stringing notches, and three carry ochre. A
+game that scored these as manufactured beads would be scoring something nobody published,
+so the caveat is required by the patch and by check `d11`.
+
+| anchor | find | dated | how |
+|---|---|---|---|
+| `h04` Skhul | **two *Nassarius gibbosulus***, with *Acanthocardia*, *Laevicardium* and *Pecten* | 135,000–100,000 | **not directly dated**: elemental analysis of the sediment adhering to one shell places it in the layer that holds ten human fossils. Vanhaeren *et al.* 2006, *Science* 312:1785–1788, doi:10.1126/science.1128139 |
+| `il16` Qafzeh | **ten *Glycymeris insubrica* valves**, carried 35–40 km from the sea | 130,000–83,000 | not directly dated; layers XXIV–XXI. doi:10.1016/j.jhevol.2008.10.005 |
+| `il16` Qafzeh | **red ochre**, with grating traces, from outcrops 8–60 km away | 130,000–83,000 | not directly dated; the ~92 ka often quoted for "the Qafzeh ochre" is the TL mean for the layers, not a date on the pigment. Hovers *et al.* 2003, *Current Anthropology* 44:491–522, doi:10.1086/375869 |
+
+### Springs and permanent water — three found, cited, none added
+
+New anchors are an approved-set change, so these are **researched and held for a ruling**.
+
+| | dated | verdict |
+|---|---|---|
+| **The Jubbah palaeolake**, Nefud (Petraglia *et al.* 2012, *PLoS ONE* 7:e49840, doi:10.1371/journal.pone.0049840) | three excavated localities with **published coordinates of their own**: JQ-1 at 211 ± 16 / 95 ± 7 / 75 ± 5 ka; JKF-1's artefact-bearing Unit H at 87 ± 6 and 86 ± 11 ka; JSM-1 constrained "between ~140 ka and ~40 ka" | **recommended.** Inside the window and the extent, and the paper says in its own words that the occupations sat "along the Jubbah palaeolake-shores" |
+| **Kharga Oasis fossil-spring tufas**, Egypt (Smith *et al.* 2007, *J. Hum. Evol.* 52:690–701, doi:10.1016/j.jhevol.2007.01.004) | MSA at Mata'na Site G bracketed between tufa at **127.9 ± 1.3 ka** below and **103 ± 14 ka** above; Bulaq Wadi 3 capped at **114.4 ± 4.2 ka**; KH/MD-10 on tufa deposited after ~124 ka; Wadi Midauwara tufa ~133 ka with no artefacts | **candidate.** The abstract was read through an institutional page whose rendering of the Mata'na overlying figure was garbled — confirm 103 ± 14 against the paper first |
+| **Shishan Marsh 1**, Azraq, Jordan (Pokines *et al.* 2019, *Quat. Res.* 91:768–791, doi:10.1017/qua.2018.113) | **no number in the abstract** — "late middle Pleistocene", and the title says Late Lower Palaeolithic | **not for M1**: older than the window and no figure that could be shown. Kept because it is the clearest published spring-and-people case: the fauna "were drawn to the relatively lush oasis environment" and "were a dietary resource of the hominin groups exploiting the wetlands resources" |
+
+**Sinai: still nothing.** Three targeted searches across two passes, and no dated spring or
+permanent-water site inside 120,000–40,000 ya. Not an exhaustive review, and said as such.
+
+**Not read, and the obvious next one:** Dakhleh Oasis's spring-deposited sediments
+(Adelsberger & Smith 2010, *CATENA* 83:7–22, doi:10.1016/j.catena.2010.06.009).
+
+### And a possible coordinate error on an approved anchor, flagged and not acted on
+
+**`h01` Khall Amayshan 4 sits at 27.90 N, 40.90 E — 9 km from the published coordinate of
+Jebel Katefeh 1 at the *Jubbah* palaeolake** (27°55′18.64″ N, 40°48′18.14″ E), which is a
+different basin. Gazetteers put the dune Khall ʿAmayshān about **155 km west**, near
+27.908 N, 39.327 E. Groucutt *et al.* 2021 studied both basins, so the anchor may be drawn
+at Jubbah under Khall Amayshan's name.
+
+A gazetteer is not an excavation coordinate and `h01` is approved, so **nothing was
+changed.** It needs a coordinate from the paper and a ruling. Note that this does not
+disturb the Arabia-mask work: that measured the point the map actually draws.
+
+---
+
+## 8d. 2026-12-01 — THE COORDINATE THAT WAS 152 KM WRONG, AND JUBBAH
+
+### `h01` Khall Amayshan 4 moved, from the paper
+
+Flagged on 2026-11-30 as *possibly* wrong and deliberately not touched. It was wrong.
+**Groucutt *et al.* 2021's own Supplementary Information, section 1, states:**
+
+> "The site of Khall Amayshan (KAM) 4 was discovered in 2013 as part of the Palaeodeserts
+> Project. **It is located at 28.028 N, 39.352 E** in the western Nefud Desert, northern
+> Saudi Arabia."
+
+The map had it at **27.90 N, 40.90 E — 152 km east, on the Jubbah basin.** The anchor is
+now at the published coordinate, and the quotation is in its `dated.source` and its
+`coordSource`.
+
+**Where the coordinate was found, because it took four tries.** The main text, the
+Methods, the Extended Data captions and the Author Correction publish no coordinate for
+any site. PMC's own link to the Supplementary PDF serves a JavaScript interstitial; Europe
+PMC's supplementary-files endpoint returned 503. The file came from Springer's
+static-content host — 20.5 MB — and was text-extracted locally.
+
+**The error was found by sourcing something else.** Jubbah's published coordinates landed
+9 km from `h01`, which is what made the anchor's position a question at all.
+
+### The re-measure, done before anything was changed
+
+The founder ruling was explicit: re-measure what read `h01`'s point, and **say so before
+changing the mask again** if the redrawn mask no longer covers the true site.
+
+| | weight |
+|---|---|
+| **KAM 4, at its published 28.028 N, 39.352 E** | **1.000** |
+| 27.90, 40.90 — where the map used to draw it | 1.000 |
+| `h06` Jebel Qattar 1 | 1.000 |
+| `h07` Jebel Katefeh 1 | 1.000 |
+| Jebel Umm Sanman 1 | 1.000 |
+| `h02` Al Wusta | 0.690 |
+
+**The mask redrawn for the wrong point covers the right one too. No mask change was
+needed**, and none was made. The build gate now tests the true coordinate *and* the three
+Jubbah points *and* the old point — widened, not loosened — and check `d12` asserts the
+coordinate, that its source quotes it, and that `h01` is not sitting on top of `h06` or
+`h07`, which is the shape of the error that hid this.
+
+### Two new anchors on the Jubbah palaeolake
+
+| id | site | drawn at | dated | coordinate from |
+|---|---|---|---|---|
+| `h06` | **Jebel Qattar 1** | 211,000 | OSL **211 ± 16 ka** (28 artefacts, the oldest reliably dated occurrence in Arabia), **95 ± 7 ka**, **75 ± 5 ka** (114 Levallois artefacts) | the paper: "Jebel Qattar 1 (JQ-1) (28°00′53.20 N, 41°03′35.94 E)", confirmed by Groucutt's SI at 28.014552 N, 41.06033 E |
+| `h07` | **Jebel Katefeh 1** | 87,000 | OSL **87 ± 6** and **86 ± 11 ka** on Unit H, 1,222 artefacts; younger grains at 53 ± 6 ka | the paper: "Jebel Katefeh 1 (JKF-1) (27°55′18.64 N, 40°48′18.14 E)" |
+
+Petraglia *et al.* 2012, *PLoS ONE* 7:e49840, doi:10.1371/journal.pone.0049840. Both notes
+quote the lake–occupation link in the paper's own words. Neither site has hominin fossils,
+and the paper refuses to guess the species.
+
+**`JSM-1` Jebel Umm Sanman 1 is NOT anchored.** Its own burial ages span 140 ± 14 to
+42 ± 9 ka and the paper constrains it only to "between ~140 ka and ~40 ka" — a
+hundred-thousand-year window is not a date this map can draw at. Groucutt *et al.* 2021
+narrow it to a late MIS 5 occupation at about 75 ka, which would make it anchorable on a
+later ruling.
+
+### Kharga: pending, by ruling
+
+Not added. The figures come from an abstract read through an institutional page whose
+rendering of the Mata'na overlying tufa was garbled ("b C y tufa", "a, ge of 103 ± 14 ka").
+The publisher page is paywalled and PubMed refuses automated fetches. **It goes on when
+the full paper confirms the figure.** Shishan Marsh and Sinai stay out.
+
+---
+
 ## 9. STILL OPEN
 
 - **`g07` Bir Tarfawi's 175,000 end** — settling it means the Bluszcz 1993 chapter, which
@@ -404,6 +551,8 @@ pulse this short. **Check `n14`** holds the four DOIs, the kept figure, and that
 - **Dederiyeh**, not researched.
 - **Sinai**, nothing dated found in two searches.
 - **Kebara's coordinate**, 3.3 km between `il10` and OpenStreetMap's cave entrance.
+- **Kharga Oasis**, pending the full paper.
+- **Jebel Umm Sanman 1**, anchorable once Groucutt's ~75 ka reading is ruled on.
 - **Beyer 2020's own land mask** as a moving coastline for 120–40 ka — already an approved
   source on this map, evaluated and not built.
 - **Grant *et al.* 2014** (doi:10.1038/ncomms6076), the same series over five glacial

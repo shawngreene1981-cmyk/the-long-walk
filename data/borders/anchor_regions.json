@@ -1,9 +1,9 @@
 {
  "about": "The region each dated anchor belongs to, stated once per anchor instead of being decided by the order of the overlapping boxes in coverage.json. Written by geowork/borders/build_anchor_regions.py; the page reads it and refuses to draw a region lane for an anchor that is missing from it.",
  "rule": "Default: the first region in coverage.json whose boxes contain the anchor’s own coordinates -- which is what the page did before this file existed, so the change is reviewable rather than wholesale. Overrides below are the places the box edges get wrong, and an override may never name a region whose boxes do not contain the point.",
- "measured": "117 of 576 anchors sit in more than one region’s boxes, which is why this file exists.",
+ "measured": "117 of 579 anchors sit in more than one region’s boxes, which is why this file exists.",
  "multi": 117,
- "total": 576,
+ "total": 579,
  "generated_by": "geowork/borders/build_anchor_regions.py",
  "source": "data/borders/coverage.json for the boxes; the anchors’ own latitude and longitude for the point.",
  "overrides": [
@@ -599,6 +599,9 @@
   "il12": "North Africa and the Near East",
   "il13": "North Africa and the Near East",
   "il14": "North Africa and the Near East",
-  "il15": "North Africa and the Near East"
+  "il15": "North Africa and the Near East",
+  "il16": "North Africa and the Near East",
+  "h06": "North Africa and the Near East",
+  "h07": "North Africa and the Near East"
  }
 }
