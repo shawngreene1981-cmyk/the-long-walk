@@ -81,9 +81,25 @@ leaving the tiles where they are.
   because of a coordinate convention is not an evidence boundary, and would read as one.
 - **Risk:** low technically, wrong in spirit. Not recommended alone.
 
-### Option C — An eastern lobe: extend the world to about 200°E *(the real fix; ~3–5 days)* **← RECOMMENDED**
+### Option C — An eastern lobe: extend the world to **240°E** *(the real fix)* **← RULED, AND BUILT**
 
-Extend `maxBounds` east to roughly 200° (= 160°W) and make every layer paint that lobe.
+> **The number in this document was 200 and it was wrong. Founder-ruled 240 on 2026-12-01,
+> from the measurement below.** At zoom 4 on the 655 px side-by-side map half a viewport is
+> **28.78°**, so an east bound of 200 lets the *centre* reach only 171.22 — and the lobe
+> copies sit further east than that. Six of twelve anchors were still short at 200.
+>
+> | anchor | the flight aims at | needs the bound at |
+> |---|---|---|
+> | Wairau Bar | 174.06 | 202.8 |
+> | Kupe | 174.80 | 203.6 |
+> | Nukuleka | 184.91 | 213.7 |
+> | Tonga / Samoa | 187.90 | 216.7 |
+> | Beringia | 188.00 | 216.8 |
+> | **Raʻiatea** | **208.55** | **237.3** |
+>
+> **240 centres all twelve. 217 would centre eleven and leave Raʻiatea out.**
+
+Extend `maxBounds` east to 240° (= 120°W) and make every layer paint that lobe.
 
 **The relief costs nothing to produce.** The tiles for 180–200°E are the *same images* as
 −180 to −160°W. At zoom 5 the pyramid is 32 columns; the lobe is columns 32–35, which a
@@ -136,7 +152,15 @@ Done in this order, each step shippable on its own:
 Written now, before the code, in the manner the M1 pass used:
 
 - **x1** — every one of the twelve Pacific anchors can be centred: `reachable()` returns
-  the anchor's own longitude, not a clamped one. The table in §1 is the before.
+  the anchor's own longitude, not a clamped one. The table in §1 is the before. **Built;
+  seen to fail on all twelve, now passing on all twelve at 240.**
+- **x6, x7, x8** — written after the build, when the lobe broke the moment flights, and
+  seen to fail before the fix: a Pacific flight arrives inside two seconds with frames to
+  spare (the bar is the pre-lobe 17/27/12/18 at 336–524 ms); it does not pull back a zoom
+  it no longer needs; and a second click 0.7 s later still wins. **They live in their own
+  suite, `pacific/check_flights.py`, in a browser of their own**, because this project's
+  recorded compositor defect kills frame production partway through a long run and x3
+  reads eight canvases before them.
 - **x2** — the six antimeridian routes are drawn as one line each, and the line's own
   length is the short way: measured in degrees, `r127`'s last leg is about 8°, not 352°.
 - **x3** — **no layer is half-painted in the lobe.** For each canvas layer, read the
@@ -151,13 +175,13 @@ Written now, before the code, in the manner the M1 pass used:
 
 ### What I would want ruled before starting
 
-1. **200°E, or further?** 200 brings in Tonga, Samoa and the Cooks. Reaching Raʻiatea's
-   neighbours and Rapa Nui comfortably wants about 210. Every extra degree is more lobe
-   for every layer to paint. **My recommendation: 200.**
+1. ~~**200°E, or further?**~~ **RULED: 240°E**, from the measurement above. My recommended
+   200 was short by 37 degrees for Raʻiatea, because I sized it against a half-viewport I
+   had not measured on this layout.
 2. **Does the lobe show in the lanes and the moment panel too**, or only on the map?
-3. **Frames first, as always** — I would want to show the Pacific at three dates before
-   any of it is committed: the Lapita leap at 3,000 ya, Beringia at 20,000 ya, and the
-   last voyages at 900 ya.
+3. **Frames first, as always.** Done: eight before/after frames at 240 in
+   `Before-Us/_incoming/tlw_frames/`, with the 200 set archived beside them in
+   `at_200_superseded/`.
 
 ---
 

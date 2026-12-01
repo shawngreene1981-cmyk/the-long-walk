@@ -1640,6 +1640,27 @@ const PAUSES = [{"id":"mazama","label":"The Mazama eruption","from":7758,"to":76
 // NOT CARRIED: The file’s third column. Its variable line calls it "Sea level 2S error (m)"; the file’s own description calls columns A-C "fully-propagated chronological uncertainties"; and the values rise monotonically with age from 0.07 to 3.67, which is what a chronological uncertainty in kyr does. One label is wrong and this pass cannot say which, so the number is not put on the page.
 // Built by geowork/m1/build_sea.py. 791 points, 153,004 to 69 years ago.
 const SEA_SRC = {"source": "Grant, K.M., Rohling, E.J., Bar-Matthews, M., Ayalon, A., Medina-Elizalde, M., Bronk Ramsey, C., Satow, C. & Roberts, A.P. (2012). Rapid coupling between ice volume and polar temperature over the past 150,000 years. Nature 491:744-747. doi:10.1038/nature11593", "from": "NOAA/WDS Paleoclimatology study 13685, file grant2012rsl.txt: Grant, K.M. et al. (2013-01-28), Red Sea 150KYr Relative Sea Level Reconstruction. https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/grant2012/grant2012rsl.txt, accessed 2026-11-30.", "column": "Sea level smoothed with a 1 kyr moving Gaussian filter, the file’s fifth column. The unsmoothed column is carried alongside as the third number in each point so the choice can be reversed without another download.", "points": 791, "oldest": 153004, "longestGap": 5635};
+const LOBE_EAST = 240, LOBE_FROM = -140;
+// The width of one world in screen pixels at the current zoom. Everything that draws
+// a lobe copy shifts by this.
+function lobeW(m){ const b = m.getPixelWorldBounds(); return b ? b.getSize().x : 0; }
+// A longitude as the lobe sees it: west of LOBE_FROM, the lobe copy is the one a
+// reader can actually be shown, so that is where the map flies.
+function lobeLon(lon){ return lon < LOBE_FROM ? lon + 360 : lon; }
+// IS THE LOBE EVEN ON SCREEN? Measured, after the first version of this drew the
+// lobe copy of every field on every frame everywhere in the world and starved the
+// flights: check m11 went from 17-27 animation frames a flight to 1-2, and m17 to
+// zero. A reader looking at Europe is paying for a second Pacific they cannot see.
+function lobeOn(m){ return m.getBounds().getEast() > 179; }
+// IS A PLACE ON SCREEN? With two copies of the world the answer is yes if
+// EITHER copy is, and Leaflet’s own contains() does not wrap. A reader
+// centred on Nukuleka’s lobe copy at 184.91 was being told the anchor at
+// -175.09 was not visible - which made the flight re-assert fire for ever and
+// a Pacific row read as eight seconds and never arriving. Measured both ways:
+// with this, the same flight arrives in 265 ms on 15 animation frames.
+function onScreen(m, lat, lon){ const b = m.getBounds();
+  return b.contains(L.latLng(lat, lon)) || b.contains(L.latLng(lat, lon + 360))
+      || b.contains(L.latLng(lat, lon - 360)); }
 const SEA = [[153004,-88.43], [152625,-89.23], [152463,-90.27], [151921,-97.15], [151769,-98.19], [151219,-97.31], [151066,-96.69], [150497,-93.72], [150160,-92.44], [149775,-91.56], [149630,-91.14], [149413,-90.52], [149341,-90.34], [149197,-90.04], [149053,-89.8], [149052,-89.79], [148908,-89.57], [148845,-89.48], [148619,-89.19], [148475,-89.14], [148330,-89.26], [148186,-89.44], [148135,-89.49], [147897,-89.46], [147752,-89.26], [147627,-89.06], [147609,-89.03], [147608,-89.03], [147464,-88.83], [147319,-88.68], [147175,-88.54], [147102,-88.45], [146886,-88.06], [146609,-87.53], [146164,-87.67], [145793,-87.15], [145730,-86.96], [145441,-85.76], [144975,-85.71], [144719,-88.86], [144286,-93.5], [144259,-93.62], [143997,-94.11], [143543,-94.22], [143275,-93.97], [142723,-94.46], [142553,-94.87], [141831,-97.36], [141589,-96.12], [141502,-95.45], [141385,-94.31], [141323,-93.55], [141260,-92.64], [140978,-86.4], [140885,-83.51], [140760,-79.12], [140510,-70.04], [140385,-66.3], [139669,-71.37], [139661,-71.48], [139311,-73.07], [138954,-68.96], [138344,-77.28], [138238,-78.4], [137523,-77.27], [137027,-76.75], [136807,-76.25], [136104,-74.52], [136092,-74.49], [135835,-74.01], [135635,-74.2], [135205,-76.45], [135044,-76.87], [134776,-76.3], [134570,-75.05], [134346,-73.16], [134253,-72.23], [134132,-70.89], [133917,-68.2], [133779,-66.35], [133488,-62.48], [133463,-62.17], [133058,-57.27], [132988,-56.27], [132909,-54.91], [132672,-48.32], [132629,-46.61], [132198,-27.06], [132113,-24.37], [132040,-22.51], [131906,-20.01], [131883,-19.68], [131882,-19.67], [131724,-18.08], [131565,-17.38], [131407,-17.33], [131389,-17.35], [131249,-17.58], [131091,-17.7], [131027,-17.58], [130664,-13.34], [130302,-7.51], [130262,-7.07], [130121,-5.69], [129940,-3.72], [129578,2.01], [129216,4.07], [128853,2.02], [128491,4.56], [128129,9.19], [127948,10.13], [127767,10.04], [127405,7.51], [127042,3.0], [126680,-0.99], [126318,-1.71], [125956,-1.07], [125952,-1.07], [125594,-2.48], [125231,-5.54], [125090,-6.07], [124869,-5.95], [124745,-5.56], [124572,-4.89], [124507,-4.63], [124326,-3.92], [124228,-3.58], [124227,-3.58], [124145,-3.34], [124055,-3.18], [123883,-3.26], [123783,-3.62], [123710,-4.02], [123538,-5.27], [123420,-6.19], [123366,-6.58], [123365,-6.59], [123193,-7.69], [123020,-8.63], [122848,-9.59], [122762,-10.12], [122676,-10.68], [122504,-11.81], [122503,-11.82], [121986,-14.08], [121972,-14.12], [121641,-13.99], [121124,-9.3], [120779,-11.08], [120523,-12.88], [120262,-14.68], [119917,-17.79], [119399,-20.87], [119313,-21.46], [119054,-23.8], [118537,-28.45], [118433,-28.87], [118192,-29.0], [117675,-27.56], [117330,-28.51], [116813,-30.35], [116468,-33.26], [116111,-34.25], [115951,-34.27], [115865,-34.28], [115606,-34.22], [115175,-33.41], [115089,-33.57], [114744,-35.68], [114226,-36.22], [113882,-36.1], [113365,-34.67], [113364,-34.67], [113019,-37.16], [112520,-39.34], [112502,-39.38], [112416,-39.57], [112157,-40.01], [111640,-39.74], [111295,-41.45], [111251,-41.63], [110778,-44.49], [110433,-51.07], [109982,-55.99], [109682,-55.38], [109548,-54.28], [109260,-51.14], [109189,-50.34], [108978,-47.81], [108556,-39.27], [108274,-31.06], [107852,-23.76], [107570,-24.77], [107464,-25.31], [107148,-26.12], [106867,-27.7], [106444,-32.03], [106374,-32.6], [106163,-33.89], [105740,-36.4], [105459,-39.39], [105377,-40.12], [104520,-22.71], [103812,-33.99], [102751,-16.44], [102043,-35.92], [100982,-31.92], [100805,-33.59], [100608,-35.08], [100213,-36.49], [100117,-36.71], [99951,-37.13], [99556,-38.19], [99294,-38.68], [98899,-38.95], [98636,-39.11], [98242,-39.76], [98176,-39.93], [97979,-40.42], [97942,-40.5], [97585,-41.16], [97322,-42.08], [96928,-44.25], [96665,-45.84], [96271,-47.41], [96008,-47.19], [95978,-47.09], [95614,-45.51], [95548,-45.36], [95351,-45.49], [94956,-48.1], [94694,-50.29], [94299,-52.16], [94036,-52.38], [93642,-52.21], [93569,-52.26], [93379,-52.56], [92985,-53.67], [92919,-53.87], [92722,-54.48], [92328,-55.31], [92065,-55.13], [91671,-53.79], [91408,-53.08], [91149,-52.67], [91014,-52.56], [90751,-52.5], [90357,-53.19], [90291,-53.46], [90094,-54.48], [89823,-56.12], [89699,-56.98], [89437,-59.66], [89042,-65.98], [88779,-69.72], [88122,-71.67], [88057,-71.64], [87683,-72.02], [87477,-71.78], [87265,-70.56], [87065,-68.83], [86790,-66.31], [86378,-61.07], [86103,-55.25], [85554,-37.34], [85240,-36.04], [85004,-37.35], [84936,-37.71], [84867,-37.99], [84730,-38.23], [84386,-36.79], [84250,-36.0], [84249,-36.0], [83632,-37.78], [83631,-37.78], [83506,-38.38], [83014,-39.74], [83013,-39.74], [82464,-41.8], [82463,-41.8], [81915,-42.28], [81914,-42.28], [81365,-43.21], [81364,-43.22], [80816,-50.1], [80815,-50.11], [80267,-53.91], [80266,-53.92], [79717,-54.73], [79716,-54.73], [79305,-56.98], [79304,-56.99], [79035,-59.02], [78188,-51.83], [78186,-51.83], [77070,-53.11], [77068,-53.1], [76350,-49.76], [75952,-57.05], [75950,-57.08], [75670,-61.23], [74275,-71.12], [74273,-71.12], [74049,-71.01], [73156,-63.27], [73155,-63.27], [72038,-62.05], [72037,-62.04], [71748,-60.58], [70920,-74.01], [70919,-74.03], [70080,-81.37], [69930,-81.61], [69929,-81.61], [69477,-82.79], [69476,-82.8], [69081,-85.62], [68907,-87.3], [68906,-87.31], [68336,-94.32], [68335,-94.33], [67993,-96.85], [67992,-96.86], [67537,-96.94], [67536,-96.93], [67080,-92.64], [67079,-92.63], [66948,-91.62], [66797,-90.92], [66645,-90.67], [66623,-90.67], [66622,-90.67], [66494,-90.72], [66343,-90.94], [66191,-91.34], [66166,-91.43], [66165,-91.44], [66040,-92.03], [65888,-93.11], [65737,-94.51], [65708,-94.78], [65585,-95.94], [65434,-97.11], [65282,-97.89], [65253,-98.0], [65252,-98.0], [65131,-98.33], [64980,-98.61], [64828,-98.9], [64796,-98.98], [64795,-98.98], [64677,-99.28], [64525,-99.7], [64374,-99.99], [64339,-100.02], [64338,-100.02], [64222,-100.02], [64071,-99.77], [63919,-99.36], [63882,-99.25], [63881,-99.25], [63768,-98.95], [63617,-98.64], [63465,-98.45], [63425,-98.41], [63424,-98.4], [63314,-98.28], [63162,-97.97], [63011,-97.36], [62969,-97.12], [62968,-97.11], [62967,-97.11], [62859,-96.32], [62708,-94.91], [62556,-93.34], [62405,-91.82], [62397,-91.74], [62396,-91.73], [62254,-90.36], [62102,-88.7], [61940,-86.36], [61832,-84.47], [61530,-78.94], [61400,-77.05], [61399,-77.03], [61232,-75.11], [60938,-72.45], [60928,-72.37], [60927,-72.37], [60647,-70.27], [60573,-69.72], [60456,-68.86], [60455,-68.85], [60360,-68.13], [60102,-66.39], [60101,-66.39], [60076,-66.27], [59796,-65.93], [59519,-67.2], [59512,-67.24], [59511,-67.24], [59245,-68.26], [59040,-68.19], [59039,-68.19], [58975,-67.98], [58707,-66.28], [58568,-65.07], [58567,-65.06], [58443,-63.99], [58181,-62.45], [58096,-62.28], [58095,-62.28], [57922,-62.44], [57667,-63.44], [57477,-64.39], [57476,-64.4], [57414,-64.79], [57163,-67.22], [56915,-71.04], [56831,-72.42], [56830,-72.44], [56670,-74.73], [56428,-76.66], [56187,-76.59], [56184,-76.58], [56183,-76.57], [55949,-75.4], [55714,-74.03], [55538,-73.36], [55536,-73.35], [55480,-73.25], [55249,-73.36], [55052,-73.76], [55020,-73.8], [54891,-73.89], [54890,-73.89], [54793,-73.83], [54568,-73.37], [54344,-72.82], [54324,-72.78], [54123,-72.42], [54001,-72.21], [53903,-72.01], [53685,-71.26], [53597,-70.75], [53516,-70.12], [53469,-69.68], [53255,-66.82], [53193,-65.78], [53042,-63.15], [52830,-60.47], [52708,-60.04], [52620,-60.28], [52442,-61.86], [52419,-62.14], [52265,-64.18], [52089,-66.48], [52005,-67.44], [51914,-68.36], [51740,-69.75], [51729,-69.83], [51567,-70.77], [51395,-71.47], [51305,-71.72], [51224,-71.88], [51054,-72.11], [51023,-72.15], [50884,-72.35], [50622,-73.19], [50547,-73.56], [50541,-73.59], [50380,-74.53], [50221,-75.51], [50213,-75.56], [50047,-76.49], [49881,-77.18], [49739,-77.58], [49715,-77.63], [49551,-77.99], [49418,-78.36], [49386,-78.48], [49222,-79.3], [49058,-80.5], [48937,-81.59], [48894,-82.02], [48731,-83.78], [48616,-85.08], [48568,-85.62], [48405,-87.3], [48298,-88.14], [48095,-88.81], [47914,-88.47], [47892,-88.39], [47689,-87.51], [47486,-86.61], [47283,-85.5], [47157,-84.48], [47080,-83.68], [46877,-80.92], [46674,-77.76], [46470,-75.59], [46266,-75.14], [46062,-75.67], [46023,-75.78], [45858,-76.1], [45653,-76.02], [45447,-75.69], [45266,-75.61], [45242,-75.63], [45036,-76.14], [44829,-77.16], [44622,-78.24], [44414,-79.09], [44206,-79.88], [44132,-80.19], [43997,-80.79], [43787,-81.47], [43577,-81.24], [43375,-80.15], [43366,-80.09], [43154,-78.97], [42941,-79.02], [42728,-80.52], [42513,-82.58], [42298,-84.05], [42082,-84.3], [41865,-83.23], [41647,-81.33], [41428,-79.9], [41208,-80.01], [40986,-81.19], [40865,-81.83], [40764,-82.22], [40541,-82.57], [40317,-82.62], [40091,-82.87], [39865,-83.33], [39637,-83.64], [39408,-83.6], [39192,-83.38], [39178,-83.36], [38946,-83.42], [38714,-84.42], [38480,-86.32], [38245,-87.74], [38008,-87.09], [37770,-83.95], [37531,-79.22], [37291,-74.73], [37049,-72.31], [36806,-72.11], [36640,-72.52], [36561,-72.75], [36315,-73.48], [36067,-74.66], [35819,-76.58], [35568,-78.82], [35317,-81.17], [35063,-83.84], [34939,-85.11], [34809,-86.25], [34732,-86.77], [34654,-87.16], [34576,-87.4], [34497,-87.5], [34418,-87.45], [34338,-87.27], [34206,-86.75], [34178,-86.62], [34097,-86.21], [34078,-86.12], [33934,-85.43], [33851,-85.11], [33768,-84.86], [33685,-84.7], [33601,-84.62], [33564,-84.61], [33517,-84.61], [33433,-84.67], [33348,-84.78], [33262,-84.91], [33090,-85.13], [33003,-85.15], [32828,-84.94], [32794,-84.87], [32739,-84.72], [32651,-84.46], [32561,-84.2], [32472,-83.96], [32382,-83.77], [32291,-83.66], [32280,-83.66], [32200,-83.64], [32109,-83.7], [32017,-83.83], [31925,-84.03], [31832,-84.29], [31739,-84.62], [31657,-84.96], [31646,-85.02], [31552,-85.51], [31458,-86.12], [31363,-86.87], [31268,-87.76], [31242,-88.03], [31173,-88.77], [31077,-89.86], [30959,-91.24], [30955,-91.29], [30833,-92.65], [30741,-93.58], [30710,-93.88], [30546,-95.25], [30468,-95.83], [30414,-96.22], [30254,-97.44], [30195,-97.93], [29960,-100.36], [29665,-103.8], [29369,-105.52], [29073,-104.97], [28775,-103.93], [28476,-103.82], [28177,-104.07], [27876,-103.58], [27575,-102.35], [27273,-101.62], [26969,-101.98], [26055,-99.39], [23085,-115.74], [17450,-87.07], [13857,-75.01], [13154,-73.66], [12450,-75.4], [11650,-58.71], [10910,-34.29], [10850,-33.85], [10509,-34.04], [10050,-35.68], [9926,-34.83], [9631,-30.14], [9070,-20.98], [8851,-20.02], [8650,-19.02], [8645,-18.99], [8583,-18.66], [8522,-18.34], [8484,-18.15], [8460,-18.03], [8398,-17.73], [8374,-17.62], [8337,-17.46], [8275,-17.22], [8213,-17.0], [8208,-16.98], [8152,-16.81], [8097,-16.66], [8090,-16.64], [8028,-16.5], [7967,-16.37], [7931,-16.31], [7905,-16.26], [7904,-16.26], [7843,-16.15], [7821,-16.11], [7782,-16.04], [7720,-15.91], [7658,-15.76], [7655,-15.75], [7597,-15.57], [7544,-15.37], [7535,-15.33], [7473,-15.02], [7412,-14.64], [7379,-14.39], [7350,-14.16], [7250,-13.2], [7217,-12.83], [7150,-12.02], [7050,-10.71], [6950,-9.42], [6948,-9.4], [6808,-7.85], [6768,-7.5], [6667,-6.76], [6571,-6.29], [6525,-6.11], [6516,-6.08], [6440,-5.88], [6384,-5.78], [6287,-5.7], [6242,-5.69], [6185,-5.72], [6100,-5.82], [6032,-5.95], [5959,-6.15], [5930,-6.24], [5817,-6.63], [5777,-6.79], [5676,-7.22], [5675,-7.22], [5534,-7.86], [5523,-7.92], [5497,-8.03], [5421,-8.38], [5393,-8.51], [5268,-9.02], [5251,-9.08], [5166,-9.32], [5013,-9.45], [4968,-9.41], [4911,-9.29], [4827,-9.03], [4758,-8.74], [4685,-8.39], [4656,-8.24], [4543,-7.65], [4503,-7.43], [4478,-7.29], [4402,-6.87], [4401,-6.87], [4260,-6.05], [4248,-5.97], [4146,-5.32], [4119,-5.13], [3993,-4.24], [3977,-4.12], [3892,-3.51], [3836,-3.13], [3739,-2.54], [3694,-2.31], [3637,-2.06], [3553,-1.77], [3484,-1.61], [3461,-1.57], [3458,-1.57], [3382,-1.49], [3369,-1.48], [3278,-1.47], [3229,-1.47], [3186,-1.49], [3127,-1.51], [3095,-1.51], [3003,-1.51], [2974,-1.51], [2911,-1.47], [2872,-1.43], [2820,-1.36], [2728,-1.18], [2719,-1.16], [2637,-0.95], [2617,-0.89], [2545,-0.67], [2464,-0.4], [2453,-0.36], [2439,-0.3], [2362,-0.03], [2270,0.3], [2210,0.5], [2178,0.59], [2108,0.78], [2087,0.83], [1995,0.98], [1955,1.02], [1904,1.05], [1853,1.04], [1812,1.01], [1720,0.9], [1700,0.87], [1629,0.73], [1598,0.67], [1537,0.54], [1446,0.35], [1420,0.3], [1354,0.19], [1343,0.17], [1262,0.05], [1241,0.03], [1216,-0.0], [1171,-0.04], [1088,-0.1], [1079,-0.1], [986,-0.12], [833,-0.08], [808,-0.06], [732,-0.01], [579,0.15], [477,0.3], [324,0.56], [222,0.75], [69,1.05]];
 // THE MAP SAYS WHERE ITS EVIDENCE STOPS. Before the curve's oldest point there is no
 // sea-level data, and this returns null rather than a number. It used to extend the
@@ -1876,7 +1897,10 @@ const map = window.__tlwMap = L.map('map', {
   // The world must NOT repeat horizontally. With repeats on, the fog polygon
   // covers one copy and every neighbouring copy renders fully unmasked — which
   // is exactly why a second, uncovered North America was appearing.
-  maxBounds: [[-84,-179], [84,179]], maxBoundsViscosity: 1.0
+  // THE EASTERN LOBE, founder-ruled 2026-12-01: the world runs to 240 degrees east,
+  // which is the same ground as -180 to -160 W drawn a second time, so the Pacific
+  // is one ocean and its anchors can be centred. Ten of twelve could not be before.
+  maxBounds: [[-84,-179], [84,240]], maxBoundsViscosity: 1.0
 }).setView([10, 0], 2);
 // DEFAULT CAMERA STATE — deliberately the dumbest thing that works.
 // The map used to open at zoom 3 centred on [20,25], which is a framing choice:
@@ -2008,13 +2032,15 @@ if(RELIEF){
   tileLayerFor('tiles/relief/{z}/{x}/{y}.webp', {
     attribution: 'Relief: ETOPO 2022, NOAA NCEI (CC0 1.0)',
     maxZoom:8, minZoom:2, maxNativeZoom:5, keepBuffer:4,
-    noWrap: true, bounds: [[-84,-179],[84,179]], seaFrom: SEA_FROM.relief
+    // noWrap OFF so Leaflet wraps x itself and serves the lobe from the tiles already
+    // on disk; bounds, not noWrap, is what stops the world repeating for ever.
+    noWrap: false, bounds: [[-84,-179],[84,240]], seaFrom: SEA_FROM.relief
   }).addTo(map);
 } else {
 tileLayerFor('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom:8, minZoom:2,
-  noWrap: true, bounds: [[-84,-179],[84,179]], seaFrom: SEA_FROM.osm, cssFilter: OSM_FILTER
+  noWrap: false, bounds: [[-84,-179],[84,240]], seaFrom: SEA_FROM.osm, cssFilter: OSM_FILTER
 }).addTo(map);
 }
 
@@ -2443,7 +2469,7 @@ function loadCoasts(){
       FLOOD.tileSet = new Set();
       Object.keys(manifest.tiles).forEach(z => manifest.tiles[z].forEach(xy => FLOOD.tileSet.add(z + '/' + xy)));
       if(!FLOOD.layer) FLOOD.layer = new FloodLayer({pane:'shelfPane', tileSize:256, minZoom:2, maxZoom:8, maxNativeZoom:5,
-        noWrap:true, bounds:[[-85, -180], [85, 180]], updateWhenZooming:false, keepBuffer:2, className:'flood-layer'});
+        noWrap:false, bounds:[[-85, -180], [85, 240]], updateWhenZooming:false, keepBuffer:2, className:'flood-layer'});
       // The fill lives under the overlay canvas, so it is found by the click, not hit by it. A
       // click that no route, marker or ice sheet took, landing on ground drawn as exposed shelf,
       // opens that place's popup: a named shelf's by box, a generic one elsewhere.
@@ -2501,7 +2527,7 @@ const TIER_LABEL = {solid:'WELL-SUPPORTED', contested:'CONTESTED / DISPUTED', no
 // scholarship still produces very different numbers by different methods \u2014 Middle Passage
 // mortality, pre-contact populations, colonial death tolls. Understating harm and overstating
 // past the evidence are both failures, and an ordinary contested tag hides which one is at risk.
-const anchorMarkers = {};
+const anchorMarkers = {}, anchorLobeMarkers = {};
 ANCHORS.forEach(a=>{
   const color = a.leader ? '#d4af37' : (BORDERS_ON ? ANCHOR_BONE : TIER_COLOR[a.status]);
   const shape = SHAPE_OF(a);
@@ -2515,6 +2541,20 @@ ANCHORS.forEach(a=>{
   // and ?a= links can be read but never written.
   m._anchorId = a.id;
   anchorMarkers[a.id] = m;
+  // THE LOBE COPY. Every anchor west of LOBE_FROM is drawn a second time one world
+  // east, because that copy is the one a reader can be shown: the lobe reaches 200,
+  // so Nukuleka at -175.09 is visible at 184.91 and nowhere else. Same shape, same
+  // popup, same tier. It is the SAME anchor, so it carries the same _anchorId and is
+  // NOT added to anchorMarkers - one id, one entry, two marks on the glass.
+  if(a.lon < LOBE_FROM){
+    const g = shapeMarker([a.lat, a.lon + 360], shape, color,
+                          {hollow: shape === 'square' || shape === 'pentagon'});
+    if(BORDERS_ON) g.bindTooltip(`${tierDot}<strong>${TIER_LABEL[a.status]}</strong> \u00b7 ${a.label.split(' \u2014 ')[0]}`, {direction:'top', offset:[0, -6]});
+    g.bindPopup(m.getPopup().getContent());
+    g._anchorId = a.id;
+    g._lobeOf = a.id;
+    anchorLobeMarkers[a.id] = g;
+  }
 });
 
 
@@ -6592,11 +6632,15 @@ const DESERTS = {state:'idle', T:null, green:0};
     const vb = map.getBounds();
     flds.forEach(o => {
       const [W, S, E, N] = o.f.box;
-      if(E < vb.getWest() || W > vb.getEast() || N < vb.getSouth() || S > vb.getNorth()) return;
+      // the field OR its lobe copy has to be in view, not just the field
+      const hereIn = !(E < vb.getWest() || W > vb.getEast());
+      const lobeIn = !(E + 360 < vb.getWest() || W + 360 > vb.getEast());
+      if((!hereIn && !lobeIn) || N < vb.getSouth() || S > vb.getNorth()) return;
       const want = o.f.arabia ? green : 0;
       if(o.painted !== want) paint(o, green);
       const a = map.latLngToContainerPoint([N, W]), b = map.latLngToContainerPoint([S, E]);
       ctx.drawImage(o.off, a.x, a.y, b.x - a.x, b.y - a.y);
+      if(lobeOn(map)) ctx.drawImage(o.off, a.x + lobeW(map), a.y, b.x - a.x, b.y - a.y);
     });
     ctx.globalAlpha = 1;
     if(stipple){
@@ -6784,6 +6828,7 @@ const TUNDRA = {state:'idle', T:null};
     const [W, S, E, N] = TUNDRA.band;
     const a = map.latLngToContainerPoint([N, W]), b = map.latLngToContainerPoint([S, E]);
     ctx.drawImage(off, a.x, a.y, b.x - a.x, b.y - a.y);
+    if(lobeOn(map)) ctx.drawImage(off, a.x + lobeW(map), a.y, b.x - a.x, b.y - a.y);
   }
 
   map.on('move resize', () => { if(TUNDRA.state === 'ready') draw(); });
@@ -7010,14 +7055,24 @@ const ICEDATA = {state:'idle', srcs:[], T:null, drawn:[]};
     ctx.clearRect(0, 0, size.x, size.y);
     const z = map.getZoom(), o = map.getPixelBounds().min;
     const b = map.getBounds(), view = [b.getWest() - 2, b.getSouth() - 2, b.getEast() + 2, b.getNorth() + 2];
+    // THE LOBE: the same ice one world east. The origin moves left by a world and
+    // the view window moves left with it, so a sheet at -150 is tested and drawn
+    // against a viewport sitting at 210.
+    const LOBE = {ox: o.x - lobeW(map),
+                  view: [b.getWest() - 362, b.getSouth() - 2, b.getEast() - 358, b.getNorth() + 2]};
     if(!pattern) pattern = ctx.createPattern(noise, 'repeat');
-    todo.forEach(({src, s}) => {
-      const max = projected(s, 'max', z), body = projected(s, s.noMc ? 'min' : 'mc', z), min = projected(s, 'min', z);
-      if(max.length) feather(max, o.x, o.y, view, 'rgba(206,228,246,0.26)', 9, dpr);        // may have been ice
-      feather(body, o.x, o.y, view, 'rgba(226,240,251,0.66)', 4, dpr);                       // the source's margin
-      ctx.save(); tracePath(body, o.x, o.y, view); ctx.clip('evenodd');                      // a little texture, inside only
-      ctx.globalAlpha = 0.22; ctx.fillStyle = pattern; ctx.fillRect(0, 0, size.x, size.y); ctx.restore();
-      if(min.length && !s.noMc) feather(min, o.x, o.y, view, 'rgba(248,252,255,0.34)', 3, dpr); // required by the evidence
+    // DRAWN TWICE: once in the world, once in the lobe one world east. Same features,
+    // same evidence, a shifted origin and a shifted view window.
+    (lobeOn(map) ? [{ox: o.x, view: view}, LOBE] : [{ox: o.x, view: view}])
+      .forEach(pass => {
+      todo.forEach(({src, s}) => {
+        const max = projected(s, 'max', z), body = projected(s, s.noMc ? 'min' : 'mc', z), min = projected(s, 'min', z);
+        if(max.length) feather(max, pass.ox, o.y, pass.view, 'rgba(206,228,246,0.26)', 9, dpr);        // may have been ice
+        feather(body, pass.ox, o.y, pass.view, 'rgba(226,240,251,0.66)', 4, dpr);                       // the source's margin
+        ctx.save(); tracePath(body, pass.ox, o.y, pass.view); ctx.clip('evenodd');                      // a little texture, inside only
+        ctx.globalAlpha = 0.22; ctx.fillStyle = pattern; ctx.fillRect(0, 0, size.x, size.y); ctx.restore();
+        if(min.length && !s.noMc) feather(min, pass.ox, o.y, pass.view, 'rgba(248,252,255,0.34)', 3, dpr); // required by the evidence
+      });
     });
   }
   map.on('move resize', () => { if(ICEDATA.state === 'ready') draw(); });
@@ -7258,6 +7313,7 @@ const SAHARA = {state:'idle', front:null};
     const [W, S, E, N] = F.box, a = map.latLngToContainerPoint([N, W]), b = map.latLngToContainerPoint([S, E]);
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(off, a.x, a.y, b.x - a.x, b.y - a.y);
+    if(lobeOn(map)) ctx.drawImage(off, a.x + lobeW(map), a.y, b.x - a.x, b.y - a.y);
     // the rivers: only where the ground under both ends is green; smaller channels only when zoomed in
     const z = map.getZoom(), o = map.getPixelBounds().min;
     const minLog = z < 3 ? 3.3 : z < 4 ? 2.9 : z < 5 ? 2.6 : 2.4, k = z < 3 ? 0.5 : z < 4 ? 0.8 : z < 5 ? 1.1 : 1.5;
@@ -9305,7 +9361,11 @@ window.__moment = (function(){
     const size = m.getSize().divideBy(2);
     const nw = m.project(b.getNorthWest(), z);
     const se = m.project(b.getSouthEast(), z);
-    const p = m.project([lat, lon], z);
+    // THE LOBE COPY IS THE REACHABLE ONE. An anchor west of LOBE_FROM is drawn twice,
+    // at its own longitude and at that plus 360, and only the eastern copy sits
+    // inside a bound that runs to 240. Clamping the raw longitude would aim the
+    // flight at the copy a reader cannot be shown.
+    const p = m.project([lat, lobeLon(lon)], z);
     const loX = nw.x + size.x, hiX = se.x - size.x;
     const loY = nw.y + size.y, hiY = se.y - size.y;
     p.x = (loX > hiX) ? (nw.x + se.x) / 2 : Math.min(Math.max(p.x, loX), hiX);
@@ -9328,7 +9388,10 @@ window.__moment = (function(){
       // tried once at a 1.1 s flight and cost too much (1,985 ms to 2,282); at
       // 0.8 s it is affordable, and the numbers are in the report.
       let secs = 0.8;
-      if(Math.abs(to.lng - lon) > 2 || Math.abs(to.lat - lat) > 2){
+      // COMPARED AGAINST THE LOBE LONGITUDE, not the raw one: an anchor west of
+      // LOBE_FROM is flown to its copy 360 degrees east, and comparing that with
+      // its own longitude made every Pacific flight look clamped by 360 degrees.
+      if(Math.abs(to.lng - lobeLon(lon)) > 2 || Math.abs(to.lat - lat) > 2){
         z = Math.max(3, z - 1);
         to = reachable(m, lat, lon, z);
         // A CLAMPED FLIGHT IS ALSO THE LONGEST ONE -- it is a Pacific row, and
@@ -9356,7 +9419,9 @@ window.__moment = (function(){
       if(window.__tlwFlyTimer) clearTimeout(window.__tlwFlyTimer);
       window.__tlwFlyTimer = setTimeout(function(){
         window.__tlwFlyTimer = 0;
-        if(!m.getBounds().contains(L.latLng(lat, lon))) m.flyTo(to, z, {duration: 0.8});
+        // WRAP-AWARE, or this fires on every Pacific flight for ever: the reader is
+        // looking at the lobe copy and contains() is asked about the other one.
+        if(!onScreen(m, lat, lon)) m.flyTo(to, z, {duration: 0.8});
       }, 1600);
       const st = document.querySelector(".stage");
       if(st) st.scrollIntoView({behavior: "smooth", block: "start"});
