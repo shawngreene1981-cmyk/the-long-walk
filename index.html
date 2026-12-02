@@ -8458,7 +8458,15 @@ window.__lanes = (function(){
     t = setTimeout(refresh, 150);   // the same debounce buildTicks uses
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
-  load();            // the panel is empty until the data file says otherwise
+  // THE REJECTION IS CAUGHT HERE, AND NOWHERE ELSE. load() rethrows on purpose so
+  // that a caller which awaits it sees the failure; this call does not await it,
+  // so it must take the rethrow. The failure has already been said in the panel
+  // and logged to the console by the catch inside load(), and check r1 asserts
+  // both still happen -- a fix that silenced the error would be worse than the
+  // bug. Without this line every failed load left an "Uncaught (in promise)",
+  // which is the intermittent console event that was open on this project for
+  // weeks and was finally captured on 2026-12-02.
+  load().catch(function(){});   // the panel is empty until the data file says so
 
   // THE NOW LINE WATCHES THE SCRUBBER'S VALUE, NOT ANY ONE ROUTE INTO IT.
   // Two earlier attempts were wrong and the second was wrong silently.
