@@ -203,3 +203,21 @@ none of the photography flags.
 **It is not solved on a loaded machine.** With other browsers running, the frame rate at
 the start of a live run fell from 63 a second to 7. The live L27 must be run on a quiet
 machine, and it reports the frame counts when it cannot be trusted.
+
+### Published, 2026-11-29
+
+Merge `42c1a28` (`--no-ff`, parents `fc616ca` and `1bb7c2b`), rollback point `fc616ca`.
+The committed blob and the live page hashed identical about 40 seconds after the push.
+181 local checks and 28 live ones passed at the gate.
+
+**The live flight numbers, before and after, measured minutes apart on the same quiet
+machine:**
+
+| | before (`fc616ca`) | after (`42c1a28`) |
+|---|---|---|
+| flights arriving | 11 of 11 | 11 of 11 |
+| slowest | **4,148 ms** | **500 ms** |
+| over two seconds | 5 of 11, with 125–247 frames each | none |
+
+The frames rule out the harness in both columns: those five were not slow, they were
+being pulled home by the previous flight's re-assert.
