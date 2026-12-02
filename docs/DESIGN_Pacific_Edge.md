@@ -163,6 +163,39 @@ Written now, before the code, in the manner the M1 pass used:
   reads eight canvases before them.
 - **x2** — the six antimeridian routes are drawn as one line each, and the line's own
   length is the short way: measured in degrees, `r127`'s last leg is about 8°, not 352°.
+> **VERIFIED 2026-12-02, and one of them was not drawn in the lobe at all.** The label
+> that stood here for an afternoon said the borders were *drawn in the lobe but not yet
+> checked*. **They were not drawn in it.** `x3` measured 138 painted pixels over
+> California at −123° and **0** at its lobe twin at 237° — a half-painted layer, found by
+> the check written for exactly that, which caught it in the record as well as in the
+> page. The borders paint their lobe pass now.
+>
+> **The lobe reaches −120°, not −160°.** At 240°E the duplicated ground runs from the
+> antimeridian to the American west coast, which is what made the borders and the deserts
+> testable at all.
+>
+> **Where it stands, by measurement at identical framing** (61°N 150°W against its twin at
+> 210°, which both can be centred, where 237° cannot):
+>
+> | pane | world | lobe | |
+> |---|---|---|---|
+> | borders (127 ya) | 109,738 | 109,738 | **verified** |
+> | tundra (127 ya) | 160,934 | 160,934 | **verified** |
+> | deserts (127 / 20,000 ya) | 149 / 556 | 149 / 556 | **verified** |
+> | shelf and flood fill (20,000 ya) | 102,485 | 102,485 | **verified** |
+> | ice (20,000 ya) | 179,077 | 179,077 | **verified** |
+> | **nations** | 0 | 0 | **untestable** |
+> | **genetics** | 0 | 0 | **untestable** |
+> | **the Sahara** | 0 | 0 | **untestable** |
+>
+> The last three paint **nothing anywhere in the lobe window at any date probed** — four
+> dates and ten places, including Hawaii, Anchorage, Fairbanks, Juneau and the California
+> coast. The nations layer's content is thin lines and scattered polygons that a pixel
+> probe does not land on; the genetics layer draws nothing there; and **the Sahara is in
+> Africa, 150 degrees from the lobe, and can never have anything in it.** `x3b` names
+> those nine pane-dates in its own output rather than passing as though it had tested
+> them.
+
 - **x3** — **no layer is half-painted in the lobe.** For each canvas layer, read the
   pixel at a test coordinate on both sides of 180 at a date when that layer is active,
   and fail if one is painted and the other is not. This is the check that catches the
