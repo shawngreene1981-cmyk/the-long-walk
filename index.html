@@ -6986,7 +6986,14 @@ const ICEDATA = {state:'idle', srcs:[], T:null, drawn:[]};
         const now = yearsAgoFromSlider(+scrub.value);
         const first = ix.parts.find(p => now <= p.from + 250 && now >= p.to - 250) || ix.parts[0];
         return getJSON('data/ice/' + first.file).then(doc => { first.loaded = true; prep(src, doc); })
-          .then(() => { ix.parts.filter(p => !p.loaded).forEach(p => getJSON('data/ice/' + p.file).then(doc => { p.loaded = true; prep(src, doc); render(+scrub.value); })); });
+          // THE BACKGROUND PARTS ARE NOT AWAITED, SO EACH ONE TAKES ITS OWN CATCH.
+          // Promise.all above only waits for the part covering the current date; these
+          // load behind it and nothing holds their promises. Before 2026-12-03 a
+          // dropped fetch here was invisible AND unhandled -- no message anywhere, and
+          // an "Uncaught (in promise)" that surfaced as a red check in an unrelated
+          // suite. The catch reports it and stops: 'ICE PART:' is one part missing
+          // while the rest draws, 'ICE:' above is the whole layer failing.
+          .then(() => { ix.parts.filter(p => !p.loaded).forEach(p => getJSON('data/ice/' + p.file).then(doc => { p.loaded = true; prep(src, doc); render(+scrub.value); }).catch(err => console.warn('ICE PART: ' + p.file + ' did not load: ' + err))); });
       });
     });
     Promise.all(jobs).then(() => { ICEDATA.state = 'ready'; render(+scrub.value); })
