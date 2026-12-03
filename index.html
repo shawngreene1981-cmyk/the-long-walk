@@ -9593,7 +9593,29 @@ window.__moment = (function(){
   const css = document.createElement('style');
   css.textContent = `
   html,body.present{margin:0;padding:0;background:#000;overflow:hidden;width:${W}px;height:${H}px;}
-  body.present > .wrap > *{display:none !important;}
+  /* HIDE EVERY CHILD OF .wrap EXCEPT THE ONE THE STAGE LIVES IN.
+     This line used to read  body.present > .wrap > *{display:none !important}  and the
+     (no backticks in here: this whole block is a JS template literal, and the first
+     draft of this comment quoted the old selector in backticks, ended the string, and
+     left presentation mode unable to start at all. check_present_stage.py said so in
+     one line -- 'presentation mode never armed, which is a different fault from the
+     one this file is about' -- which is why it draws that distinction.)
+     rule below it tried to bring the stage back with display:block. That worked while
+     the stage WAS a direct child of .wrap. It stopped working when the side-by-side
+     layout put the stage inside .sbs: .sbs is a child of .wrap, so it was hidden, and
+     no rule can show a descendant of a hidden ancestor. The stage computed 1920x1080
+     and measured 0x0, the map inside it measured 0x0, and ?present=1 painted SOLID
+     BLACK on the published site -- from the side-by-side layout until 2026-12-03.
+     Nothing caught it, because every check of presentation mode asked whether it was
+     ARMED, and it always was. present/check_present_stage.py now measures the chain,
+     the stage, the map and the picture.
+     .stage is excluded as well, so a layout that puts the stage back under .wrap keeps
+     working rather than going black the other way round. */
+  body.present > .wrap > *:not(.sbs):not(.stage){display:none !important;}
+  body.present > .wrap > .sbs{display:block !important;}
+  /* and inside .sbs, everything but the stage: the hud strip, the moment panel, the
+     lanes button. Presentation mode shows the map and nothing else. */
+  body.present .sbs > *:not(.stage){display:none !important;}
   body.present .stage{display:block !important;position:fixed;inset:0;width:${W}px;height:${H}px;
     margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#000;}
   body.present .wrap{display:block !important;margin:0;padding:0;max-width:none;width:${W}px;height:${H}px;}
