@@ -5,7 +5,7 @@ Everything here is **unresolved or needs tightening before publication**. Items 
 out, with what settled them, rather than deleted — a resolved question is worth as much as an
 open one when the next person asks why a date on the chart is the date it is.
 
-Last reviewed 2026-11-26.
+Last reviewed 2026-12-03.
 
 ---
 
@@ -323,6 +323,59 @@ them by name, so none can quietly fall out again.
   re-check in the field.
 
 ---
+## OPEN — NEVER COLOUR ALONE (noted 2026-12-03, for a later pass)
+
+**Founder heads-up, 2026-12-03: the Long Walk game is adding colourblind support, and
+Shawn is colourblind. The map needs the same treatment.** The rule to hold the map to is
+**never colour alone**: nothing on this page may be distinguishable only by hue.
+
+This is noted, not built, and it is not a ruling to build it. What follows is what was
+MEASURED on the live page the day it was noted, so the pass that does it starts from facts
+rather than from an audit it has to repeat.
+
+**The anchor layer is already better than it looks, and that was a surprise.** Markers are
+drawn by `SHAPE_OF`, not only by `TIER_COLOR`, and every status in use carries its own
+shape:
+
+| status | in use | shape | second cue besides hue? |
+|---|---|---|---|
+| `solid` | 427 (398 without a leader) | filled circle | — the plain case |
+| `contested` | 120 | diamond | yes |
+| `nonsapiens` | 30 | triangle | yes |
+| `tradition` | 6 | pentagon (hollow) | yes |
+| `hoax` | 2 | square (hollow) | yes |
+| `approx` | 1 | circle, **hollow** | yes |
+| `demographic` | **0** | circle, filled | **NO — see below** |
+| any anchor with a `leader` | 34 | star | yes |
+
+And the popup names the tier in words, in capitals, at the top: `g07` reads
+**APPROXIMATE — THE FIGURE IS NOT SOURCED**. So a reader who cannot tell the hues apart
+can still get every tier from the shape and the words.
+
+**THE ONE COLLISION IS LATENT, NOT LIVE.** `demographic` has no branch in `SHAPE_OF`, so
+it falls through to a filled circle — the same mark as `solid`, told apart by `#b06a7a`
+against `#e5a75f` and nothing else. It has **no anchors on it today**, which is the only
+reason this is not already a defect. **The first anchor given `demographic` makes it one.**
+Cheapest fix, and it should happen before that anchor rather than after: give
+`demographic` a shape of its own in `SHAPE_OF` and a label in `SHAPE_LABEL`.
+
+**Where hue is still doing work alone, and these were NOT measured** — each needs looking
+at in the pass, not assuming:
+
+- **the lanes panel** — lane and group colours across nine regions and the dynasty group;
+- **the borders and polity palette** — dozens of simultaneous polities, where shape is not
+  available and two slots were already recoloured by measurement for contrast;
+- **the route lines** — some carry a `dashArray` and some do not, so the second channel
+  exists but is not applied consistently;
+- **the ice, shoreline and flood-age layers** — area fills, where hue and opacity are the
+  only channels in use.
+
+**What a pass should produce, beyond recolouring:** a render-level check that fails when a
+category is distinguishable by hue alone, in the same shape as the existing render checks.
+Recolouring without that check is a thing the next six categories undo.
+
+---
+
 ## OPEN, DOES NOT BLOCK v1
 
 These are the eight the sourcing pass listed. Five touch only the dynasty group (v2, to be
