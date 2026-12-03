@@ -1,0 +1,866 @@
+{
+ "about": "THE AMERICAS SOURCING PASS: THE CITATION LEDGER AND THE DATED BLOCKS.\n\n  python build_dated.py          ->  sources.json, dated.json\n\nFounder ruling 2026-12-02: \"Continue the Americas pass: White Sands contested (Bennett\n2021; Madsen 2022 Comment; Pigati 2023), the missing anchors (Clovis, Cooper's Ferry,\nMeadowcroft, Page-Ladson, Swan Point, Anzick, Gault), dated blocks for the ten, and the\nlake-phase water field.\"\n\nWHAT THIS FILE IS. It is the research, written down so it can be checked -- not the patch.\nThe patch (patch_dated.py) reads `dated.json` and puts the blocks on the page. Keeping\nthem apart is the point: the figures can be argued with before any of them is built.\n\nHOW A FIGURE GETS IN HERE. Every source was checked against Crossref this pass (title,\njournal, year, volume, pages) by `xref.sh` or `doi.sh`, and every FIGURE was read in a\ndocument that was actually opened -- full text through Europe PMC where the paper is open\naccess, the abstract where it is not. `sources[*]['read']` records which, because a DOI\nthat resolves proves the paper exists, not that anybody read the number:\n\n  full text   the article's own text was fetched and the figure read inside it\n  abstract    only the abstract was reachable; the figure comes from there\n  title       the figure IS the title (\"The age of Clovis--13,050 to 12,750 cal yr B.P.\")\n  in anchor   already cited on the map; re-verified here, not re-read\n  none        verified to exist, not opened, NO figure taken from it\n\nNOTHING IS CALIBRATED HERE. Where a paper publishes radiocarbon years, this file carries\nradiocarbon years and says so. Turning 12,450 14C BP into a calendar date is a modelling\nstep with its own uncertainty, and this map does not do it in its own head -- which is how\ntwo of the findings below were found.\n",
+ "ruling": "Founder ruling 2026-12-02: White Sands contested; the missing anchors; dated blocks for the ten; the lake-phase water field. Report contradictions in the route data for ruling; no publication until Shawn sees it.",
+ "sources": {
+  "storey2012": {
+   "doi": "10.1073/pnas.1208178109",
+   "first": "Storey",
+   "year": 2012,
+   "journal": "Proceedings of the National Academy of Sciences",
+   "vol": "109",
+   "pages": "18684-18688",
+   "read": "abstract",
+   "title": "Astronomically calibrated 40Ar/39Ar age for the Toba supereruption and global synchronization of late Quaternary records",
+   "gives": "THE DATE OF THE ERUPTION ITSELF. ABSTRACT READ 2026-12-03: \"an astronomically calibrated 40Ar/39Ar age of 73.88 +/- 0.32 ka (1 sigma, full external errors) for sanidine crystals extracted from Toba deposits in the Lenggong Valley, Malaysia\". It calls this \"an order-of-magnitude more precise than previous estimates\""
+  },
+  "clarkson2020": {
+   "doi": "10.1038/s41467-020-14668-4",
+   "first": "Clarkson",
+   "year": 2020,
+   "journal": "Nature Communications",
+   "vol": "11",
+   "pages": "",
+   "read": "abstract",
+   "title": "Human occupation of northern India spans the Toba super-eruption ~74,000 years ago",
+   "gives": "the Dhaba sequence through the ashfall, which is what k11 anchors. ABSTRACT READ 2026-12-03: \"long-term human occupation, spanning the last ~80 thousand years, at the site of Dhaba\"; \"An unchanging stone tool industry is found at Dhaba spanning the Toba eruption of ~74 ka ... bracketed between ages of 79.6 +/- 3.2 and 65.2 +/- 3.1 ka, with the introduction of microlithic technology ~48 ka\""
+  },
+  "douka2019": {
+   "doi": "10.1038/s41586-018-0870-z",
+   "first": "Douka",
+   "year": 2019,
+   "journal": "Nature",
+   "vol": "565",
+   "pages": "640-644",
+   "read": "abstract",
+   "title": "Age estimates for hominin fossils and the onset of the Upper Palaeolithic at Denisova Cave",
+   "gives": "the Bayesian age model for Denisova Cave. ABSTRACT READ 2026-12-03: the oldest Denisovan fossil \"was present at the site as early as 195,000 years ago (at 95.4% probability)\"; all Neanderthal fossils, Denisova 11 among them, \"date to between 80,000 and 140,000 years ago\"; \"the youngest Denisovan dates to 52,000-76,000 years ago\"; and the tooth pendants and bone points date between 43,000 and 49,000 cal BP"
+  },
+  "demeter2022": {
+   "doi": "10.1038/s41467-022-29923-z",
+   "first": "Demeter",
+   "year": 2022,
+   "journal": "Nature Communications",
+   "vol": "13",
+   "pages": "",
+   "read": "abstract",
+   "title": "A Middle Pleistocene Denisovan molar from the Annamite Chain of northern Laos",
+   "gives": "Tam Ngu Hao 2. ABSTRACT READ 2026-12-03: \"The age of the fossil-bearing breccia ranges between 164-131 kyr, based on the Bayesian modelling of luminescence dating of the sedimentary matrix ..., U-series dating of an overlying flowstone, and U-series-ESR dating of associated faunal teeth\""
+  },
+  "deviese2019": {
+   "doi": "10.1038/s41467-018-08018-8",
+   "first": "Devièse",
+   "year": 2019,
+   "journal": "Nature Communications",
+   "vol": "10",
+   "pages": "",
+   "read": "abstract",
+   "title": "Compound-specific radiocarbon dating and mitochondrial DNA analysis of the Pleistocene hominin from Salkhit Mongolia",
+   "gives": "Salkhit. ABSTRACT READ 2026-12-03: the age is determined \"by compound-specific radiocarbon dating of hydroxyproline to 34,950-33,900 Cal. BP (at 95% probability)\", and the mtDNA \"falls within a group of modern human mtDNAs (haplogroup N)\" -- so the SKULL IS A MODERN HUMAN, whatever the anchor says about Denisovan admixture"
+  },
+  "boaretto2021": {
+   "doi": "10.1073/pnas.2014657118",
+   "first": "Boaretto",
+   "year": 2021,
+   "journal": "Proceedings of the National Academy of Sciences",
+   "vol": "118",
+   "pages": "",
+   "read": "abstract",
+   "title": "The absolute chronology of Boker Tachtit (Israel) and implications for the Middle to Upper Paleolithic transition in the Levant",
+   "gives": "THE DATE THE GAME’S BLADE FLOOR WAS GUESSING AT. ABSTRACT READ 2026-12-03: \"New radiocarbon and optically stimulated luminescence dates from the recent excavations at Boker Tachtit, Negev, Israel, show that the IUP starts as early as around 50,000 y ago, and the later IUP phase dates to 48,000 y ago.\" It also states the Late Middle Palaeolithic and early IUP populations \"both inhabited the Negev 50,000 y ago\""
+  },
+  "ekshtain2016": {
+   "doi": "10.1002/gea.21585",
+   "first": "Ekshtain",
+   "year": 2016,
+   "journal": "Geoarchaeology",
+   "vol": "32",
+   "pages": "189-214",
+   "read": "abstract",
+   "title": "Local and Nonlocal Procurement of Raw Material in Amud Cave, Israel: The Complex Mobility of Late Middle Paleolithic Groups",
+   "gives": "HALF of the game’s flint lead, and only half. ABSTRACT READ 2026-12-03: at Amud Cave, in subunits \"dated ~68 and ~55 ka\", \"The lithic assemblages are made exclusively of flint\", with local materials abundant and 30-40% carried from beyond the daily territory, probably more than 60 km. THAT SOURCES WHAT THE LEVANT KNAPPED. IT DOES NOT SAY WHAT ROCK THE FLINT FORMS IN, which is the other half of the lead and is still unsourced"
+  },
+  "bennett2021": {
+   "doi": "10.1126/science.abg7586",
+   "first": "Bennett",
+   "year": 2021,
+   "journal": "Science",
+   "vol": "373",
+   "pages": "1528-1531",
+   "read": "abstract",
+   "title": "Evidence of humans in North America during the Last Glacial Maximum",
+   "gives": "human footprints \"stratigraphically constrained and bracketed by seed layers that yield calibrated radiocarbon ages between ~23 and 21 thousand years ago\""
+  },
+  "madsen2022": {
+   "doi": "10.1126/science.abm4678",
+   "first": "Madsen",
+   "year": 2022,
+   "journal": "Science",
+   "vol": "375",
+   "pages": "",
+   "read": "abstract",
+   "kind": "Comment",
+   "title": "Comment on \"Evidence of humans in North America during the Last Glacial Maximum\"",
+   "gives": "a published objection to the Ruppia seed ages. IT PUBLISHES NO REPLACEMENT CHRONOLOGY, which is the whole of the schema question. ABSTRACT READ 2026-12-03 from the Crossref record: \"Critical assessment suggests that their radiocarbon chronology may be inaccurate. Reservoir effects may have caused radiocarbon ages to appear thousands of years too old. Independent verification of the ages of the footprint horizons is imperative and is possible through other means.\" It asks for exactly the test pigati2023 then ran"
+  },
+  "steffen2025": {
+   "doi": "10.1080/20555563.2025.2600141",
+   "first": "Steffen",
+   "year": 2025,
+   "journal": "PaleoAmerica",
+   "vol": "",
+   "pages": "",
+   "read": "none",
+   "kind": "Comment",
+   "sole": true,
+   "title": "Comment on North American Pacific Coastal Migration Theory and the Last Glacial Maximum Age of Human Tracks at White Sands, New Mexico",
+   "gives": "THAT THE DISPUTE IS STILL LIVE IN PRINT, two years after pigati2023 was published under the title \"Independent age estimates RESOLVE the controversy\". Title, journal, sole author and publication date (2025-12-11) verified against Crossref 2026-12-03. THE TEXT WAS NOT READ: tandfonline returned 403 to an automated request, the same bot shield that blocked Swan Point’s publisher. WHAT IT ARGUES IS THEREFORE NOT RECORDED ANYWHERE IN THIS LEDGER -- only that it exists, and what its own title says it is about"
+  },
+  "pigati2023": {
+   "doi": "10.1126/science.adh5007",
+   "first": "Pigati",
+   "year": 2023,
+   "journal": "Science",
+   "vol": "382",
+   "pages": "73-75",
+   "read": "abstract",
+   "title": "Independent age estimates resolve the controversy of ancient human footprints at White Sands",
+   "gives": "calibrated 14C on terrestrial POLLEN from the same stratigraphic horizons as the Ruppia seeds, plus OSL on sediments from within the footprint-bearing sequence: \"the chronologic framework originally established for the White Sands footprints is robust\""
+  },
+  "waters2020": {
+   "doi": "10.1126/sciadv.aaz0455",
+   "first": "Waters",
+   "year": 2020,
+   "journal": "Science Advances",
+   "vol": "6",
+   "pages": "",
+   "read": "full text",
+   "title": "The age of Clovis--13,050 to 12,750 cal yr B.P.",
+   "gives": "\"The Clovis complex dates from 13,050 to 12,750 cal yr B.P.\" -- 32 radiocarbon ages on bone, charcoal and carbonized plant remains from 10 Clovis sites, ranging 11,110 +/- 40 to 10,820 +/- 10 14C yr B.P."
+  },
+  "davis2019": {
+   "doi": "10.1126/science.aax9830",
+   "first": "Davis",
+   "year": 2019,
+   "journal": "Science",
+   "vol": "365",
+   "pages": "891-897",
+   "read": "abstract",
+   "title": "Late Upper Paleolithic occupation at Cooper's Ferry, Idaho, USA, ~16,000 years ago",
+   "gives": "~16,000 years ago -- the figure is in the title. ABSTRACT READ 2026-12-02: the site’s own range is \"starting between 16,560 and 15,280 calibrated years before the present\", and the paper states the site \"was initially occupied during a time that predates the opening of an ice-free corridor (<=14,800 cal yr B.P.), which supports the hypothesis that initial human migration into the Americas occurred via a Pacific coastal route\""
+  },
+  "davis2022": {
+   "doi": "10.1126/sciadv.ade1248",
+   "first": "Davis",
+   "year": 2022,
+   "journal": "Science Advances",
+   "vol": "8",
+   "pages": "",
+   "read": "full text",
+   "title": "Dating of a large tool assemblage at the Cooper's Ferry site (Idaho, USA) to ~15,785 cal yr B.P. extends the age of stemmed points in the Americas",
+   "gives": "\"A collection of stemmed projectile points excavated from cultural features dates to ~15,785 cal BP yr\"; the points are \"~2300 years older than stemmed points found previously at the site\" and predate Clovis fluted points"
+  },
+  "manning2020": {
+   "doi": "10.1126/science.aaz4695",
+   "first": "Manning",
+   "year": 2020,
+   "journal": "Science",
+   "sole": true,
+   "vol": "368",
+   "pages": "",
+   "read": "abstract",
+   "kind": "Comment",
+   "title": "Comment on \"Late Upper Paleolithic occupation at Cooper's Ferry, Idaho, USA, ~16,000 years ago\"",
+   "gives": "a published objection to the 2019 ages. ABSTRACT READ 2026-12-02: \"Critical review suggests that this early date is not supported by the evidence. Human occupation might have begun in the mid-16th millennium before the present, but would have been more likely after ~15,000 years ago, coeval with GI-1\". It argues for a LATER date without replacing the chronology, so it is a disputed_by, not an alt"
+  },
+  "davisreply2020": {
+   "doi": "10.1126/science.aaz6626",
+   "first": "Davis",
+   "year": 2020,
+   "journal": "Science",
+   "vol": "368",
+   "pages": "",
+   "read": "abstract",
+   "kind": "Response",
+   "title": "Response to Comment on \"Late Upper Paleolithic occupation at Cooper’s Ferry, Idaho, USA, ~16,000 years ago\"",
+   "gives": "the authors' reply to manning2020. ABSTRACT READ 2026-12-02: Manning \"builds an inappropriate Bayesian age model\", the analysis \"ignores evidence of human occupation from the earliest undated cultural deposits and reflects a misapplication of Bayesian age-modeling techniques. Consequently, his results are unreliable\""
+  },
+  "halligan2016": {
+   "doi": "10.1126/sciadv.1600375",
+   "first": "Halligan",
+   "year": 2016,
+   "journal": "Science Advances",
+   "vol": "2",
+   "pages": "e1600375",
+   "read": "full text",
+   "title": "Pre-Clovis occupation 14,550 years ago at the Page-Ladson site, Florida, and the peopling of the Americas",
+   "gives": "\"Seventy-one radiocarbon ages show that ~14,550 calendar years ago (cal yr B.P.), people butchered or scavenged a mastodon next to a pond in a bedrock sinkhole within the Aucilla River\"; the site \"lies submerged under 9 m of water within a midchannel sinkhole ... ~11.5 km inland from the Gulf of Mexico\". IT PUBLISHES NO SITE COORDINATE"
+  },
+  "williams2018": {
+   "doi": "10.1126/sciadv.aar5954",
+   "first": "Williams",
+   "year": 2018,
+   "journal": "Science Advances",
+   "vol": "4",
+   "pages": "",
+   "read": "full text",
+   "title": "Evidence of an early projectile point technology in North America at the Gault Site, Texas",
+   "gives": "\"The optically stimulated luminescence age estimates (~16 to 20 thousand years ago) indicate an early human occupation in North America before at least ~16 thousand years ago\" -- four OSL samples from the lowest cultural-bearing deposits in Area 15, and a projectile point technology unrelated to Clovis"
+  },
+  "waters2011": {
+   "doi": "10.1126/science.1201855",
+   "first": "Waters",
+   "year": 2011,
+   "journal": "Science",
+   "vol": "331",
+   "pages": "1599-1603",
+   "read": "none",
+   "title": "The Buttermilk Creek Complex and the Origins of Clovis at the Debra L. Friedkin Site, Texas",
+   "gives": "the NEIGHBOURING Friedkin site, not Gault. Kept in the ledger so the two are never confused: the ruling says Gault, and Gault is williams2018"
+  },
+  "rasmussen2014": {
+   "doi": "10.1038/nature13025",
+   "first": "Rasmussen",
+   "year": 2014,
+   "journal": "Nature",
+   "vol": "506",
+   "pages": "225-229",
+   "read": "abstract",
+   "title": "The genome of a Late Pleistocene human from a Clovis burial site in western Montana",
+   "gives": "\"The human bones date to 10,705 +/- 35 14C years bp (approximately 12,707-12,556 calendar years bp) and were directly associated with Clovis tools\"; Anzick-1 a male infant; Mal’ta gene flow into Native American ancestors shared by him, so before 12,600 bp"
+  },
+  "madsen2025": {
+   "doi": "10.1126/sciadv.ady9545",
+   "first": "Madsen",
+   "year": 2025,
+   "journal": "Science Advances",
+   "vol": "11",
+   "pages": "",
+   "read": "full text",
+   "title": "Characterizing the American Upper Paleolithic",
+   "gives": "the American Upper Palaeolithic as a ~20,000 to ~13,500 cal yr B.P. period; MEADOWCROFT’s earliest level, lower Stratum IIa, dates \"...sometime between 13,955 and 14,555 radiocarbon years ago\", its stratigraphy controlled by more than 50 radiocarbon dates in correct order; and the dispersal model -- a subset of the ancestral population moving along the southern Beringian and Northwest coasts between ~22,000 and ~18,000 cal yr B.P., \"widely dispersed across North America\" by ~16,000 to ~15,000 cal yr B.P. AND, FOUND 2026-12-02 WHILE LOOKING FOR WHAT SOURCES n01’s CALENDAR NUMBER: the only published calendar figure for Paisley this pass reached -- \"the five earliest human coprolites dated to between ~12,500 and ~12,000 B.P. (~14,500 to ~14,000 cal yr B.P.)\", and \"Human fecal remains and stemmed points at the site date to before ~14,000 cal yr B.P.\" The map’s \"~14,300\" is INSIDE that window but is not in it, nor in any paper read this pass"
+  },
+  "adovasio1990": {
+   "doi": "10.2307/281652",
+   "first": "Adovasio",
+   "year": 1990,
+   "journal": "American Antiquity",
+   "vol": "55",
+   "pages": "348-354",
+   "read": "none",
+   "title": "The Meadowcroft Rockshelter Radiocarbon Chronology 1975-1990",
+   "gives": "the site's own chronology paper. PAYWALLED and not read this pass, so Meadowcroft's figure is taken from madsen2025, which quotes it"
+  },
+  "coutouly2018": {
+   "doi": "10.1017/aaq.2018.38",
+   "first": "Gómez Coutouly",
+   "year": 2018,
+   "journal": "American Antiquity",
+   "vol": "83",
+   "pages": "735-752",
+   "read": "none",
+   "title": "The microblade industry from Swan Point Cultural Zone 4b: technological and cultural implications from the earliest human occupation in Alaska",
+   "gives": "Swan Point's own publication. PAYWALLED -- Cambridge serves a bot shield rather than the abstract -- so the figure is taken from bourgeon2017"
+  },
+  "jenkins2012": {
+   "doi": "10.1126/science.1218443",
+   "first": "Jenkins",
+   "year": 2012,
+   "journal": "Science",
+   "vol": "337",
+   "pages": "223-228",
+   "read": "abstract",
+   "title": "Clovis Age Western Stemmed Projectile Points and Human Coprolites at the Paisley Caves",
+   "gives": "\"More than 100 high-precision radiocarbon dates show that deposits containing artifacts and coprolites ranging in age from 12,450 to 2295 14C years ago are well stratified\"; Western Stemmed points at 11,070 to 11,340 14C years ago; blind testing by an independent laboratory confirms human DNA in pre-Clovis specimens. EVERY FIGURE IN IT IS RADIOCARBON, NOT CALENDAR"
+  },
+  "shillito2020": {
+   "doi": "10.1126/sciadv.aba6404",
+   "first": "Shillito",
+   "year": 2020,
+   "journal": "Science Advances",
+   "vol": "6",
+   "pages": "",
+   "read": "full text",
+   "title": "Pre-Clovis occupation of the Americas identified by human fecal biomarkers in coprolites from Paisley Caves, Oregon",
+   "gives": "faecal lipid biomarkers \"demonstrate unequivocally that three coprolites dated to pre-Clovis are human, raise questions over the reliance on DNA methods\", plus a new radiocarbon date on basketry. THIS ANSWERS THE OBJECTION n01 CURRENTLY CARRIES, and the map does not know it. FULL TEXT READ 2026-12-02 (PMC7363456), and it does NOT rescue the map’s \"~14,300 ya\": it reports Paisley in RADIOCARBON years too -- \"coprolites dating to 12,400 14C yr B.P.\" -- and the string \"cal BP\" does not occur in it"
+  },
+  "dillehay2008": {
+   "doi": "10.1126/science.1156533",
+   "first": "Dillehay",
+   "year": 2008,
+   "journal": "Science",
+   "vol": "320",
+   "pages": "784-786",
+   "read": "abstract",
+   "title": "Monte Verde: Seaweed, Food, Medicine, and the Peopling of South America",
+   "gives": "nine species of marine algae from hearths and other features at Monte Verde II \"directly dated between 14,220 and 13,980 calendar years before the present (approximately 12,310 and 12,290 carbon-14 years ago)\""
+  },
+  "surovell2026": {
+   "doi": "10.1126/science.adw9217",
+   "first": "Surovell",
+   "year": 2026,
+   "journal": "Science",
+   "vol": "391",
+   "pages": "1283-1288",
+   "read": "abstract",
+   "title": "A mid-Holocene age for Monte Verde challenges the timeline of human colonization of South America",
+   "gives": "\"the first independent investigation of Monte Verde in the nearly 50 years since initial excavations\"; radiocarbon and luminescence dates from alluvial exposures plus a tephra dated to 11,000 years B.P. stratigraphically underlying the archaeological component \"suggest that Monte Verde cannot be older than the Middle Holocene (8200 to 4200 years B.P.)\""
+  },
+  "waters2026": {
+   "doi": "10.1080/20555563.2026.2699013",
+   "first": "Waters",
+   "year": 2026,
+   "journal": "PaleoAmerica",
+   "vol": "12",
+   "pages": "144-146",
+   "read": "none",
+   "title": "Evaluation of the Geoarchaeological Study that Proposes a Middle Holocene Age for Monte Verde",
+   "gives": "a published rebuttal of surovell2026. NEW THIS PASS: a16 describes the rebuttals as unpublished commentary, and at least one of them is in print"
+  },
+  "morenomayar2018": {
+   "doi": "10.1038/nature25173",
+   "first": "Moreno-Mayar",
+   "year": 2018,
+   "journal": "Nature",
+   "vol": "553",
+   "pages": "203-207",
+   "read": "abstract",
+   "title": "Terminal Pleistocene Alaskan genome reveals first founding population of Native Americans",
+   "gives": "\"The remains of two infants were recovered at Upward Sun River (USR), and have been dated to around 11.5 thousand years ago (ka)\"; USR1 basal to all other sequenced Native Americans, a distinct Ancient Beringian population; the split from East Asians ~36 +/- 1.5 ka, Ancient Beringians branching off ~22-18.1 ka, and the northern/southern Native American branches diverging ~17.5-14.6 ka, \"probably ... south of the North American ice sheets\""
+  },
+  "bourgeon2017": {
+   "doi": "10.1371/journal.pone.0169486",
+   "first": "Bourgeon",
+   "year": 2017,
+   "journal": "PLOS ONE",
+   "vol": "12",
+   "pages": "e0169486",
+   "read": "full text",
+   "title": "Earliest Human Presence in North America Dated to the Last Glacial Maximum: New Radiocarbon Dates from Bluefish Caves, Canada",
+   "gives": "\"humans occupied the site as early as 24,000 cal BP (19,650 +/- 130 14C BP)\"; six cut-marked bones dated, results \"between 12,000 and 24,000 cal BP\"; OxA-33778 on the cut-marked horse mandible from Cave II, OxA-33777 on the caribou coxal at 18,570 +/- 110 14C BP -- every figure matching na11’s existing prose. ALSO the only reachable source for SWAN POINT: the oldest accepted eastern Beringian occupations, in the Tanana valley at Swan Point, Broken Mammoth and Mead, \"are no older than ca. 14,000 cal BP\""
+  },
+  "krasinski2020": {
+   "doi": "10.3368/aa.57.1.1",
+   "first": "Krasinski",
+   "year": 2020,
+   "journal": "Arctic Anthropology",
+   "vol": "57",
+   "pages": "1-21",
+   "read": "none",
+   "kind": "critique",
+   "title": "Unresolved Questions about Site Formation, Provenience, and the Impact of Natural Processes on Bone at Bluefish Caves, Yukon Territory",
+   "gives": "the published objection to Bluefish’s cut marks, already in na11’s note"
+  },
+  "bourgeon2021": {
+   "doi": "10.1016/j.jasrep.2021.102969",
+   "first": "Bourgeon",
+   "year": 2021,
+   "sole": true,
+   "journal": "Journal of Archaeological Science: Reports",
+   "vol": "37",
+   "pages": "102969",
+   "read": "none",
+   "title": "Revisiting the mammoth bone modifications from Bluefish Caves (YT, Canada)",
+   "gives": "the reply on the mammoth material, already in na11’s note"
+  },
+  "litynski2023": {
+   "doi": "10.1016/j.jas.2023.105860",
+   "first": "Litynski",
+   "year": 2023,
+   "journal": "Journal of Archaeological Science",
+   "vol": "160",
+   "pages": "105860",
+   "read": "none",
+   "title": "Experiments suggest rockfall an improbable cause for bone surface modification on 24,000-year-old specimens from Bluefish Caves",
+   "gives": "NEW THIS PASS and not in the anchor: an experimental test of the rockfall alternative, which it rejects"
+  },
+  "bourgeon2026": {
+   "doi": "10.1080/20555563.2026.2694234",
+   "first": "Bourgeon",
+   "year": 2026,
+   "journal": "PaleoAmerica",
+   "vol": "12",
+   "pages": "147-162",
+   "read": "none",
+   "title": "Taphonomy of Beringian Karstic Sites: A Case Study from Bluefish Cave III, Yukon, Canada",
+   "gives": "NEW THIS PASS: the karstic site-formation question Krasinski and Klong raised, answered directly and in print"
+  },
+  "pansani2023": {
+   "doi": "10.1098/rspb.2023.0316",
+   "first": "Pansani",
+   "year": 2023,
+   "journal": "Proceedings of the Royal Society B",
+   "vol": "290",
+   "pages": "",
+   "read": "full text",
+   "title": "Evidence of artefacts made of giant sloth bones in central Brazil around the last glacial maximum",
+   "gives": "Unit III4, the layer with the worked osteoderms, dated by \"OSL dating of quartz ... to 25.1 +/- 2 thousand years ago, whereas U/Th dating of osteoderm ... dates the same unit to 27.0 +/- 2 thousand years ago, and radiocarbon dating of microcharcoal from the same depth to 27 402 BP\"; the three modified osteoderms were worked before the bone fossilised. Every figure matches sa19’s existing prose"
+  },
+  "pansani2023b": {
+   "doi": "10.1002/jqs.3553",
+   "first": "Pansani",
+   "year": 2023,
+   "journal": "Journal of Quaternary Science",
+   "vol": "39",
+   "pages": "1186-1199",
+   "read": "none",
+   "title": "Radiocarbon dating and isotopic palaeoecology of Glossotherium phoenesis from the Santa Elina rock shelter",
+   "gives": "the companion radiocarbon and isotope study of the same sloth. Found this pass, not read, not used for any figure"
+  },
+  "meltzer2002": {
+   "doi": "10.2307/2694875",
+   "first": "Meltzer",
+   "year": 2002,
+   "journal": "American Antiquity",
+   "vol": "67",
+   "pages": "5-36",
+   "read": "none",
+   "title": "The Folsom (Paleoindian) Type Site: Past Investigations, Current Studies",
+   "gives": "the Folsom type site. PAYWALLED; NO AGE FIGURE WAS READ THIS PASS"
+  },
+  "meltzer2006": {
+   "doi": "10.1525/9780520932449",
+   "first": "Meltzer",
+   "year": 2006,
+   "sole": true,
+   "journal": "University of California Press",
+   "vol": "",
+   "pages": "",
+   "read": "none",
+   "kind": "monograph",
+   "title": "Folsom: New Archaeological Investigations of a Classic Paleoindian Bison Kill",
+   "gives": "the site monograph. Not read this pass"
+  },
+  "lesnek2018": {
+   "doi": "10.1126/sciadv.aar5040",
+   "first": "Lesnek",
+   "year": 2018,
+   "journal": "Science Advances",
+   "vol": "4",
+   "pages": "eaar5040",
+   "read": "in anchor",
+   "title": "Deglaciation of the Pacific coastal corridor directly preceded the human colonization of the Americas",
+   "gives": "already cited and quoted in ic02: \"an open and ecologically viable pathway through southeastern Alaska was available after 17 ka ago\""
+  },
+  "dyke2004": {
+   "doi": "",
+   "first": "Dyke",
+   "year": 2004,
+   "journal": "Quaternary Glaciations -- Extent and Chronology, Part 2: North America (Elsevier), 373-424",
+   "vol": "",
+   "pages": "373-424",
+   "read": "in anchor",
+   "title": "An outline of North American deglaciation with emphasis on central and northern Canada",
+   "gives": "the ice-free corridor physically open ~15,600-14,800 ya, as cited in ic01. A BOOK CHAPTER WITH NO DOI FOUND: it is carried as ic01 already carries it, via Lesnek et al. 2018, which cites it"
+  },
+  "heintzman2016": {
+   "doi": "10.1073/pnas.1601077113",
+   "first": "Heintzman",
+   "year": 2016,
+   "journal": "PNAS",
+   "vol": "113",
+   "pages": "8057-8063",
+   "read": "in anchor",
+   "title": "Bison phylogeography constrains dispersal and viability of the Ice Free Corridor in western Canada",
+   "gives": "already cited in ic01: bison either side of the gap stayed genetically separate until ~13,000 ya"
+  },
+  "pedersen2016": {
+   "doi": "10.1038/nature19085",
+   "first": "Pedersen",
+   "year": 2016,
+   "journal": "Nature",
+   "vol": "537",
+   "pages": "45-49",
+   "read": "in anchor",
+   "title": "Postglacial viability and colonization in North America's ice-free corridor",
+   "gives": "already cited in ic01: steppe bison, mammoth and the vegetation to feed them arrive in the corridor ~12,600 ya"
+  },
+  "clark2009": {
+   "doi": "10.1126/science.1172873",
+   "first": "Clark",
+   "year": 2009,
+   "journal": "Science",
+   "vol": "325",
+   "pages": "710-714",
+   "read": "abstract",
+   "title": "The Last Glacial Maximum",
+   "gives": "5704 14C, 10Be and 3He ages: growth to maximum positions between 33.0 and 26.5 ka; \"Nearly all ice sheets were at their LGM positions from 26.5 ka to 19 to 20 ka\"; Northern Hemisphere deglaciation onset 19-20 ka"
+  },
+  "faith2009": {
+   "doi": "10.1073/pnas.0908153106",
+   "first": "Faith",
+   "year": 2009,
+   "journal": "PNAS",
+   "vol": "106",
+   "pages": "20641-20645",
+   "read": "abstract",
+   "title": "Synchronous extinction of North America's Pleistocene mammals",
+   "gives": "35 genera of North American mammals; last appearance dates of 16 of them \"securely fall between 12,000 and 10,000 radiocarbon years ago (approximately 13,800-11,400 calendar years B.P.)\", and the chronology \"can be characterized as a synchronous event\". NORTH AMERICA ONLY"
+  },
+  "hemming2004": {
+   "doi": "10.1029/2003rg000128",
+   "first": "Hemming",
+   "year": 2004,
+   "sole": true,
+   "journal": "Reviews of Geophysics",
+   "vol": "42",
+   "pages": "",
+   "read": "abstract",
+   "title": "Heinrich events: Massive late Pleistocene detritus layers of the North Atlantic and their global climate imprint",
+   "gives": "ONE FIGURE, AND IT IS NOT A DATE. The full review is paywalled and not in Europe PMC, but the ABSTRACT WAS READ 2026-12-03 from the Crossref record, having been recorded as unread on two previous passes. It gives the DURATION of a Heinrich event -- the detritus \"was deposited over approximately 500 +/- 250 years\" -- and says the detritus \"appears to have been derived from the region around Hudson Strait\". IT LISTS NO AGES FOR H1 TO H6. A duration without dates cannot be turned into the dated windows the game asked for, so the Heinrich entry is STILL NOT BUILT, and now for a sharper reason than \"nobody could open it\""
+  },
+  "groucutt2021": {
+   "doi": "10.1038/s41586-021-03863-y",
+   "first": "Groucutt",
+   "year": 2021,
+   "journal": "Nature",
+   "vol": "597",
+   "pages": "376-380",
+   "read": "full text",
+   "title": "Multiple hominin dispersals into Southwest Asia over the past 400,000 years",
+   "gives": "Khall Amayshan 4 and Jubbah; already the source for h01, whose coordinate was corrected out of this paper last pass. READ IN FULL 2026-12-02 at PMC8443443 for the water field; it is the source of all six KAM 4 lake phases. THREE THINGS CAME OUT OF THE READING. (1) Two of the six lakes, Southeast and South, have NO date on the lake itself: only luminescence on the sand beneath them (159 +/- 11 to 149 +/- 9 ka, and 168 +/- 12 to 142 +/- 13 ka), which are MAXIMUM ages, plus an archaeological hypothesis from the toolkit. (2) THE PAPER CONTRADICTS ITSELF about which of those two is which: one sentence puts the South Lake in MIS 5 and the Southeast Lake in early MIS 3, while the assemblage list, the PCA discussion and Extended Data Fig. 7 all have it the other way round. (3) The map’s h01 `age` string says \"130-75\" where this paper says \"approximately 125-75 ka\"; 130 +/- 10 ka is the lower part of JSM 1, a DIFFERENT SITE. Held for a ruling, not changed"
+  },
+  "groucutt2022corr": {
+   "doi": "10.1038/s41586-021-04289-2",
+   "first": "Groucutt",
+   "year": 2022,
+   "journal": "Nature",
+   "vol": "602",
+   "pages": "E15",
+   "read": "full text",
+   "kind": "Author Correction",
+   "title": "Author Correction: Multiple hominin dispersals into Southwest Asia over the past 400,000 years",
+   "gives": "READ 2026-12-02 via PMC8810378, the publisher page being behind a login. IT TOUCHES NEITHER A COORDINATE NOR A DATE. Two things change: affiliation 15 gains \"(CENIEH)\" and corrects \"sobre le\" to \"sobre la\"; and \"there was a duplication error in the Late Pleistocene lithic data and principal components analysis reported in the Supplementary Information\", which the authors say \"had no significant effect on the original results\", with corrected data and scripts in the amendment. h01 takes its COORDINATE from this paper and no lithic or PCA figure, so the correction does not reach it. The revised Supplementary PDF was not opened, so what the corrected lithic figures are is not known here"
+  },
+  "groucutt2018": {
+   "doi": "10.1038/s41559-018-0518-2",
+   "first": "Groucutt",
+   "year": 2018,
+   "journal": "Nature Ecology & Evolution",
+   "vol": "2",
+   "pages": "800-809",
+   "read": "none",
+   "title": "Homo sapiens in Arabia by 85,000 years ago",
+   "gives": "Al Wusta, already on the map as h02"
+  },
+  "petraglia2012": {
+   "doi": "10.1371/journal.pone.0049840",
+   "first": "Petraglia",
+   "year": 2012,
+   "journal": "PLoS ONE",
+   "vol": "7",
+   "pages": "e49840",
+   "read": "full text",
+   "title": "Hominin Dispersal into the Nefud Desert and Middle Palaeolithic Settlement along the Jubbah Palaeolake, Northern Arabia",
+   "gives": "the Jubbah palaeolake and its Middle Palaeolithic settlement. READ IN FULL 2026-12-02 at PMC3501467, and it is the source of h06 and h07 and of their water fields. It gives JQ-1’s three palaeosols (OSL 211 +/- 16, 95 +/- 7, 75 +/- 5 ka, assigned in its own caption to MIS 7, 5c and 5a) AND NAMES THE DRY INTERVALS BETWEEN THEM: \"the inter-stratifed sands between the palaeosols are interpreted as MIS 6, MIS 5d and MIS 5b deposits, and the overlying dune sands as MIS 4\". It gives JKF-1’s Unit H at 87 +/- 6 and 86 +/- 11 ka. CAUTION RECORDED: the \"~140 ka to ~40 ka\" window in this paper is JEBEL UMM SANMAN 1, a third locality this map does not anchor, and is easy to misread as JKF-1"
+  },
+  "rosenberg2011": {
+   "doi": "10.1130/G32281.1",
+   "first": "Rosenberg",
+   "year": 2011,
+   "journal": "Geology",
+   "vol": "39",
+   "pages": "1115-1118",
+   "read": "none",
+   "title": "Humid periods in southern Arabia: Windows of opportunity for modern human dispersal",
+   "gives": "Mundafan, southern Arabia"
+  },
+  "rosenberg2013": {
+   "doi": "10.1016/j.quascirev.2013.03.017",
+   "first": "Rosenberg",
+   "year": 2013,
+   "journal": "Quaternary Science Reviews",
+   "vol": "70",
+   "pages": "109-123",
+   "read": "none",
+   "title": "Middle and Late Pleistocene humid periods recorded in palaeolake deposits of the Nafud desert, Saudi Arabia",
+   "gives": "the Nafud palaeolake phases -- the intended backbone of the water field"
+  }
+ },
+ "blocks": {
+  "na11": {
+   "from": 24000,
+   "to": 12000,
+   "best": 24000,
+   "method": "AMS radiocarbon on cut-marked bone, six specimens, with lab codes",
+   "holds": "People were butchering horse and caribou in the Keele Range caves as early as 24,000 cal BP, and the dated cut-marked bones run from there down to 12,000. The DATES are not disputed -- they are AMS determinations on identified specimens, OxA-33778 at 19,650 +/- 130 14C BP and OxA-33777 at 18,570 +/- 110. What is disputed is whether the marks are human.",
+   "source": "Bourgeon et al. (2017). Earliest Human Presence in North America Dated to the Last Glacial Maximum: New Radiocarbon Dates from Bluefish Caves, Canada. *PLOS ONE* 12, e0169486, doi:10.1371/journal.pone.0169486.",
+   "tier": "contested",
+   "disputed_by": [
+    {
+     "what": "whether the bone modifications are cultural at all",
+     "source": "Krasinski et al. (2020). Unresolved Questions about Site Formation, Provenience, and the Impact of Natural Processes on Bone at Bluefish Caves, Yukon Territory. *Arctic Anthropology* 57, 1-21, doi:10.3368/aa.57.1.1.",
+     "why": "site formation, provenience and natural bone modification in a karstic cave could produce a carnivore accumulation rather than a butchery floor. IT PUBLISHES NO ALTERNATIVE DATE: the objection is to the interpretation, not the chronology."
+    }
+   ],
+   "answered_by": [
+    "Bourgeon (2021). Revisiting the mammoth bone modifications from Bluefish Caves (YT, Canada). *Journal of Archaeological Science: Reports* 37, 102969, doi:10.1016/j.jasrep.2021.102969. The mammoth material re-examined.",
+    "Litynski et al. (2023). Experiments suggest rockfall an improbable cause for bone surface modification on 24,000-year-old specimens from Bluefish Caves. *Journal of Archaeological Science* 160, 105860, doi:10.1016/j.jas.2023.105860. An experimental test of the rockfall alternative, which it rejects. NEW TO THE MAP THIS PASS.",
+    "Bourgeon et al. (2026). Taphonomy of Beringian Karstic Sites: A Case Study from Bluefish Cave III, Yukon, Canada. *PaleoAmerica* 12, 147-162, doi:10.1080/20555563.2026.2694234. The karstic site-formation question answered directly. NEW TO THE MAP THIS PASS."
+   ]
+  },
+  "ic01": {
+   "from": 15600,
+   "to": 12600,
+   "best": 13000,
+   "method": "mapped deglaciation, then two independent biological tests of whether anything could live in it",
+   "holds": "The interior corridor was PHYSICALLY OPEN from about 15,600 to 14,800 ya, and was not able to support life until about 13,000 ya on the bison genetics or about 12,600 ya on the sediment DNA and pollen. The gap between open and liveable is the finding, and it is why this is the late door.",
+   "source": "Dyke et al. (2004). An outline of North American deglaciation with emphasis on central and northern Canada. *Quaternary Glaciations -- Extent and Chronology, Part 2: North America (Elsevier), 373-424*, 373-424. Heintzman et al. (2016). Bison phylogeography constrains dispersal and viability of the Ice Free Corridor in western Canada. *PNAS* 113, 8057-8063, doi:10.1073/pnas.1601077113. Pedersen et al. (2016). Postglacial viability and colonization in North America's ice-free corridor. *Nature* 537, 45-49, doi:10.1038/nature19085.",
+   "tier": "contested",
+   "gap": "Open and liveable are two different dates and this block carries both. A game that pays on `from` would pay for walking a bare trench with nothing in it to eat; `best` is the liveable date, not the open one."
+  },
+  "ic02": {
+   "from": 20000,
+   "to": 17000,
+   "best": 17000,
+   "method": "cosmogenic 10Be exposure ages on Pacific-facing summits, with radiocarbon on bones from a cave the ice had overrun",
+   "holds": "Maximum Cordilleran conditions in southeast Alaska -- the bottleneck on any coastal route -- ended by about 17,000 ya, after which, in the paper’s own words, \"an open and ecologically viable pathway through southeastern Alaska was available\". The route was open and worth walking BEFORE the first people are in the Americas. Nobody found a footprint on it: this dates the door, not a journey.",
+   "source": "Lesnek et al. (2018). Deglaciation of the Pacific coastal corridor directly preceded the human colonization of the Americas. *Science Advances* 4, eaar5040, doi:10.1126/sciadv.aar5040.",
+   "tier": "solid"
+  },
+  "n01": {
+   "from": 12450,
+   "to": 2295,
+   "best": 12450,
+   "radiocarbon": true,
+   "method": "more than 100 high-precision radiocarbon determinations on a stratified sequence, with faecal lipid biomarkers to test whether the coprolites are human",
+   "holds": "RADIOCARBON YEARS, NOT CALENDAR YEARS. The stratified deposits containing artefacts and coprolites run from 12,450 to 2,295 14C years ago, and the Western Stemmed points sit at 11,070-11,340 14C years ago -- contemporaneous with or earlier than Clovis, with no Clovis technology at the site at all.",
+   "source": "Jenkins et al. (2012). Clovis Age Western Stemmed Projectile Points and Human Coprolites at the Paisley Caves. *Science* 337, 223-228, doi:10.1126/science.1218443.",
+   "tier": "contested",
+   "disputed_by": [
+    {
+     "what": "whether the ancient DNA leached down from later layers",
+     "source": "The objection as the anchor already states it; it is the reason n01 is tagged contested on this map.",
+     "why": "coprolite DNA in a dry cave can move between levels, so human DNA in a pre-Clovis layer need not have been deposited there.",
+     "unsourced": "THE OBJECTOR. This is the only dispute on the map that cites no paper. The leaching objection is real and is why n01 is tagged contested, but what is recorded here is the map’s own statement of it, not a published critique that was read and cited. Every other dispute names a paper with a DOI. Until one is found and verified this says so in words, rather than letting prose sit in a field that everywhere else holds a citation -- which is how a map launders its own opinion into a source."
+    }
+   ],
+   "answered_by": [
+    "Shillito et al. (2020). Pre-Clovis occupation of the Americas identified by human fecal biomarkers in coprolites from Paisley Caves, Oregon. *Science Advances* 6, doi:10.1126/sciadv.aba6404. Faecal lipid biomarkers, which do not move the way DNA does, show three pre-Clovis coprolites are human -- and the paper raises questions about relying on DNA at all. NEW TO THE MAP THIS PASS, AND IT WEAKENS THE OBJECTION n01 CURRENTLY LEADS WITH."
+   ],
+   "unsourced_note": "The map says \"~14,300 ya\". NOTHING ON THE MAP SOURCES THAT NUMBER. It is roughly what 12,450 14C BP calibrates to, so the map appears to have calibrated it in its own head. This block carries the published radiocarbon figures instead and the calendar number comes back to Shawn."
+  },
+  "a16": {
+   "from": 14220,
+   "to": 13980,
+   "best": 14100,
+   "method": "direct radiocarbon dating of nine species of marine algae from hearths and other features in the Monte Verde II layer",
+   "holds": "The DIRECTLY DATED material at Monte Verde II is 14,220-13,980 cal BP (~12,310-12,290 14C BP) -- seaweed carried from distant beaches and estuaries. The \"~14,500 ya\" the literature and this map use as shorthand is the wider site chronology, not the directly dated range.",
+   "source": "Dillehay et al. (2008). Monte Verde: Seaweed, Food, Medicine, and the Peopling of South America. *Science* 320, 784-786, doi:10.1126/science.1156533.",
+   "tier": "contested",
+   "alt": {
+    "from": 8200,
+    "to": 4200,
+    "method": "radiocarbon and luminescence on alluvial exposures, with a tephra dated to 11,000 years B.P. found stratigraphically BENEATH the archaeological component",
+    "holds": "The first independent investigation in nearly fifty years argues the dated material is redeposited and the site \"cannot be older than the Middle Holocene (8200 to 4200 years B.P.)\" -- ten thousand years younger, which would remove South America’s anchor site entirely.",
+    "source": "Surovell et al. (2026). A mid-Holocene age for Monte Verde challenges the timeline of human colonization of South America. *Science* 391, 1283-1288, doi:10.1126/science.adw9217.",
+    "tier": "contested"
+   },
+   "disputed_by": [
+    {
+     "what": "the 2026 restudy itself",
+     "source": "Waters et al. (2026). Evaluation of the Geoarchaeological Study that Proposes a Middle Holocene Age for Monte Verde. *PaleoAmerica* 12, 144-146, doi:10.1080/20555563.2026.2699013.",
+     "why": "a published evaluation of the geoarchaeological study behind the mid-Holocene age. NEW THIS PASS: a16’s note describes the rebuttals as researchers speaking out, and at least one of them is in print and citable."
+    }
+   ]
+  },
+  "s04": {
+   "from": 11500,
+   "to": 11500,
+   "best": 11500,
+   "method": "direct dating of the infant remains, with the USR1 genome sequenced to ~17x",
+   "holds": "Two infants at Upward Sun River, dated to around 11,500 ya. USR1 is basal to every other sequenced Native American -- a distinct Ancient Beringian population. The same paper dates the branchings: Ancient Beringians split off ~22,000-18,100 ya, and the northern and southern Native American branches diverged ~17,500-14,600 ya, \"probably ... south of the North American ice sheets\".",
+   "source": "Moreno-Mayar et al. (2018). Terminal Pleistocene Alaskan genome reveals first founding population of Native Americans. *Nature* 553, 203-207, doi:10.1038/nature25173.",
+   "tier": "solid",
+   "finds": [
+    {
+     "what": "the dated branch points of the whole founding population",
+     "caveat": "These are MODELLED divergence dates from genomes, not dates on anything excavated at Upward Sun River. They belong to the population, not to this site, and the game should not treat them as occupation at this pin."
+    }
+   ]
+  },
+  "sa19": {
+   "from": 27000,
+   "to": 18700,
+   "best": 27000,
+   "method": "three methods in agreement on one unit: OSL on quartz, U/Th on a sloth osteoderm, and AMS radiocarbon on microcharcoal, all with lab codes",
+   "holds": "Unit III4, the layer holding the three worked giant-sloth osteoderms, is dated by OSL to 25.1 +/- 2 ka, by U/Th on an osteoderm to 27.0 +/- 2 ka, and by radiocarbon on microcharcoal at the same depth to 27,402 BP. The dated series for the site runs down to 18,700 +/- 900. Every figure checked against the paper this pass and matching the anchor.",
+   "source": "Pansani et al. (2023). Evidence of artefacts made of giant sloth bones in central Brazil around the last glacial maximum. *Proceedings of the Royal Society B* 290, doi:10.1098/rspb.2023.0316.",
+   "tier": "contested",
+   "finds": [
+    {
+     "what": "three giant-ground-sloth osteoderms, perforated and abraded",
+     "caveat": "The traceological study concludes they were worked BEFORE the bone fossilised, which is what ties them to people rather than to later damage. The ornaments are not what dates the layer -- the OSL, U/Th and radiocarbon do."
+    }
+   ]
+  },
+  "r04a": {
+   "from": 74200,
+   "to": 73560,
+   "best": 73880,
+   "method": "astronomically calibrated 40Ar/39Ar on sanidine crystals from Toba ash in the Lenggong Valley, Malaysia, 350 km from the source",
+   "holds": "The eruption itself, dated to 73.88 +/- 0.32 ka. THIS BLOCK DATES THE ASH, NOT THE CATASTROPHE. The anchor is tagged contested because the human consequence is disputed, not because the age is: the paper calls its own figure \"an order-of-magnitude more precise than previous estimates\". The bounds here are the 1-sigma full external error, so a game reading them is reading the dating uncertainty and nothing else.",
+   "source": "Storey et al. (2012). Astronomically calibrated 40Ar/39Ar age for the Toba supereruption and global synchronization of late Quaternary records. *Proceedings of the National Academy of Sciences* 109, 18684-18688, doi:10.1073/pnas.1208178109.",
+   "tier": "solid"
+  },
+  "k11": {
+   "from": 79600,
+   "to": 48000,
+   "best": 74000,
+   "method": "optical dating of the sediment sequence, bracketing the Youngest Toba Tuff ashfall, with the stone industry logged through it",
+   "holds": "Occupation at Dhaba spanning \"the last ~80 thousand years\", with \"An unchanging stone tool industry ... spanning the Toba eruption of ~74 ka ... bracketed between ages of 79.6 +/- 3.2 and 65.2 +/- 3.1 ka\", and microliths appearing at ~48 ka. THE POINT OF THE ANCHOR IS THE WORD UNCHANGING: people were here before the ash, after the ash, and knapping the same way.",
+   "source": "Clarkson et al. (2020). Human occupation of northern India spans the Toba super-eruption ~74,000 years ago. *Nature Communications* 11, doi:10.1038/s41467-020-14668-4.",
+   "tier": "solid"
+  },
+  "ca10": {
+   "from": 194400,
+   "to": 122700,
+   "best": 158000,
+   "method": "a Bayesian model combining single-grain OSL and pIRIR ages on the cave sediments, 50 AMS radiocarbon determinations, and mtDNA branch-shortening constraints",
+   "holds": "DENISOVA 2, the deciduous molar, modelled to 194,400-122,700 years at 95.4%. The paper states the Denisovans \"were present at the site as early as 195,000 years ago\", that all Neanderthal fossils there \"date to between 80,000 and 140,000 years ago\", and that \"the youngest Denisovan dates to 52,000-76,000 years ago\". THESE ARE MODELLED SEDIMENT-PLUS-GENETICS AGES, NOT DIRECT DATES ON THE FOSSILS, and the anchor already says so.",
+   "source": "Douka et al. (2019). Age estimates for hominin fossils and the onset of the Upper Palaeolithic at Denisova Cave. *Nature* 565, 640-644, doi:10.1038/s41586-018-0870-z.",
+   "tier": "solid",
+   "gap": "THE BLOCK IS DENISOVA 2 ALONE, not the Denisovan presence as a whole. The occupation runs much younger -- the youngest Denisovan is 52,000-76,000 -- but that is a different fossil with its own model, and collapsing the two into one 194,400-52,000 band would invent a continuity the paper does not claim."
+  },
+  "se10": {
+   "from": 164000,
+   "to": 131000,
+   "best": 150000,
+   "method": "Bayesian modelling of three independent methods: luminescence on the sedimentary matrix, U-series on an overlying flowstone, and U-series-ESR on associated faunal teeth",
+   "holds": "\"The age of the fossil-bearing breccia ranges between 164-131 kyr\". The molar is attributed to a Denisovan on tooth structure and enamel palaeoproteomics, with close affinities to the Xiahe specimen. THE DATE IS ON THE BRECCIA THAT HELD THE TOOTH, not on the tooth.",
+   "source": "Demeter et al. (2022). A Middle Pleistocene Denisovan molar from the Annamite Chain of northern Laos. *Nature Communications* 13, doi:10.1038/s41467-022-29923-z.",
+   "tier": "solid"
+  },
+  "q03": {
+   "from": 34950,
+   "to": 33900,
+   "best": 34000,
+   "method": "compound-specific radiocarbon dating of hydroxyproline extracted from the bone, which dates the collagen and not any contaminant",
+   "holds": "The Salkhit skullcap dated \"to 34,950-33,900 Cal. BP (at 95% probability)\". AND THE SKULL IS A MODERN HUMAN: its complete mitochondrial genome \"falls within a group of modern human mtDNAs (haplogroup N) that is widespread in Eurasia today\". The anchor’s Denisovan interest is admixture in the population, not the identity of this individual, and a game reading this block should not place a Denisovan here.",
+   "source": "Devièse et al. (2019). Compound-specific radiocarbon dating and mitochondrial DNA analysis of the Pleistocene hominin from Salkhit Mongolia. *Nature Communications* 10, doi:10.1038/s41467-018-08018-8.",
+   "tier": "solid"
+  },
+  "na10": {
+   "from": 23000,
+   "to": 21000,
+   "best": 22000,
+   "method": "calibrated radiocarbon on Ruppia cirrhosa seed layers bracketing the footprint horizons, independently tested by radiocarbon on terrestrial pollen from the same horizons and by OSL on the footprint-bearing sediments",
+   "holds": "Human footprints on the shore of palaeolake Otero, \"stratigraphically constrained and bracketed by seed layers that yield calibrated radiocarbon ages between ~23 and 21 thousand years ago\" -- inside the Last Glacial Maximum, and OLDER THAN EVERY ROUTE INTO THE CONTINENT THIS MAP CARRIES. The ice-free corridor (ic01) is not open until 15,600 and not liveable until ~13,000; the coast (ic02) clears after 17,000. That is the whole of why the site matters and the whole of why it is fought over.",
+   "source": "Bennett et al. (2021). Evidence of humans in North America during the Last Glacial Maximum. *Science* 373, 1528-1531, doi:10.1126/science.abg7586.",
+   "source2": "Pigati et al. (2023). Independent age estimates resolve the controversy of ancient human footprints at White Sands. *Science* 382, 73-75, doi:10.1126/science.adh5007. The independent test, and the reason this block is built with bounds at all rather than held.",
+   "tier": "contested",
+   "disputed_by": [
+    {
+     "what": "whether the bracketing seed ages are thousands of years too old",
+     "source": "Madsen et al. (2022). Comment on \"Evidence of humans in North America during the Last Glacial Maximum\". *Science* 375, doi:10.1126/science.abm4678.",
+     "why": "a hard-water reservoir effect. Ruppia cirrhosa is an aquatic plant and can take up carbon from old dissolved groundwater rather than from the air, which would make a radiocarbon age far older than the plant. The Comment asks for independent verification \"through other means\" and PUBLISHES NO REPLACEMENT CHRONOLOGY -- which is precisely why it is a dispute and not an `alt`."
+    },
+    {
+     "what": "the Last Glacial Maximum age of the tracks, still contested in print two years after it was called resolved",
+     "source": "Steffen (2025). Comment on North American Pacific Coastal Migration Theory and the Last Glacial Maximum Age of Human Tracks at White Sands, New Mexico. *PaleoAmerica*, doi:10.1080/20555563.2025.2600141.",
+     "why": "NOT READ, AND SO NOT CHARACTERISED. The publisher returned 403 to an automated request. What is recorded is only that a Comment on the LGM age of the White Sands tracks was published in PaleoAmerica on 2025-12-11, title and DOI verified against Crossref. The map does not know what it argues and does not guess. It is here because pigati2023 is titled \"Independent age estimates RESOLVE the controversy\", and a block that carried that title as the last word would be telling the game the argument is over when the journals say it is not."
+    }
+   ],
+   "answered_by": [
+    "Pigati et al. (2023). Independent age estimates resolve the controversy of ancient human footprints at White Sands. *Science* 382, 73-75, doi:10.1126/science.adh5007. The test madsen2022 asked for, run on different material: radiocarbon on terrestrial pollen from the same horizons as the Ruppia seeds, plus OSL on the sediments within the footprint-bearing sequence. It reports \"the chronologic framework originally established for the White Sands footprints is robust\". It answers the reservoir objection directly, because pollen and quartz do not take up old groundwater carbon."
+   ]
+  }
+ },
+ "not_built": {
+  "a13": "BERINGIA. The request asks for a dated block here and says Act III’s window closes on it. The founder ruled the same day that a13 is a map label and not a site, and it is now tagged `marker: true`. A marker with a dated block would contradict both the ruling and check k3. RECOMMENDATION: Act III closes on ic02, which is a real dated door with a real source.",
+  "n02": "FOLSOM. Both publications verified -- Meltzer et al. 2002 (American Antiquity 67:5-36) and the 2006 monograph -- and BOTH ARE PAYWALLED. No age figure was read, so nothing is written. The map’s \"~12,900 ya\" stays unsourced rather than being dressed in a citation that was not read.",
+  "heinrich": "THE HEINRICH EVENTS (request item 22). Hemming 2004 is the right review and is paywalled and absent from Europe PMC. No ages were read, so the entry is not built. It needs either a reachable source or a ruling."
+ },
+ "entries": {
+  "lgm": {
+   "label": "The Last Glacial Maximum",
+   "from": 26500,
+   "to": 19000,
+   "best": 26500,
+   "method": "5,704 radiocarbon, 10Be and 3He ages compiled across ice sheets and mountain glaciers",
+   "holds": "The ice sheets GREW to their maximum positions between 33,000 and 26,500 ya, and \"nearly all ice sheets were at their LGM positions from 26.5 ka to 19 to 20 ka\". Northern Hemisphere deglaciation begins 19,000-20,000 ya. The map’s ICE layer already draws the Laurentide peak at 21,000; THIS is the dated window behind it.",
+   "source": "Clark et al. (2009). The Last Glacial Maximum. *Science* 325, 710-714, doi:10.1126/science.1172873.",
+   "tier": "solid"
+  },
+  "megafauna_na": {
+   "label": "The North American megafauna extinction",
+   "from": 12000,
+   "to": 10000,
+   "best": 11000,
+   "radiocarbon": true,
+   "method": "last appearance dates compiled across 35 genera, with a test of whether the gaps are sampling error",
+   "holds": "RADIOCARBON YEARS. The last appearance dates of 16 of the 35 extinct genera \"securely fall between 12,000 and 10,000 radiocarbon years ago (approximately 13,800-11,400 calendar years B.P.)\", and the analysis argues the other 19 are absent through sampling error rather than staggered extinction -- so the chronology reads as ONE synchronous event.",
+   "source": "Faith et al. (2009). Synchronous extinction of North America's Pleistocene mammals. *PNAS* 106, 20641-20645, doi:10.1073/pnas.0908153106.",
+   "tier": "solid",
+   "gap": "NORTH AMERICA ONLY. The request asked for extinction windows BY REGION; this pass found a citable window for one region. South America, Eurasia and Australia are not sourced and are not guessed."
+  },
+  "iup_levant": {
+   "label": "The Initial Upper Palaeolithic in the Levant (the blade floor)",
+   "from": 50000,
+   "to": 48000,
+   "best": 50000,
+   "method": "radiocarbon and optically stimulated luminescence on the recent excavations at Boker Tachtit, Negev",
+   "holds": "\"the IUP starts as early as around 50,000 y ago, and the later IUP phase dates to 48,000 y ago\". The same paper reports that Late Middle Palaeolithic and early IUP populations \"both inhabited the Negev 50,000 y ago\", and calls the Middle-to-Upper transition \"a fast-evolving process\". THE GAME MAY MOVE ITS BLADE FLOOR TO 50,000 AND CITE THIS: the floor it was already using is the figure the paper publishes, which was luck rather than sourcing until now.",
+   "source": "Boaretto et al. (2021). The absolute chronology of Boker Tachtit (Israel) and implications for the Middle to Upper Paleolithic transition in the Levant. *Proceedings of the National Academy of Sciences* 118, doi:10.1073/pnas.2014657118.",
+   "tier": "solid",
+   "gap": "BOKER TACHTIT ONLY. The request named Boker Tachtit, Ksar Akil and Manot. Boker Tachtit is the one with a published absolute chronology for the IUP itself; Manot (z11) and Ksar Akil (o17) are anchors on this map and carry their own dated blocks already. This window is not a Levant-wide claim about when blades begin -- it is the dated start of the IUP at one site, which is the best the record offers for a floor."
+  }
+ },
+ "questions": {
+  "L1": "FLINT AND CHERT IN LIMESTONE AND CHALK -- HALF SOURCED, AND THE HALF THAT IS MISSING IS THE ONE THE RULE RESTS ON. The lead has two parts. PART TWO, that flint was the Levant’s knapped stone in the Middle Palaeolithic, IS NOW SOURCED: Ekshtain et al. (2016) on Amud Cave, subunits dated ~68 and ~55 ka, reports that \"The lithic assemblages are made exclusively of flint\", with local material abundant and 30-40% carried from beyond the daily territory, probably over 60 km (doi:10.1002/gea.21585, abstract read 2026-12-03). PART ONE, that flint and chert FORM AS NODULES AND BEDS IN LIMESTONE AND CHALK, IS NOT SOURCED. It is ordinary sedimentary geology and certainly true, but this pass found no paper this map had read that states it, and the map does not cite what it has not opened. THAT IS THE HALF THE GAME’S RULE ACTUALLY DEPENDS ON, because the rule reads tool stone off GLiM’s carbonate class. Until it is sourced the game should keep showing the carbonate rule as its own choice, not as the record. A petrology or sedimentology reference would settle it in one citation; it needs a reading pass, not a ruling.",
+  "L2": "BLADES NOT BEFORE 50,000 YA -- SOURCED, AND THE GUESS WAS RIGHT. See entries.iup_levant. Boaretto et al. (2021) date the Initial Upper Palaeolithic at Boker Tachtit to ~50,000 ya, with a later IUP phase at 48,000 (doi:10.1073/pnas.2014657118, abstract read 2026-12-03). The game may move its Blades floor to the block’s `from` of 50,000 and cite the paper. Note what the same paper says next, because it bears on how the game models the transition: Late Middle Palaeolithic and early IUP populations BOTH inhabited the Negev at 50,000 ya, so a hard switch from one toolkit to the next at a single date would misrepresent it.",
+  "C26": "YES -- the 1-kyr smoothing should stop the game reading the sea curve finer. Measured on this map: across Meltwater Pulse 1A, 14,700-14,300 ya, the curve rises 1.3 m, where the literature puts the pulse at 14-20 m. A 1 kyr Gaussian on points centuries apart cannot resolve a four-century event. Read it no finer than ~1,000 years, and do not time any flooding event shorter than that from it.",
+  "C27": "ICEDATA holds nadi1 (North American -- LAURENTIDE AND CORDILLERAN BOTH, from 25,000), dated1 (Eurasian/Fennoscandian, from 38,000) and patice (Patagonian, from 35,000). The Cordilleran is therefore already covered. SIBERIAN: nothing, and a source for it would be new research and a new approved source. BERINGIAN: nothing, and that is the right answer -- the unglaciated refugium is the whole point of the standstill.",
+  "C28": "SETTLED AND LIVE. The eastern lobe runs to 240 E, published in 620d7fa and cbb3407. All twelve Pacific anchors centre, Beringia among them at 188. The board can cross 180 and use longitudes up to 240.",
+  "B25_end_date": "THE GAME’S END DATE IS SHAWN’S CALL, NOT RESEARCH. If the walk should close on a dated block rather than a label, the candidates this pass can offer with sources are: CLOVIS at 13,050-12,750 cal BP (Waters et al. 2020), which is the conventional close and is what the ERA label already approximates; or the northern/southern divergence at 17,500-14,600 ya (Moreno-Mayar et al. 2018), which is when the walk actually branched. Recommendation: CLOVIS, because it is a tight, well-sourced window and it is where the request’s own Act IV ends."
+ },
+ "covers": {
+  "published": [
+   "a16",
+   "ca10",
+   "ic01",
+   "ic02",
+   "k11",
+   "n01",
+   "na10",
+   "na11",
+   "q03",
+   "r04a",
+   "s04",
+   "sa19",
+   "se10"
+  ],
+  "on_the_page": 42,
+  "not_published": [
+   "a07",
+   "ae12",
+   "eg13",
+   "g05",
+   "g07",
+   "g08",
+   "h01",
+   "h02",
+   "h04",
+   "h06",
+   "h07",
+   "il12",
+   "il13",
+   "il14",
+   "il15",
+   "il16",
+   "iq12",
+   "ir10",
+   "na12",
+   "na13",
+   "na14",
+   "na15",
+   "na16",
+   "na17",
+   "na18",
+   "o17",
+   "ye10",
+   "z11",
+   "z13"
+  ],
+  "why": "This file is the Americas sourcing pass and the Asian leg: the blocks built under the founder rulings of 2026-12-02 and 2026-12-03, each one read in a document that was opened. The anchors under `not_published` ALSO carry a dated block on the page, built in earlier passes, and they are not in here and not yet held by the checks in this pass. checks. Founder ruling 2026-12-03 (flag G): widening the checks to all of them is its own pass, after publication. Read the page for those; read this for these."
+ }
+}
