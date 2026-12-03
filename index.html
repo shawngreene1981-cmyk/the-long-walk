@@ -1083,7 +1083,7 @@
     <div class="eyebrow">Full dataset build · Evolution of <code>the_long_walk.html</code> · Companion to Correction #6</div>
     <h1>The Long Walk, interactive: <em>network, ghosts &amp; reconvergence</em></h1>
     <div class="sub">A real, pannable, zoomable map — not the fixed schematic — scrubbing through deep time. This build demonstrates three new mechanics in one place: a Green Sahara that greens, fills with rivers and dries again with the actual humid-period record, African origin nodes that appear on their own dated evidence instead of one fixed pin, and "ghost branches" — lineages that fade to grey and vanish to a faint marker when they die out, with a new bright marker lighting the same ground later when someone else arrives.</div>
-    <div class="protoflag">COMPLETE BUILD — the entire researched dataset is now on one scrubbable timeline: <span data-count="anchors">552</span> dated anchors across <span data-count="tiersWord">five</span> evidence tiers, <span data-count="routes">111</span> researched migration routes, <span data-count="forcedWord">three</span> forced routes, and <span data-count="textsWord">one</span> text lineage — including the Siberian spine that carries the Ancient North Eurasian line to the Arctic — drawing progressively across their own real date windows, <span data-count="walkbacks">15</span> gold leader walk-back lines, and <span data-count="connectors">6</span> African corridor connectors linking the origin nodes so the story no longer starts abruptly with the southern migration. The timeline reaches back <span data-count="oldestSpan">1.8 million</span> years, so the contested Gibraltar hominin claims and the pre-<em>sapiens</em> Luzon evidence sit at real dated positions rather than floating outside it. Scrub or hit Play below.</div>
+    <div class="protoflag">COMPLETE BUILD — the entire researched dataset is now on one scrubbable timeline: <span data-count="anchors">586</span> dated anchors across <span data-count="tiersWord">six</span> evidence tiers, <span data-count="routes">114</span> researched migration routes, <span data-count="forcedWord">three</span> forced routes, and <span data-count="textsWord">one</span> text lineage — including the Siberian spine that carries the Ancient North Eurasian line to the Arctic — drawing progressively across their own real date windows, <span data-count="walkbacks">15</span> gold leader walk-back lines, and <span data-count="connectors">6</span> African corridor connectors linking the origin nodes so the story no longer starts abruptly with the southern migration. The timeline reaches back <span data-count="oldestSpan">1.8 million</span> years, so the contested Gibraltar hominin claims and the pre-<em>sapiens</em> Luzon evidence sit at real dated positions rather than floating outside it. Scrub or hit Play below.</div>
   </header>
 
   <!-- On a phone the 15 toggles below become a bottom sheet behind this
@@ -1102,7 +1102,7 @@
     <label class="toggle-item"><input type="checkbox" id="toggleDeserts" checked> <span class="toggle-text">Deserts <em>(and Arabia greening)</em></span></label>
     <label class="toggle-item"><input type="checkbox" id="toggleTundra" checked> <span class="toggle-text">Tundra <em>(the open ground, moving with the ice)</em></span></label>
     <label class="toggle-item"><input type="checkbox" id="toggleNodes" checked> <span class="toggle-text">Origin nodes</span></label>
-    <label class="toggle-item"><input type="checkbox" id="toggleAnchors" checked> <span class="toggle-text">Researched anchors (<span data-count="nonLeaderAnchors">518</span>)</span></label>
+    <label class="toggle-item"><input type="checkbox" id="toggleAnchors" checked> <span class="toggle-text">Researched anchors (<span data-count="nonLeaderAnchors">552</span>)</span></label>
     <label class="toggle-item"><input type="checkbox" id="toggleLeaders" checked> <span class="toggle-text">Leader pins &amp; walk-backs (<span data-count="leaders">34</span> + <span data-count="walkbacks">15</span>)</span></label>
     <label class="toggle-item"><input type="checkbox" id="toggleConnectors" checked> <span class="toggle-text">African corridors</span></label>
     <label class="toggle-item"><input type="checkbox" id="togglePresapiens"> <span class="toggle-text">Pre-<em>sapiens</em> tier (<span data-count="presapiensGated">10</span> anchors before <span data-count="presapiensFloor">350,000</span> ya)</span></label>
@@ -4634,8 +4634,15 @@ window.addEventListener('orientationchange', function(){
 //
 // A typed count and a computed count will always diverge eventually, so every
 // number in the prose is now derived here and injected into a
-// [data-count] span. The literals left in the HTML are the correct values and
-// serve only as a fallback if this script fails; nothing is maintained by hand.
+// [data-count] span. The literals left in the HTML are a fallback for the case
+// where this script never runs, and they are GENERATED, not typed:
+// geowork/counts/patch_header_counts.py rewrites every one of them from the same
+// arrays this function counts, as the last step of the build, and
+// geowork/counts/check_header_counts.py fails the gate if a literal and the
+// value this function computes ever disagree. They did disagree, for a long
+// time: on 2026-12-03 four of the fourteen were stale -- 552 anchors against
+// 586, 518 against 552, 111 routes against 114, five tiers against six -- under
+// an earlier version of this comment that called them the correct values.
 //
 // NOTE ON THE PRE-SAPIENS TOGGLE, because two different numbers are defensible:
 // the nonsapiens STATUS tier holds 26 anchors, but the toggle does not gate
