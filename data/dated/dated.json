@@ -725,6 +725,17 @@
    "title": "Evidence of artefacts made of giant sloth bones in central Brazil around the last glacial maximum",
    "gives": "Unit III4, the layer with the worked osteoderms, dated by \"OSL dating of quartz ... to 25.1 +/- 2 thousand years ago, whereas U/Th dating of osteoderm ... dates the same unit to 27.0 +/- 2 thousand years ago, and radiocarbon dating of microcharcoal from the same depth to 27 402 BP\"; the three modified osteoderms were worked before the bone fossilised. Every figure matches sa19’s existing prose"
   },
+  "vialou2017": {
+   "doi": "10.15184/aqy.2017.101",
+   "first": "Vialou",
+   "year": 2017,
+   "journal": "Antiquity",
+   "vol": "91",
+   "pages": "865-884",
+   "read": "full text",
+   "title": "Peopling South America's centre: the late Pleistocene site of Santa Elina",
+   "gives": "READ IN FULL 2026-12-04 from the PDF. CROSSREF METADATA CHECKED 2026-12-04: title, five authors (Vialou, Benabdelhadi, Feathers, Fontugne, Vialou), 2017, Antiquity 91(358), 865-884 — all agree with the citation the founder ruled. Reference [10] of pansani2023, and the source Pansani cites for the whole Santa Elina dating series. THE LITHIC COUNTS ARE HERE AND NOT IN PANSANI: \"The lithic industry comprised approximately 330 pieces, mostly limestone flakes, of which 100 were peripherally retouched\", in the Unit III (4) & (3) section. Read that sentence closely — the 100 are 100 OF THE 330 PIECES, which are mostly limestone flakes; they are not 100 limestone flakes, which is what sa19 said until 2026-12-04. SO IS EVERY LAB CODE sa19 QUOTES, and none of those figures is in Pansani either: Table 1 gives \"GIFA 99177 microcharcoal 27 B 3.10 III (4) 23 120 ±260\" calibrated to \"27 818-26 887\" with a median of 27 402, and \"Th/U SE 9402 bone 26 C 3.10 III (4) 27.0 ±2.0\"; the prose gives the osteoderms \"uranium-thorium dated to 27 000 ±2000 BP\". ON UW 609: the most ancient date was \"obtained from the test pit sunk into Unit IV\", was 35 500±2400 BP in Feathers 2005, and has been \"refined to 27 800±2700 BP (UW 609)\". The Unit III (4) quartz was \"dated at 25 100±2500 (UW 465) and 22 500±1500 (UW 462)\", and Unit II (3) \"around 18 700 ±900 (UW 464)\". So 27,800 is a REVISED OSL age on Unit IV from a test pit, not a date on the ornament layer, which is why sa19 no longer leads with it. TWO ORNAMENTS HERE, NOT THREE: \"Two modified osteoderms ... probably ornaments\". This is the first report of them and the count sa19 carried until 2026-12-04; pansani2023 examined them and identifies three. PAYWALLED: the PDF is under geowork/dl/vialou/ and is NOT committed, so the fragments above are the record, and americas/check_sa19.py checks the figures on the page against them rather than against remembered ones"
+  },
   "pansani2023b": {
    "doi": "10.1002/jqs.3553",
    "first": "Pansani",
@@ -1013,8 +1024,8 @@
    "to": 18700,
    "best": 27000,
    "method": "three methods in agreement on one unit: OSL on quartz, U/Th on a sloth osteoderm, and AMS radiocarbon on microcharcoal, all with lab codes",
-   "holds": "Unit III4, the layer holding the three worked giant-sloth osteoderms, is dated by OSL to 25.1 +/- 2 ka, by U/Th on an osteoderm to 27.0 +/- 2 ka, and by radiocarbon on microcharcoal at the same depth to 27,402 BP. The dated series for the site runs down to 18,700 +/- 900. Every figure checked against the paper this pass and matching the anchor.",
-   "source": "Pansani et al. (2023). Evidence of artefacts made of giant sloth bones in central Brazil around the last glacial maximum. *Proceedings of the Royal Society B* 290, doi:10.1098/rspb.2023.0316.",
+   "holds": "Unit III4, the layer holding the three worked giant-sloth osteoderms, is dated by OSL to 25.1 +/- 2 ka, by U/Th on an osteoderm to 27.0 +/- 2 ka, and by radiocarbon on microcharcoal at the same depth to 27,402 BP -- the three figures Pansani et al. 2023 gives, the last of which is the median of Vialou of the Gif-99177 calibration in Vialou et al. 2017, which Pansani cites for exactly that figure. The dated series for the site runs down to 18,700 +/- 900 (UW 464), which is from Vialou and is in no sentence of Pansani: every lab code this anchor quotes comes from Vialou et al. 2017, cited here since 2026-12-04. Every figure checked against the paper that publishes it, and matching the anchor.",
+   "source": "Pansani et al. (2023). Evidence of artefacts made of giant sloth bones in central Brazil around the last glacial maximum. *Proceedings of the Royal Society B* 290, doi:10.1098/rspb.2023.0316. Vialou et al. (2017). Peopling South America's centre: the late Pleistocene site of Santa Elina. *Antiquity* 91, 865-884, doi:10.15184/aqy.2017.101. Reference [10] of Pansani, and the source of the lab-code series and the lithic counts.",
    "tier": "contested",
    "finds": [
     {
