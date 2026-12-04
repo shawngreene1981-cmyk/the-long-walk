@@ -345,19 +345,28 @@ shape:
 | `tradition` | 6 | pentagon (hollow) | yes |
 | `hoax` | 2 | square (hollow) | yes |
 | `approx` | 1 | circle, **hollow** | yes |
-| `demographic` | **0** | circle, filled | **NO — see below** |
+| `demographic` | **0** | **filled hexagon** | yes — fixed 2026-12-04 |
 | any anchor with a `leader` | 34 | star | yes |
 
 And the popup names the tier in words, in capitals, at the top: `g07` reads
 **APPROXIMATE — THE FIGURE IS NOT SOURCED**. So a reader who cannot tell the hues apart
 can still get every tier from the shape and the words.
 
-**THE ONE COLLISION IS LATENT, NOT LIVE.** `demographic` has no branch in `SHAPE_OF`, so
-it falls through to a filled circle — the same mark as `solid`, told apart by `#b06a7a`
-against `#e5a75f` and nothing else. It has **no anchors on it today**, which is the only
-reason this is not already a defect. **The first anchor given `demographic` makes it one.**
-Cheapest fix, and it should happen before that anchor rather than after: give
-`demographic` a shape of its own in `SHAPE_OF` and a label in `SHAPE_LABEL`.
+**THE ONE COLLISION WAS LATENT, AND IS NOW FIXED (ruled and done 2026-12-04).**
+`demographic` had no branch in `SHAPE_OF`, so it fell through to a filled circle — the
+same mark as `solid`, told apart by `#b06a7a` against `#e5a75f` and nothing else. It had
+no anchors, which is the only reason it was not already a defect, and the first anchor
+given `demographic` would have made it one silently.
+
+It now draws a **filled hexagon**, and `SHAPE_LABEL` calls it a contested-scale site. The
+capability markers draw a hexagon too, but a **hollow** one, in their own colours and on
+their own layer; filled against hollow is the same channel that already separates `solid`
+from `approx`, and `markers/check_shapes.py` k5 holds the two apart.
+
+**The check is the part that generalises.** `markers/check_shapes.py` asserts that no two
+of the seven tiers share a (shape, filled-or-hollow) signature — **all seven, including
+the ones with no anchors**, because a latent collision is the only kind that gets
+published. It goes red on the page as it stood before this fix.
 
 **Where hue is still doing work alone, and these were NOT measured** — each needs looking
 at in the pass, not assuming:
@@ -373,6 +382,51 @@ at in the pass, not assuming:
 **What a pass should produce, beyond recolouring:** a render-level check that fails when a
 category is distinguishable by hue alone, in the same shape as the existing render checks.
 Recolouring without that check is a thing the next six categories undo.
+`markers/check_shapes.py` is that check for the anchor layer, and the model for the rest.
+
+### WHAT THE GAME USES, asked for and answered 2026-12-04
+
+Founder ruling 2026-12-04: the map's pass happens **after the Long Walk's Part A
+playtest**, and uses **the same palette approach** as the game. Shawn picked "panel 2" in
+the game's simulation. The Long Walk paper-design session was asked which deficiency that
+is, and answered from its own files (the-long-walk-game at commit `318801b`):
+
+- **Panel 2 is DEUTERANOPIA**, simulated at full severity. The sheet is a 2x2 grid in the
+  order normal, deuteranopia, protanopia, tritanopia, and each panel is labelled in the
+  image. Its own caveat: at full severity this is a lead, not a diagnosis — Shawn may
+  be milder (deuteranomaly). **Newer game frames put deuteranopia FIRST**, so "panel 2"
+  must not be read off those.
+- **Simulation**: Machado, Oliveira & Fernandes 2009 (IEEE TVCG 15(6)), Table 1, severity
+  1.0, applied in linear RGB.
+- **Distance**: CIEDE2000 (Sharma, Wu & Dalal 2005), on CIELAB from sRGB at D65.
+- **Measured as drawn**, alpha-composited over the base colour, not as raw swatches.
+- **Thresholds** (the game's own design numbers, not a standard): every pair at least
+  **12** apart in all four views, dimmed pairs at least **9**, each ramp step at least
+  **6 L\*** in order in every view.
+- **Colour encodes ONE ordered quantity**, on a single lightness ramp, because lightness
+  survives every dichromacy and greyscale. Everything categorical gets a non-colour
+  channel and the colour is redundant on top.
+- **Its checker** (`tools/check_access.py`) fails if a meaning has no channel besides hue,
+  if the thresholds fail in any view, or if the rendered swatches reduced to lightness
+  only differ by under 2 L\* mean. Its first run caught a real fault.
+
+**The map's numbers are also measured, and the two floors already agree.** `README.md`
+records the border palette retuned from a worst pair of 4.8 ΔE under deuteranopia to
+14.2, and 5.4 to 13.8 under protanopia, with **"pairs under ΔE 12, any vision" taken
+from 6 to 0**. So the bar the palette ruling set for this map is **ΔE 12** — the
+same number the game uses. (A 10.1 ΔE figure also appears in the README and is NOT a
+floor: it is the best a one-colour-per-nation hill-climb reached for the Native nations
+layer, which FAILED the bar of 12 and was replaced by a two-colour scheme at 13.8.)
+
+Both sides are measured, so neither is "by eye", and the floor is not in dispute. What
+remains to share is the **method** and the rule that nothing is distinguished by hue
+alone. The map's borders are **categorical** and the game's food ramp is **ordinal**, so
+the palettes themselves need not match and probably should not.
+
+**Not yet established:** whether the map's 4.8 → 14.2 figures were computed with the
+same simulation (Machado) and the same metric (CIEDE2000) as the game's. Until that is
+confirmed the two sets of numbers are not directly comparable, and that comparison is the
+first task of the pass, not the retuning.
 
 ---
 
