@@ -130,6 +130,8 @@
   .controls{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
   .ctrl-btn{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--parchment);background:var(--paper-2);border:1px solid var(--line);border-radius:2px;padding:9px 14px;cursor:pointer;}
   .ctrl-btn:hover{border-color:var(--amber-bright);color:var(--amber-bright);}
+  .pace-btn{padding:9px 10px;}
+  .pace-btn.on{border-color:var(--amber-bright);color:var(--amber-bright);background:rgba(242,191,124,.10);}
 
   .legend-row{display:flex;gap:16px;margin:16px 0 6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--parchment-dim);flex-wrap:wrap;}
   .legend-row span{display:inline-flex;align-items:center;gap:6px;}
@@ -1184,6 +1186,7 @@
       <div class="controls">
         <button class="ctrl-btn" id="btnPlay">Play ▶</button>
         <button class="ctrl-btn" id="btnRestart">Restart ↺</button>
+        <span class="pace-ctl" style="display:inline-flex;align-items:center;gap:4px;margin-left:10px"><span style="font-size:11px;letter-spacing:.06em;opacity:.75">SPEED</span><button class="ctrl-btn pace-btn" data-speed="0.5" title="Slow playback. The pacing shape is the same at every speed.">SLOWER</button><button class="ctrl-btn pace-btn on" data-speed="1.0" title="Normal-speed playback. The pacing shape is the same at every speed.">NORMAL</button><button class="ctrl-btn pace-btn" data-speed="1.5" title="Fast playback. The pacing shape is the same at every speed.">FASTER</button></span>
         <span class="dated-step" style="display:inline-flex;align-items:center;gap:4px;margin-left:10px">
           <button class="ctrl-btn" id="btnDatedPrev" title="Step back to the previous dated moment in view">|◀</button>
           <span style="font-size:11px;letter-spacing:.06em;opacity:.75">DATED MOMENT</span>
@@ -3931,6 +3934,46 @@ function sliderAtYearsExact(target){
 scrub.addEventListener('input', ()=>{ markUserDriven(); pause(); render(+scrub.value); });
 
 const DURATION = 92000;
+// ===================== PACE BY EVENT DENSITY =====================
+// FOUNDER-RULED 2026-12-06: "the map plays way too fast... especially in the later eras."
+// Playback pace follows how much the map CHANGES, not how many years pass.
+//
+// Measured before any of this was built: the last 6,000 years carry 98% of everything
+// dated on this map -- 23,539 of 23,976 anchors, route ends and polity starts and stops --
+// and got 46% of the run. "After Contact" alone ran at 1,993 events a second against 0.6
+// in The Thaw. Flat pacing over an age-weighted bar is what produced that.
+//
+// PACE[] is a dwell multiplier per 20 slider units, built by geowork/speed/patch_pace.py
+// from the page's own ERA, ROUTES, TERRITORIES, FORCED, TRADE, act records and the Grant
+// et al. 2012 sea curve. 1000 means "today's speed"; higher lingers, lower hurries.
+//
+// IT COUNTS CONTINUOUS CHANGE TOO, and that correction mattered. Paced on dated records
+// alone, The Ice fell to 0.58x of its current time and The Thaw to 0.46x -- because almost
+// nothing in them is a dated row. What happens there is the ice margin retreating and the
+// shelves drowning, which no count of start dates can see. Sea-level change is read as a
+// rate from the page's own curve, and only where the page actually DRAWS a shoreline:
+// below COAST_FLOOR it is measured, above COAST_APPROX_LIMIT nothing is drawn and it
+// counts for nothing. The Ice and The Thaw now run SLOWER than today, which is right --
+// that is when the world visibly changes shape.
+//
+// Limits, not just a curve: no stretch runs more than 4.5x slower or 2x faster than
+// today's flat pace. Without them the deep past is simply deleted to pay for the last
+// millennium, which is not what was asked for.
+const PACE = [500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,694,1086,1545,2006,2396,2651,2728,2622,2359,2007,1652,1371,1193,1077,989,920,894,971,1180,1476,1791,2077,2301,2429,2435,2321,2141,1988,1913,1875,1798,1660,1501,1383,1357,1394,1419,1371,1233,1033,818,648,576,614,711,801,849,838,770,666,560,500,500,546,609,671,728,786,851,927,1006,1069,1091,1058,968,839,700,585,513,500,500,500,536,597,666,734,792,848,911,995,1107,1243,1390,1524,1621,1665,1654,1598,1510,1415,1348,1356,1457,1619,1802,1980,2134,2256,2340,2387,2394,2357,2274,2154,2028,1934,1900,1914,1927,1890,1794,1672,1590,1608,1729,1903,2074,2210,2305,2362,2381,2357,2299,2248,2286,2508,2918,3363,3654,3658,3345];
+const PACE_STEP = 20;
+function paceAt(v){
+  const x = Math.max(0, Math.min(SLIDER_MAX, v)) / PACE_STEP;
+  const i = Math.min(PACE.length - 1, Math.floor(x));
+  const j = Math.min(PACE.length - 1, i + 1);
+  const t = x - i;
+  return (PACE[i] + (PACE[j] - PACE[i]) * t) / 1000;
+}
+// The speed control multiplies the whole curve. It is a rate, so FASTER is a bigger
+// number and the run gets shorter; the SHAPE of the pacing is identical at every setting.
+let paceSpeed = 1.0;
+window.__pace = {at: paceAt, speed: () => paceSpeed, set: s => { paceSpeed = s; },
+                 step: PACE_STEP, n: PACE.length};
+
 // THE PLAYHEAD IS KEPT HERE, NOT IN THE SLIDER, AND THAT IS THE WHOLE POINT.
 //
 // <input type="range"> has no step attribute, so its step is 1: assigning
@@ -3963,7 +4006,9 @@ function tick(now){
   const dt = now-lastT; lastT=now;
   if(playPos===null) playPos = +scrub.value;
   const prevPos = playPos;
-  playPos += (dt/DURATION)*SLIDER_MAX;
+  // Divided by the dwell multiplier: a dense stretch advances less per frame and so
+  // stays on screen longer. C1 below still runs afterwards and still wins.
+  playPos += (dt/DURATION)*SLIDER_MAX * paceSpeed / paceAt(playPos);
   // C1 (ruled 2026-09-17): slower only while a polity a route on this map delivers is spreading, the same at every
   // zoom, and held while an act banner shows. Playback only: a dragged slider never passes through here, so a date looks the same either way.
   if(BORDERS_ON && window.__bordersPace) playPos = window.__bordersPace(prevPos, playPos, dt, now);
@@ -3973,6 +4018,12 @@ function tick(now){
 }
 function play(){ playing=true; camBusy=false; drawFog(); lastT=null; playPos=+scrub.value; document.getElementById('btnPlay').textContent='Pause ❚❚'; rafId=requestAnimationFrame(tick); }
 function pause(){ playing=false; playPos=null; setTimeout(drawFog, 0); if(rafId) cancelAnimationFrame(rafId); document.getElementById('btnPlay').textContent='Play ▶'; }
+// The speed control. Pause is the Play button, which already toggles.
+document.querySelectorAll('.pace-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.pace-btn').forEach(o => o.classList.remove('on'));
+  b.classList.add('on');
+  paceSpeed = parseFloat(b.dataset.speed) || 1;
+}));
 document.getElementById('btnPlay').addEventListener('click', ()=>{
   markUserDriven();
   if(+scrub.value>=SLIDER_MAX){ const st=+scrub.min||0; scrub.value=st; render(st); }
