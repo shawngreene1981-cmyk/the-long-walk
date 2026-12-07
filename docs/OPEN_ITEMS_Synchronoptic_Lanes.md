@@ -5,7 +5,42 @@ Everything here is **unresolved or needs tightening before publication**. Items 
 out, with what settled them, rather than deleted — a resolved question is worth as much as an
 open one when the next person asks why a date on the chart is the date it is.
 
-Last reviewed 2026-12-03.
+Last reviewed 2026-12-04.
+
+---
+
+## PUBLISHED — 2026-12-04, THE VIALOU CITATION AND THE MEASURED DISTANCES
+
+**Founder-ruled**, twice in one day: the first ruling ordered a figure removed, the
+removal was held because the evidence did not support it, and the second ruling cited
+the paper instead and ordered publication. Live at
+https://shawngreene1981-cmyk.github.io/the-long-walk/
+
+| | |
+|---|---|
+| merge commit | **`404aff9`** — `--no-ff`, parents `da52e5f` and `10913d0` |
+| rollback point | **`da52e5f`**, the tip of `main` before this merge |
+| published `index.html` | sha256 `f4ba7d30fd466d35…`, 1,514,188 bytes |
+| hash check | committed blob and live page **identical**, **75 seconds** after the push |
+| checks at the gate | **26 arithmetic suites and 18 browser suites**, nothing red |
+| live checks | **11 named checks on the four anchors**, plus `check_live_batch.py`'s five |
+
+**What went live.** sa19 cites Vialou *et al.* 2017 (doi:10.15184/aqy.2017.101), the
+82nd citation: its lithic counts and its whole lab-code series now name the paper that
+publishes them, which Pansani does not restate. The three Nefud distances are measured
+figures, each sentence saying which distance it is. h06 carries its DOI. The
+`demographic` tier draws a filled hexagon instead of colliding with `solid`.
+
+**THE NEW LIVE CHECK, AND WHY IT IS NOT THE HASH AGAIN.**
+`geowork/americas/shot_anchors.py --live` opens sa19, h01, h06 and h07 by their `?a=`
+deep links on the published site and reads the text the browser laid out. Byte-identity
+proves the HTML is the same; it does not prove the popup opens.
+
+**A defect that only a picture could show, and it is a check now.** The first frames
+came back 708 css px tall, cutting sa19 off mid-sentence two paragraphs before one of
+the changes they were taken to show — Leaflet scrolls a tall note, and the capture
+inherited its height. All four anchors were clipped. The capture undoes it, and sa19
+measures 1,611 px.
 
 ---
 
