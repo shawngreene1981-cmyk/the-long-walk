@@ -132,6 +132,22 @@
   .ctrl-btn:hover{border-color:var(--amber-bright);color:var(--amber-bright);}
   .pace-btn{padding:9px 10px;}
   .pace-btn.on{border-color:var(--amber-bright);color:var(--amber-bright);background:rgba(242,191,124,.10);}
+  .playbar{position:fixed;left:0;right:0;bottom:0;z-index:1100;
+    display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+    padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+    background:var(--paper-2);border-top:1px solid var(--ghost-dim);
+    box-shadow:0 -8px 22px rgba(6,10,18,.55);}
+  /* :not(.on) matters. This block is emitted straight after .pace-btn.on, which
+     has the same specificity, so an unscoped .playbar .ctrl-btn would win on
+     source order and silently strip the lit button's amber wash and amber edge.
+     The first build did exactly that: the probe read the lit background back as
+     plain --paper. --ghost-dim, not --line, because --line reads 10.3 CIEDE2000
+     against the bar's --paper-2 -- it clears 12 on the HUD's --paper (13.7) and
+     stopped clearing it the moment the buttons moved onto the bar. */
+  .playbar .ctrl-btn:not(.on){background:var(--paper);border-color:var(--ghost-dim);}
+  .pb-year{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.07em;
+    color:var(--parchment);white-space:nowrap;margin-right:2px;}
+  .pb-sep{width:1px;height:20px;background:var(--line);margin:0 2px;}
 
   .legend-row{display:flex;gap:16px;margin:16px 0 6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--parchment-dim);flex-wrap:wrap;}
   .legend-row span{display:inline-flex;align-items:center;gap:6px;}
@@ -288,6 +304,10 @@
        readout directly above says the same thing far more legibly. */
     .ticks{display:none;}
     .controls{gap:8px;margin-top:12px;}
+    .playbar{gap:7px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));}
+    .playbar .ctrl-btn{flex:1 1 auto;min-height:44px;}
+    .pb-year{flex:1 0 100%;text-align:center;font-size:11.5px;margin:0 0 1px;}
+    .pb-sep{display:none;}
     .ctrl-btn{flex:1;min-height:44px;font-size:11px;}
     .yrbig{font-size:1.05rem;}
     .eralabel{font-size:13px;}
@@ -1272,6 +1292,7 @@
     </div>
   </section>
   <div class="sheet-scrim" id="lanesScrim" hidden></div>
+  <div class="playbar" id="playbar" role="group" aria-label="Playback controls"><span class="pb-year" id="pbYear">—</span><span class="pb-sep"></span></div>
   <div class="legend-row">
     <span class="legend-note" style="flex-basis:100%"><svg class="glyph" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#e5a75f" stroke="#0e1420" stroke-width="1.2"/></svg><svg class="glyph" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#e5a75f" fill-opacity="0.25"/></svg> <strong>Brightness is time, and only time.</strong> A mark is bright at its date and dims as the slider moves on, down to a faint version of the same shape. A dim mark is further in the past — it is <em>not</em> weaker evidence; evidence is the colour and shape, and the popup. Every mark stays clickable at every brightness. The three forced routes never dim.</span>
     <span><svg class="glyph" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#e0a75e" stroke-width="2"/><circle cx="7" cy="7" r="2" fill="#e0a75e"/></svg> Origin node — a source, not a site</span>
@@ -3467,6 +3488,7 @@ const scrub = document.getElementById('scrub');
 function render(sliderVal){
   const yearsAgo = yearsAgoFromSlider(sliderVal);
   yrBig.textContent = fmtYears(yearsAgo);
+  if(window.__pbYear) window.__pbYear.textContent = yrBig.textContent;
   const idx = eraIndexFromSlider(sliderVal);
   showAge(AGE_OF_ERA[idx]);
   eraLabel.textContent = ERA[idx].label;
@@ -4110,7 +4132,7 @@ function datedRefresh(){
     b.disabled = !t;
     b.style.opacity = t ? '' : '0.35';
     b.style.cursor = t ? '' : 'default';
-    b.title = t ? ('Step ' + word + ': ' + datedLabel(t))
+    b.title = t ? ('Step ' + word + ' (' + (word === 'on to' ? '\u2192' : '\u2190') + '): ' + datedLabel(t))
       : (none ? 'No dated moment is in view here \u2014 the routes and borders on screen carry no dated instant'
               : 'No ' + (word === 'on to' ? 'later' : 'earlier') + ' dated moment in view');
   });
@@ -4122,6 +4144,56 @@ window.addEventListener('keydown', e => {
   if(e.key === ']') { e.preventDefault(); datedGo(+1); }
   if(e.key === '[') { e.preventDefault(); datedGo(-1); }
 });
+// ===================== THE PINNED PLAYBACK BAR =====================
+// FOUNDER-RULED 2026-12-06: "I need to be able to see the controls and the map at the
+// same time to be able to pause." Measured before building: there was no viewport and no
+// scroll position where the map and the Play button were both on screen -- the stage is
+// map-then-HUD and the pair is ~1,400 px tall. See geowork/speed/patch_playbar.py.
+//
+// The controls are MOVED here, not copied: a second Play button would be a second source
+// of truth for playing/paused, and the page keeps that state in the button's own text.
+(function(){
+  const bar = document.getElementById('playbar');
+  const ctl = document.querySelector('.controls');
+  if(!bar || !ctl) return;
+  window.__pbYear = document.getElementById('pbYear');
+  const sep = bar.querySelector('.pb-sep');
+  const play = document.getElementById('btnPlay');
+  const restart = document.getElementById('btnRestart');
+  const pace = ctl.querySelector('.pace-ctl');
+  if(play){ bar.appendChild(play); play.title = 'Play or pause the timeline (Space)'; }
+  if(restart) bar.appendChild(restart);
+  if(pace) bar.appendChild(pace);
+  if(sep && play) bar.insertBefore(sep, play);
+  if(window.__pbYear && typeof yrBig !== 'undefined') {
+    window.__pbYear.textContent = yrBig.textContent;
+  }
+  // The bar floats over the page, so the page is given room to end above it. Measured,
+  // not assumed: it wraps to two lines on a phone and to one on a desktop, and a typed
+  // constant would be wrong on one of them.
+  const fit = () => {
+    document.body.style.paddingBottom = (bar.offsetHeight + 10) + 'px';
+  };
+  fit();
+  window.addEventListener('resize', fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+  setTimeout(fit, 1200);
+})();
+// Space plays and pauses; the arrows step to the next dated moment. A BUTTON target is
+// left alone because the browser already activates it on Space, and typing in the search
+// box must never move the map, which is why INPUT/TEXTAREA/contenteditable return early.
+window.addEventListener('keydown', e => {
+  const t = e.target;
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if(t && (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName) || t.isContentEditable)) return;
+  if(e.key === ' ' || e.key === 'Spacebar' || e.code === 'Space'){
+    e.preventDefault();
+    const b = document.getElementById('btnPlay');
+    if(b) b.click();
+  } else if(e.key === 'ArrowRight'){ e.preventDefault(); datedGo(+1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); datedGo(-1); }
+});
+
 scrub.addEventListener('input', () => { datedPos = null; datedRefresh(); });
 setTimeout(() => { if(window.__borders && window.__borders.map){
   window.__borders.map.on('moveend zoomend', datedRefresh); } datedRefresh(); }, 2500);
@@ -9699,7 +9771,7 @@ window.__moment = (function(){
   body.present .wrap{display:block !important;margin:0;padding:0;max-width:none;width:${W}px;height:${H}px;}
   body.present #map{position:absolute;inset:0;width:${W}px !important;height:${H}px !important;
     margin:0;border:0;border-radius:0;}
-  body.present .hud,body.present .readout,body.present .scrubrow,body.present .controls,
+  body.present .playbar,body.present .hud,body.present .readout,body.present .scrubrow,body.present .controls,
   body.present .legend-row,body.present .panel,body.present .ticks,body.present .eranote,
   body.present .agebanner,body.present .leaflet-control-container,body.present .leaflet-popup,
   body.present .protoflag,body.present .searchbar{display:none !important;}
