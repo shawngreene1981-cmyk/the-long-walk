@@ -147,7 +147,6 @@
   .playbar .ctrl-btn:not(.on){background:var(--paper);border-color:var(--ghost-dim);}
   .pb-year{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.07em;
     color:var(--parchment);white-space:nowrap;margin-right:2px;}
-  .pb-sep{width:1px;height:20px;background:var(--line);margin:0 2px;}
 
   .legend-row{display:flex;gap:16px;margin:16px 0 6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--parchment-dim);flex-wrap:wrap;}
   .legend-row span{display:inline-flex;align-items:center;gap:6px;}
@@ -307,7 +306,6 @@
     .playbar{gap:7px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));}
     .playbar .ctrl-btn{flex:1 1 auto;min-height:44px;}
     .pb-year{flex:1 0 100%;text-align:center;font-size:11.5px;margin:0 0 1px;}
-    .pb-sep{display:none;}
     .ctrl-btn{flex:1;min-height:44px;font-size:11px;}
     .yrbig{font-size:1.05rem;}
     .eralabel{font-size:13px;}
@@ -1292,7 +1290,7 @@
     </div>
   </section>
   <div class="sheet-scrim" id="lanesScrim" hidden></div>
-  <div class="playbar" id="playbar" role="group" aria-label="Playback controls"><span class="pb-year" id="pbYear">—</span><span class="pb-sep"></span></div>
+  <div class="playbar" id="playbar" role="group" aria-label="Playback controls"><span class="pb-year" id="pbYear">—</span></div>
   <div class="legend-row">
     <span class="legend-note" style="flex-basis:100%"><svg class="glyph" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#e5a75f" stroke="#0e1420" stroke-width="1.2"/></svg><svg class="glyph" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#e5a75f" fill-opacity="0.25"/></svg> <strong>Brightness is time, and only time.</strong> A mark is bright at its date and dims as the slider moves on, down to a faint version of the same shape. A dim mark is further in the past — it is <em>not</em> weaker evidence; evidence is the colour and shape, and the popup. Every mark stays clickable at every brightness. The three forced routes never dim.</span>
     <span><svg class="glyph" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#e0a75e" stroke-width="2"/><circle cx="7" cy="7" r="2" fill="#e0a75e"/></svg> Origin node — a source, not a site</span>
@@ -4157,14 +4155,12 @@ window.addEventListener('keydown', e => {
   const ctl = document.querySelector('.controls');
   if(!bar || !ctl) return;
   window.__pbYear = document.getElementById('pbYear');
-  const sep = bar.querySelector('.pb-sep');
   const play = document.getElementById('btnPlay');
   const restart = document.getElementById('btnRestart');
   const pace = ctl.querySelector('.pace-ctl');
   if(play){ bar.appendChild(play); play.title = 'Play or pause the timeline (Space)'; }
   if(restart) bar.appendChild(restart);
   if(pace) bar.appendChild(pace);
-  if(sep && play) bar.insertBefore(sep, play);
   if(window.__pbYear && typeof yrBig !== 'undefined') {
     window.__pbYear.textContent = yrBig.textContent;
   }
