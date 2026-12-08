@@ -465,6 +465,74 @@ first task of the pass, not the retuning.
 
 ---
 
+## OPEN — THE BORDERS LAYER'S LATE-ERA COST (measured 2026-12-07, ruled NOT NOW 2026-12-08)
+
+The frame-rate pass is **closed**: the founder watched the live `065cdbc` and called it
+"smooth now". What follows is kept because it was measured, not because it is wanted.
+
+**The layer is the late frame.** `render()` with the borders layer switched OFF costs
+**2.3–2.5 ms at every date measured**; with it on, **29.9 ms at 52 years ago** and 14.0 ms
+at 501. Two instruments: `geowork/borders/profile_borders.py` (the entry point timed
+a-b-b-a, every run printed, plus the layer switched off) and the CDP sampling profiler at
+100 µs over the same loop — which is also the only way to see inside the module, whose
+functions sit in index.html's one top-level `try {` and are invisible to
+`Runtime.evaluate`. `draw()` and `drawInsignia()` together are **0.4%**: the flags and the
+glyphs are not the cost.
+
+**Where it goes at 52 years ago:** `putImageData` 19.3% of samples, the garbage collector
+16.2%, `paintSeam` 14.1%, `applyGroup` 12.5%, `drawImage` 12.3%, `upload` 10.8%,
+`paintFill` 4.2%. At 501 years ago `putImageData` alone is **65.2%**.
+
+### What was built, then dropped
+
+`upload()` grows **one bounding box over every change in the world** and uploads it twice
+a frame. `geowork/borders/probe_seam_waste.py` — the canvas prototype wrapped from outside
+the page, so no rebuild is needed to measure it — counted the area handed over against the
+pixels that had actually changed since the call before:
+
+| date | uploaded | actually changed | waste |
+|---|---|---|---|
+| 52 years ago | 86,309,772 px | 2,533,718 | **97.1%** |
+| 501 years ago | 36,092,874 px | 222,418 | **99.4%** |
+
+A dirty-row upload was built, proved pixel-identical three ways, and sent 41–71% fewer
+pixels — and bought only **0.95 ms at 501 years ago** (against a within-path spread of
+0.10) and nothing distinguishable from noise at 52 in one of two sittings. **`putImageData`
+on this canvas is per-call bound, not per-pixel.** It also made about **26 calls a frame
+where the old path made one**, which on a GPU-composited canvas could cost more rather than
+less — and cannot be measured in headless Edge, which runs `--disable-gpu` with a software
+canvas.
+
+**Ruled 2026-12-08: dropped from `main`.** It lives on the branch **`borders-dirty-rows`**
+(tlw-repo `5784823`, geowork `dee898c`) with its own 8-check browser suite, its
+frame-diffing shots script, and `measure_spans.py`, which alternates both paths in ONE
+renderer because this machine's noise floor is wider than the saving. The build step was
+**removed** from `geowork/build_page.sh` rather than commented out, and the rebuild on
+`main` was verified to produce the published blob `94f41e3c` exactly, so no later build can
+ship it by accident. To revisit it, a measurement on a GPU canvas is the whole question.
+
+### What was NOT built, and the risk if it ever is
+
+**Bucket the seams by their pair-first quantum.** Every active seam's alpha is recomputed
+on every frame through `seamAlpha` → `seamPairQ` → `differ` (which does `indexOf` over the
+owner sets), although the alpha is **quantised to 1/40** and so almost never changes —
+`paintSeam` already declines to write it, but the computing is what costs. Seams sharing a
+`q` share an alpha exactly, and there are far fewer distinct `q` values than seams, so each
+bucket's alpha could be computed once and the whole bucket skipped when it has not moved.
+
+On the shares above that is worth **roughly a fifth of the late frame** — the largest piece
+left, and more than the upload change was.
+
+**The risk, which is why it was not built:** the buckets must stay in step with ground
+changing hands. A cell's `q` changes when either neighbour's owner changes, so every
+`applyGroup` would have to move cells between buckets, and a bucket left holding a cell
+whose pair has changed would draw a frontier at the wrong age — a silent, dated error of
+exactly the kind this map exists to avoid, and one no current check would catch. Any
+attempt needs a check that compares every active seam's alpha against a from-scratch
+recomputation at a sample of dates, written **before** the buckets.
+
+**Ruled 2026-12-08: not now.** Recorded here, with the measurement and the risk.
+
 ## OPEN, DOES NOT BLOCK v1
 
 These are the eight the sourcing pass listed. Five touch only the dynasty group (v2, to be
