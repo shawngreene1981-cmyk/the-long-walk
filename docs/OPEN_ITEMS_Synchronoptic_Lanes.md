@@ -471,8 +471,11 @@ The frame-rate pass is **closed**: the founder watched the live `065cdbc` and ca
 "smooth now". What follows is kept because it was measured, not because it is wanted.
 
 **The layer is the late frame.** `render()` with the borders layer switched OFF costs
-**2.3–2.5 ms at every date measured**; with it on, **29.9 ms at 52 years ago** and 14.0 ms
-at 501. Two instruments: `geowork/borders/profile_borders.py` (the entry point timed
+**2.3–3.0 ms at every date measured**; with it on, **29.9–32.8 ms at 52 years ago** and
+14.0–15.9 ms at 501 — ranges, not single figures, because this machine's noise floor is
+wide (see `geowork/INSTRUMENT_LIMITS.md` §3). The measurement was taken twice, a day
+apart, on the published page; **the pixel counts below reproduced to the pixel** while the
+milliseconds moved. Two instruments: `geowork/borders/profile_borders.py` (the entry point timed
 a-b-b-a, every run printed, plus the layer switched off) and the CDP sampling profiler at
 100 µs over the same loop — which is also the only way to see inside the module, whose
 functions sit in index.html's one top-level `try {` and are invisible to
