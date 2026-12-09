@@ -7050,6 +7050,9 @@ const TUNDRA = {state:'idle', T:null};
   const EDGE_WIDTH = 1.25;            // against both tints AND the bare ground, 4 views
   const EDGE_SOLID = 128;             // the same half-density test TUNDRA.hud counts by
   let edges = new Float32Array(1 << 14), nEdge = 0;
+  let blockFull = null, nFallback = 0;   // the thin-fringe fallback, founder-ruled 09 Dec
+  let nPair = 0, nSkip = 0;             // and what it met, so the figure is askable
+  let nContourEnd = 0;                  // where the contour's segments stop in edges[]
   const myLat = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
 
   function load(){
@@ -7141,18 +7144,39 @@ const TUNDRA = {state:'idle', T:null};
     };
     const vMid = new Float64Array(DOC.ny);
     for(let y = 0; y < DOC.ny; y++) vMid[y] = vOf(Nlat - (y + 0.5) * cell);
+    // THE ENDS OF THE BAND. Every segment below lives on the lattice of cell CENTRES, so
+    // the first and last half-rows have no centre beyond them to meet; they end on the
+    // band's own edge instead.
+    const vTop = vOf(Nlat), vBot = vOf(Nlat - DOC.ny * cell);
+    const vUp = y => y > 0 ? (vMid[y - 1] + vMid[y]) / 2 : vTop;
+    const vDn = y => y + 1 < DOC.ny ? (vMid[y] + vMid[y + 1]) / 2 : vBot;
+    const counted = i => frameBuf[i] >= EDGE_SOLID;
+    // WHICH BLOCKS MARCHING SQUARES CAN READ, worked out once instead of four times per
+    // pair. A block is readable when all four of its corners are cells the HUD counts
+    // (w >= 128, the same half-density test TUNDRA.hud counts by); it is indexed by its
+    // top-left cell.
+    if(!blockFull || blockFull.length !== DOC.nx * DOC.ny)
+      blockFull = new Uint8Array(DOC.nx * DOC.ny);
+    else blockFull.fill(0);
+    for(let y = 0; y + 1 < DOC.ny; y++){
+      const r0 = y * DOC.nx, r1 = r0 + DOC.nx;
+      for(let x = 0; x + 1 < DOC.nx; x++)
+        blockFull[r0 + x] = (counted(r0 + x) && counted(r0 + x + 1)
+                             && counted(r1 + x) && counted(r1 + x + 1)) ? 1 : 0;
+    }
+    const readable = (y, x) => (y >= 0 && y + 1 < DOC.ny && x >= 0 && x + 1 < DOC.nx)
+                               ? blockFull[y * DOC.nx + x] : 0;
     for(let y = 0; y + 1 < DOC.ny; y++){
       const vT = vMid[y], vB = vMid[y + 1];
       if(!(vB > 0 && vT < rows)) continue;        // this pair of rows is off the band
       const vM = (vT + vB) / 2;
       const r0 = y * DOC.nx, r1 = r0 + DOC.nx;
       for(let x = 0; x + 1 < DOC.nx; x++){
-        // ALL FOUR CORNERS MUST BE CELLS THE HUD COUNTS (w >= 128, the same half-density
-        // test TUNDRA.hud counts by). Where one is not there is no visible tundra on both
-        // sides to divide, and the contour simply stops rather than being drawn across
-        // ground with nothing on it.
-        if(frameBuf[r0 + x] < EDGE_SOLID || frameBuf[r0 + x + 1] < EDGE_SOLID
-           || frameBuf[r1 + x] < EDGE_SOLID || frameBuf[r1 + x + 1] < EDGE_SOLID) continue;
+        // ALL FOUR CORNERS MUST BE CELLS THE HUD COUNTS. Where one is not, marching
+        // squares has no block to read and the SECOND PASS below draws that boundary
+        // instead -- founder-ruled 2026-12-09, after the contour was measured drawing
+        // nothing at all along a fringe one cell wide.
+        if(!blockFull[r0 + x]) continue;
         const k = (steppeBuf[r0 + x] ? 1 : 0) | (steppeBuf[r0 + x + 1] ? 2 : 0)
                 | (steppeBuf[r1 + x + 1] ? 4 : 0) | (steppeBuf[r1 + x] ? 8 : 0);
         if(k === 0 || k === 15) continue;         // four of a kind: no boundary here
@@ -7172,6 +7196,51 @@ const TUNDRA = {state:'idle', T:null};
           // change its mind between two frames of the same ground.
           case 5:  push(uL, vM, uM, vB); push(uM, vT, uR, vM); break;
           case 10: push(uL, vM, uM, vT); push(uR, vM, uM, vB); break;
+        }
+      }
+    }
+    // ---- THE THIN-FRINGE FALLBACK, founder-ruled 2026-12-09. Marching squares needs a
+    // block of four and the fringe has pairs of two, so the boundary between two counted
+    // cells that no readable block covers is drawn here as the pairwise edge between
+    // them -- the line the grid version drew, kept only where the contour cannot reach.
+    //
+    // IT IS PLACED ON THE CONTOUR'S OWN LATTICE and not on the raster's cell boundaries.
+    // The two differ by the Mercator offset inside one cell, since a cell's centre
+    // latitude is not the midpoint of its two edge latitudes, and that offset is exactly
+    // the step a line would take where a contour run meets a fallback run. Here a
+    // marching squares segment ends on the node of the very pair this pass is about, and
+    // the fallback starts from that node: no step, and no gap.
+    //
+    // EACH PAIR DRAWS HALVES, one per side, and only on a side whose block is not
+    // readable. The halves tile -- the lower half of a pair in one row ends where the
+    // upper half of the pair below it begins, and the same holds along a row -- so a run
+    // of fringe comes out as one unbroken line instead of a dotted one.
+    nContourEnd = nEdge; nFallback = 0; nPair = 0; nSkip = 0;
+    for(let y = 0; y < DOC.ny; y++){
+      const vC = vMid[y], vA = vUp(y), vZ = vDn(y);
+      if(!(Math.max(vC, vZ) > 0 && Math.min(vC, vA) < rows)) continue;
+      const r0 = y * DOC.nx, r1 = r0 + DOC.nx;
+      // THE PAIR TO THE EAST: the edge between them is vertical, at u = x + 1, and the
+      // node the contour would use is at that u and at this row's own centre latitude.
+      for(let x = 0; x + 1 < DOC.nx; x++){
+        if(!counted(r0 + x) || !counted(r0 + x + 1)) continue;
+        if(!steppeBuf[r0 + x] === !steppeBuf[r0 + x + 1]) continue;
+        nPair++;
+        if(!readable(y - 1, x)){ push(x + 1, vA, x + 1, vC); nFallback++; } else nSkip++;
+        if(!readable(y, x)){ push(x + 1, vC, x + 1, vZ); nFallback++; } else nSkip++;
+      }
+      // THE PAIR TO THE SOUTH: the edge is horizontal, half way between the two centre
+      // latitudes, and its node sits at the cells' own u.
+      if(y + 1 < DOC.ny){
+        const vS = (vMid[y] + vMid[y + 1]) / 2;
+        if(vS > 0 && vS < rows){
+          for(let x = 0; x < DOC.nx; x++){
+            if(!counted(r0 + x) || !counted(r1 + x)) continue;
+            if(!steppeBuf[r0 + x] === !steppeBuf[r1 + x]) continue;
+            nPair++;
+            if(!readable(y, x - 1)){ push(x, vS, x + 0.5, vS); nFallback++; } else nSkip++;
+            if(!readable(y, x)){ push(x + 0.5, vS, x + 1, vS); nFallback++; } else nSkip++;
+          }
         }
       }
     }
@@ -7223,7 +7292,54 @@ const TUNDRA = {state:'idle', T:null};
   // arithmetic to be answerable from outside the closure. The page body is one try block,
   // so a const in here is invisible to anything asking from the console.
   TUNDRA.edgeCount = () => nEdge / 4;
+  // AND HOW MANY OF THEM THE FALLBACK PUT THERE, so what it adds is a figure the page
+  // can be asked for rather than something only a picture shows.
+  TUNDRA.edgeFallback = () => nFallback;
+  // AND WHAT THE SECOND PASS MET: every boundary between two counted cells of
+  // different class, and the halves it left to marching squares. A pair is drawn
+  // by one or the other, never neither, and this is how that is checked from
+  // outside instead of argued from the source.
+  TUNDRA.edgePairs = () => ({pairs: nPair, halves: nFallback, toContour: nSkip});
   TUNDRA.edgeStyle = () => ({colour: EDGE_COLOUR, width: EDGE_WIDTH, solid: EDGE_SOLID});
+  // AND HOW MUCH OF IT IS ON THE SCREEN RIGHT NOW, by the very transform draw() strokes
+  // with, counted separately for the two passes and measured in the canvas's own pixels.
+  // A global segment count cannot say whether a view has a line in it; this can, and a
+  // view with tundra in it and no line is a thing a check can now refuse.
+  // WHERE THEY ARE, in degrees, for whoever has to point a camera at them. The band's
+  // own inverse: u is a column of the source grid and v is a row of the drawn band,
+  // which is on the Mercator scale, so the latitude comes back through the same log.
+  TUNDRA.edgeWhere = (n, fallbackOnly) => {
+    const out = [];
+    if(!nEdge) return out;
+    const [W0, S0, E0, N0] = TUNDRA.band;
+    const yN = myLat(N0), span = myLat(S0) - yN, rows = rowSrc.length;
+    const unLat = v => 360 / Math.PI * Math.atan(Math.exp(yN + v / rows * span)) - 90;
+    const i0 = fallbackOnly ? nContourEnd : 0;
+    const step = Math.max(4, Math.floor((nEdge - i0) / 4 / Math.max(1, n)) * 4);
+    for(let i = i0; i < nEdge && out.length < n; i += step)
+      out.push([+unLat(edges[i + 1]).toFixed(2),
+                +(DOC.box[0] + edges[i] * DOC.cell).toFixed(2)]);
+    return out;
+  };
+  TUNDRA.edgeOnScreen = () => {
+    const out = {contour: 0, fallback: 0, px: 0, fallbackPx: 0};
+    if(!nEdge || TUNDRA.state !== 'ready') return out;
+    const [W0, S0, E0, N0] = TUNDRA.band;
+    const a = map.latLngToContainerPoint([N0, W0]), b = map.latLngToContainerPoint([S0, E0]);
+    const sx = (b.x - a.x) / DOC.nx, sy = (b.y - a.y) / rowSrc.length;
+    const size = map.getSize();
+    for(let i = 0; i < nEdge; i += 4){
+      const x0 = a.x + edges[i] * sx, y0 = a.y + edges[i + 1] * sy;
+      const x1 = a.x + edges[i + 2] * sx, y1 = a.y + edges[i + 3] * sy;
+      if(Math.max(x0, x1) < 0 || Math.min(x0, x1) > size.x) continue;
+      if(Math.max(y0, y1) < 0 || Math.min(y0, y1) > size.y) continue;
+      const len = Math.hypot(x1 - x0, y1 - y0);
+      if(i < nContourEnd){ out.contour++; out.px += len; }
+      else { out.fallback++; out.fallbackPx += len; out.px += len; }
+    }
+    out.px = Math.round(out.px); out.fallbackPx = Math.round(out.fallbackPx);
+    return out;
+  };
 
   map.on('move resize', () => { if(TUNDRA.state === 'ready') draw(); });
   map.on('zoomstart', () => { zooming = true; cv.style.display = 'none'; });
