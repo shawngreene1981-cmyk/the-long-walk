@@ -1176,6 +1176,12 @@
   <div class="sbs">
   <div class="stage">
     <div id="map"></div>
+    <!-- THE BEAT LIVES ON THE MAP. It is position:absolute, top:38%, so it is
+         measured from .stage -- the positioned, overflow:hidden box around the
+         map -- and clipped to it. Moved here by lanes/patch_age_beat.py after
+         the side-by-side split carried it out into .stagehud, which has no
+         position, and 38% became 38% of the whole page. -->
+    <div class="agebanner" id="ageBanner"><span class="agename" id="ageName"></span><span class="agesub" id="ageSub"></span></div>
   </div>
   <div class="stagehud">
     <div class="hud">
@@ -1184,7 +1190,6 @@
         <span class="eralabel" id="seaLevel" style="color:#8ecfd0" title="Sea level: Grant, K.M., Rohling, E.J., Bar-Matthews, M., Ayalon, A., Medina-Elizalde, M., Bronk Ramsey, C., Satow, C. & Roberts, A.P. (2012). Rapid coupling between ice volume and polar temperature over the past 150,000 years. Nature 491:744-747. doi:10.1038/nature11593 - Sea level smoothed with a 1 kyr moving Gaussian filter, the file’s fifth column. The unsmoothed column is carried alongside as the third number in each point so the choice can be reversed without another download."></span>
         <span class="eralabel" id="eraLabel">Before the Network</span>
       </div>
-      <div class="agebanner" id="ageBanner"><span class="agename" id="ageName"></span><span class="agesub" id="ageSub"></span></div>
       <div class="eranote" id="iceStatus" style="color:#cfe4f2;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.03em;"></div>
       <div class="eranote shorenote" id="shoreNote" role="status" aria-live="polite" hidden></div>
       <div class="eranote shorenote icenote" id="iceNote" role="status" aria-live="polite" hidden></div>
@@ -3488,16 +3493,49 @@ const ageSub = document.getElementById('ageSub');
 let lastAge = -1, bannerTimer = null;
 // The banner is a BEAT, not a label: it appears only when the age actually
 // changes, holds long enough to read, and never sits permanently on the map.
+//
+// AND A LOAD IS ONE BEAT, NOT TWO -- founder ruling, 2026-12-09. This page renders
+// twice before a reader has done anything: applyPresapiens() draws at the
+// scrubber's floor, and then the moment panel's boot moves the map to the date it
+// opens on. Both calls came through here, so a reader met two titles in a row --
+// "The Network", then "The Empires" -- for a journey they had not taken, and the
+// second restarted the 2,600 ms hold. So the beat is DISARMED until the opening
+// date is settled: showAge still TRACKS the age it is handed while disarmed, and
+// draws nothing. armAgeBanner() is called by whoever settles that date and fires
+// the beat once, for the age the map opens in. Afterwards nothing here is changed:
+// every move through time beats as it always did.
+let bannerArmed = false, bannerFires = 0;
 function showAge(k){
   if(k === lastAge) return;
   lastAge = k;
   const a = AGES[k]; if(!a || !ageBanner) return;
+  if(!bannerArmed) return;        // before the opening date: remember it, draw nothing
   ageName.textContent = a.label;
   ageSub.textContent = a.sub;
   ageBanner.className = 'agebanner show';
+  bannerFires++;
   if(bannerTimer) clearTimeout(bannerTimer);
   bannerTimer = setTimeout(()=>{ ageBanner.className = 'agebanner'; }, 2600);
 }
+// THE OPENING DATE IS SET: the beat may fire now, once, for the age it opened in.
+// Idempotent, because more than one thing may believe it set that date.
+function armAgeBanner(){
+  if(bannerArmed) return false;
+  bannerArmed = true;
+  const k = lastAge;              // the age of the position the page opens on
+  lastAge = -1;                   // so showAge does not refuse it as a repeat
+  if(k >= 0) showAge(k);
+  return true;
+}
+// For lanes/check_cold_load.py, which cannot see a `let` inside this try block.
+window.__beat = {
+  arm: armAgeBanner,
+  bump: function(){ bannerFires++; },
+  get armed(){ return bannerArmed; },
+  get fires(){ return bannerFires; },
+  get showing(){ return !!ageBanner && /\bshow\b/.test(ageBanner.className); },
+  get label(){ return ageName ? ageName.textContent : null; },
+};
 const seaEl = document.getElementById('seaLevel');
 const iceEl = document.getElementById('iceStatus');
 const shoreNoteEl = document.getElementById('shoreNote');
@@ -6246,6 +6284,7 @@ const BORDERS = {state:'idle', hdr:null, visible:false, holdUntil:0, lastEra:-1}
     ageName.textContent = ERA[idx].label;
     ageSub.textContent = 'Borders · ' + fmtRange(A0, A1) + ' · Cliopatria';
     ageBanner.className = 'agebanner show';
+    if(window.__beat) window.__beat.bump();   // the same element, so the same count
     if(bannerTimer) clearTimeout(bannerTimer);
     bannerTimer = setTimeout(() => { ageBanner.className = 'agebanner'; }, 2600);
     if(playing) BORDERS.holdUntil = performance.now() + 1800;
@@ -10121,10 +10160,17 @@ window.__moment = (function(){
         chips.appendChild(b);
       });
       show((DOC.moments[0] || {}).key);
+      // THE MAP IS NOW ON THE DATE IT OPENS ON, so the age beat may fire -- once,
+      // for this age. Before this line it was disarmed, so the render at the
+      // scrubber's floor on the way here drew no banner. See showAge.
+      if(window.__beat) window.__beat.arm();
     })
     .catch(function(err){
       body.innerHTML = '<p class="moment-msg">The moments could not load: '
         + String(err && err.message ? err.message : err) + "</p>";
+      // NOTHING MOVED THE MAP, so where it stands IS the date it opens on, and the
+      // beat is owed for that age. A load with no moments still gets its one beat.
+      if(window.__beat) window.__beat.arm();
     });
 
   // A DATE THAT IS NOT A FEATURED MOMENT still gets a panel, on the window of
