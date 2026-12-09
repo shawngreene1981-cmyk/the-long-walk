@@ -3501,15 +3501,31 @@ let lastAge = -1, bannerTimer = null;
 // "The Network", then "The Empires" -- for a journey they had not taken, and the
 // second restarted the 2,600 ms hold. So the beat is DISARMED until the opening
 // date is settled: showAge still TRACKS the age it is handed while disarmed, and
-// draws nothing. armAgeBanner() is called by whoever settles that date and fires
-// the beat once, for the age the map opens in. Afterwards nothing here is changed:
-// every move through time beats as it always did.
-let bannerArmed = false, bannerFires = 0;
+// draws nothing. armAgeBanner() is called by whoever settles that date.
+//
+// AND IT PLAYS WHEN THE MAP IS LOOKED AT -- founder ruling, 2026-12-09, on the
+// frames of the fix above. Putting the beat back on the map had a consequence the
+// frames showed plainly: at 1500x1050 the map starts about 1,077 px down the page,
+// so the beat played off screen and a reader who had not scrolled never saw it. A
+// beat nobody can see is not a beat. So the opening beat now waits for BOTH things
+// -- the opening date set, and the map actually in the viewport -- and fires once,
+// whichever arrives last. If the map is in view at load it plays at load, as built.
+// THE SHARE IS HALF THE MAP’S OWN BOX, and the second clause is not decoration:
+// in a browser window shorter than the map, half of it can never be on screen at
+// once, and a beat that can never fire is exactly the silent absence this project
+// refuses. So: half the map, OR the map filling four fifths of the viewport.
+// After that one beat nothing here is changed: every move through time beats as it
+// always did, in view or not.
+let bannerArmed = false, bannerFires = 0, bannerOpened = false, mapInView = false;
+let beatWatcher = null;
+const BEAT_SHARE = 0.5;           // half the map’s box
+const BEAT_FILL = 0.8;            // or the map filling this much of the viewport
 function showAge(k){
   if(k === lastAge) return;
   lastAge = k;
   const a = AGES[k]; if(!a || !ageBanner) return;
   if(!bannerArmed) return;        // before the opening date: remember it, draw nothing
+  if(!bannerOpened && !mapInView) return;   // and before the map is looked at
   ageName.textContent = a.label;
   ageSub.textContent = a.sub;
   ageBanner.className = 'agebanner show';
@@ -3517,21 +3533,53 @@ function showAge(k){
   if(bannerTimer) clearTimeout(bannerTimer);
   bannerTimer = setTimeout(()=>{ ageBanner.className = 'agebanner'; }, 2600);
 }
-// THE OPENING DATE IS SET: the beat may fire now, once, for the age it opened in.
-// Idempotent, because more than one thing may believe it set that date.
+// THE OPENING BEAT. Fires only when the date is set AND the map is on screen, so
+// it is called from both sides and plays for whichever is last. Idempotent.
+function openAgeBeat(){
+  if(bannerOpened || !bannerArmed || !mapInView) return false;
+  bannerOpened = true;
+  const k = lastAge;              // the age the map is in when it is first looked at
+  lastAge = -1;                   // so showAge does not refuse it as a repeat
+  if(k >= 0) showAge(k);
+  if(beatWatcher){ beatWatcher.disconnect(); beatWatcher = null; }
+  return true;
+}
+// THE OPENING DATE IS SET. Called by whoever settles it; see the moment panel.
 function armAgeBanner(){
   if(bannerArmed) return false;
   bannerArmed = true;
-  const k = lastAge;              // the age of the position the page opens on
-  lastAge = -1;                   // so showAge does not refuse it as a repeat
-  if(k >= 0) showAge(k);
-  return true;
+  return openAgeBeat();
 }
+// THE MAP IS ON SCREEN. Thresholds all the way up, because a single 0.5 threshold
+// gives no callback at all in a window where the ratio can never reach 0.5 -- the
+// very case the fill clause is for.
+(function(){
+  const st = document.querySelector('.stage');
+  if(!st || typeof IntersectionObserver !== 'function'){
+    mapInView = true;             // no observer: the beat plays as it was built to
+    return;
+  }
+  beatWatcher = new IntersectionObserver(function(es){
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    es.forEach(function(e){
+      const shown = e.intersectionRect ? e.intersectionRect.height : 0;
+      if(e.intersectionRatio >= BEAT_SHARE || (vh > 0 && shown >= vh * BEAT_FILL)){
+        mapInView = true;
+        openAgeBeat();
+      }
+    });
+  }, {threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1]});
+  beatWatcher.observe(st);
+})();
 // For lanes/check_cold_load.py, which cannot see a `let` inside this try block.
 window.__beat = {
   arm: armAgeBanner,
   bump: function(){ bannerFires++; },
   get armed(){ return bannerArmed; },
+  get opened(){ return bannerOpened; },
+  get inView(){ return mapInView; },
+  get share(){ return BEAT_SHARE; },
+  get fill(){ return BEAT_FILL; },
   get fires(){ return bannerFires; },
   get showing(){ return !!ageBanner && /\bshow\b/.test(ageBanner.className); },
   get label(){ return ageName ? ageName.textContent : null; },
@@ -10160,16 +10208,19 @@ window.__moment = (function(){
         chips.appendChild(b);
       });
       show((DOC.moments[0] || {}).key);
-      // THE MAP IS NOW ON THE DATE IT OPENS ON, so the age beat may fire -- once,
-      // for this age. Before this line it was disarmed, so the render at the
-      // scrubber's floor on the way here drew no banner. See showAge.
+      // THE MAP IS NOW ON THE DATE IT OPENS ON, which is half of what the opening
+      // beat waits for; it plays here if the map is already on screen, and
+      // otherwise the moment it is scrolled to. Before this line the beat was
+      // disarmed, so the render at the scrubber's floor on the way here drew
+      // nothing at all. See showAge and openAgeBeat.
       if(window.__beat) window.__beat.arm();
     })
     .catch(function(err){
       body.innerHTML = '<p class="moment-msg">The moments could not load: '
         + String(err && err.message ? err.message : err) + "</p>";
       // NOTHING MOVED THE MAP, so where it stands IS the date it opens on, and the
-      // beat is owed for that age. A load with no moments still gets its one beat.
+      // beat is owed for that age. A load with no moments still gets its one beat,
+      // the first time the map is on screen.
       if(window.__beat) window.__beat.arm();
     });
 
