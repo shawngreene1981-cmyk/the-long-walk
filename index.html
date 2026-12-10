@@ -1094,23 +1094,124 @@
     .sbs > .moment .moment-chips{gap:4px;margin-top:6px;}
     .sbs > .lanes-btn{display:none;}
   }
+  /* ---- layout B: the map on the first screen (founder ruling, 2026-12-09) ----
+     The measured page put 1,077 px above the map and 396 px of notes between the
+     map and its own slider. The notes move below the scrubber BY A RULE, so a note
+     inserted later -- by another patch, or by the borders layer at runtime -- lands
+     below it too. */
+  .hud{display:flex;flex-direction:column;}
+  .hud > .eranote{order:2;}
+  /* The toolbar row: the search, and the two folds. An open fold takes the whole
+     row rather than squeezing the search into a column. */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;
+    margin:0 0 12px;}
+  .toolbar > .searchbar{flex:1 1 320px;margin:0;}
+  /* min-width:0, or the fold will not shrink below its own label: a flex item
+     defaults to min-width:auto, and one nowrap line of summary text took the
+     whole page sideways at 390 px -- measured, a 557 px document in a 390 px
+     viewport, found in a frame on 2026-12-09. sbs/check_layout.py L8 holds it. */
+  .toolbar > .fold{min-width:0;}
+  .fold{border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.015);}
+  .fold[open]{flex:1 0 100%;}
+  .fold > summary{cursor:pointer;padding:10px 12px;color:var(--parchment-dim);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fold > summary:hover{color:var(--parchment);}
+  .fold[open] > summary{border-bottom:1px solid var(--line);margin-bottom:10px;}
+  .fold > *:not(summary){margin:10px 14px;}
+  .fold .sub{font-size:13px;}
+  /* The tier panel is now just its five numbers. */
+  .tier-legend{padding:10px 14px;margin:0 0 10px;}
+  .tier-legend .tier-chips{margin:0;}
+  @media (min-width:1100px){
+    /* THE PANEL GOES UNDER THE MAP -- founder ruling, 2026-12-10. It was the
+       other half of the map's grid row, so fitting the map to the viewport fitted
+       the panel with it and the Meanwhile rows stopped fitting: measured, TWO whole
+       rows of nine at 1920x900 and NONE at 1366x768, against the six ruled on
+       2026-11-29 and held by moment/check_moment.py m16. Six rows need a 613 px
+       panel and the row had 472 and 340 to give. Making the panel taller than the
+       map does not work either: the grid row takes the taller of the two and the
+       hud follows it, which puts the slider back off screen.
+       So the panel leaves the row and goes below the scrubber at full width, where
+       its height is its own. The map keeps the full width of the row it leaves. */
+    .sbs{grid-template-columns:100%;grid-template-areas:"map" "hud" "panel";}
+    .sbs > .moment{grid-area:panel;height:auto;overflow:visible;margin-top:10px;}
+    .sbs > .moment #momentBody{flex:none;min-height:0;overflow:visible;}
+  }
+  @media (max-width:760px){
+    /* The phone keeps the bottom sheet it was given in db0b8f1: #layersBtn is the
+       control there, so the fold is forced open (see the script) and says nothing. */
+    #layersFold{border:0;background:none;flex:1 0 100%;}
+    #layersFold > summary{display:none;}
+    #layersFold > *:not(summary){margin:0;}
+    /* On a phone the label gets its own row and WRAPS rather than being cut:
+       an ellipsis here would hide what the fold holds, which is the one thing
+       the label is for. */
+    .toolbar > .fold{flex:1 0 100%;}
+    .fold > summary{white-space:normal;}
+    .toolbar{gap:8px;}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">Full dataset build · Evolution of <code>the_long_walk.html</code> · Companion to Correction #6</div>
     <h1>The Long Walk, interactive: <em>network, ghosts &amp; reconvergence</em></h1>
-    <div class="sub">A real, pannable, zoomable map — not the fixed schematic — scrubbing through deep time. This build demonstrates three new mechanics in one place: a Green Sahara that greens, fills with rivers and dries again with the actual humid-period record, African origin nodes that appear on their own dated evidence instead of one fixed pin, and "ghost branches" — lineages that fade to grey and vanish to a faint marker when they die out, with a new bright marker lighting the same ground later when someone else arrives.</div>
-    <div class="protoflag">COMPLETE BUILD — the entire researched dataset is now on one scrubbable timeline: <span data-count="anchors">586</span> dated anchors across <span data-count="tiersWord">six</span> evidence tiers, <span data-count="routes">114</span> researched migration routes, <span data-count="forcedWord">three</span> forced routes, and <span data-count="textsWord">one</span> text lineage — including the Siberian spine that carries the Ancient North Eurasian line to the Arctic — drawing progressively across their own real date windows, <span data-count="walkbacks">15</span> gold leader walk-back lines, and <span data-count="connectors">6</span> African corridor connectors linking the origin nodes so the story no longer starts abruptly with the southern migration. The timeline reaches back <span data-count="oldestSpan">1.8 million</span> years, so the contested Gibraltar hominin claims and the pre-<em>sapiens</em> Luzon evidence sit at real dated positions rather than floating outside it. Scrub or hit Play below.</div>
+    <div class="sub">A real, pannable, zoomable map — not the fixed schematic — scrubbing through deep time.</div>
   </header>
 
-  <!-- On a phone the 15 toggles below become a bottom sheet behind this
-       button. On a desktop the button is hidden and the row is just a row. -->
+  <!-- On a phone the toggles below are a bottom sheet behind this button, as they
+       have been since db0b8f1. On every other width they are behind #layersFold,
+       and this button is hidden. -->
   <button type="button" class="layers-btn" id="layersBtn"
           aria-expanded="false" aria-controls="layerPanel">Layers</button>
 
+  <div class="sheet-scrim" id="layerScrim" hidden></div>
+
+  <!-- THE FIVE NUMBERS STAY ON SCREEN. a7a8d5c put the evidence-tier split on the
+       page visible by default and that ruling stands: the layout ruled on
+       2026-12-09 folds this panel's heading and its paragraph away, never its
+       counts. The numbers are the static true counts; the script recomputes them
+       from ANCHORS on load so they cannot drift. -->
+  <section class="tier-legend" aria-labelledby="tierLegendTitle">
+    <ul class="tier-chips" id="tierChips">
+      <li class="tier-chip"><span class="tier-dot" style="background:#e5a75f"></span><span class="tier-n">407</span> Well-supported</li>
+      <li class="tier-chip"><span class="tier-dot" style="background:#d1725a"></span><span class="tier-n">111</span> Contested / disputed</li>
+      <li class="tier-chip"><span class="tier-dot" style="background:#b6abe0"></span><span class="tier-n">26</span> Pre-<em>sapiens</em> hominin</li>
+      <li class="tier-chip"><span class="tier-dot" style="background:#7fb0a3"></span><span class="tier-n">6</span> Tradition-only &mdash; no independent confirmation</li>
+      <li class="tier-chip"><span class="tier-dot" style="background:#8f897a"></span><span class="tier-n">2</span> No verified evidence</li>
+    </ul>
+  </section>
+
+  <!-- One row: the search, and the two folds that hold what used to push the map
+       1,077 px down the page. <details> and not script, so the text is still
+       reachable if the page body throws and findable by the browser's own find. -->
+  <div class="toolbar">
+  <div class="searchbar">
+    <label class="sr-only" for="anchorSearch">Search anchors by name or site</label>
+    <div class="searchfield">
+      <span class="searchicon" aria-hidden="true">&#9906;</span>
+      <input type="search" id="anchorSearch" autocomplete="off" spellcheck="false"
+             placeholder="Search anchors by name or site"
+             role="combobox" aria-expanded="false" aria-controls="searchResults"
+             aria-autocomplete="list" aria-describedby="searchHint">
+      <button type="button" class="searchclear" id="searchClear" aria-label="Clear search" hidden>&#10005;</button>
+    </div>
+    <p id="searchHint" class="sr-only">Type to search all anchors by label and site name. Use the up and down arrow keys to move through results and Enter to open one on the map. Opening a result moves the timeline to that anchor's earliest dated evidence.</p>
+    <div class="search-results" id="searchResults" role="listbox" aria-label="Anchor search results"></div>
+    <p class="sr-only" id="searchStatus" role="status" aria-live="polite"></p>
+  </div>
+    <details class="fold" id="aboutFold">
+      <summary>Why a fifth of this map is flagged contested, and what is in the build</summary>
+      <div class="sub">This build demonstrates three new mechanics in one place: a Green Sahara that greens, fills with rivers and dries again with the actual humid-period record, African origin nodes that appear on their own dated evidence instead of one fixed pin, and "ghost branches" — lineages that fade to grey and vanish to a faint marker when they die out, with a new bright marker lighting the same ground later when someone else arrives.</div>
+      <div class="protoflag">COMPLETE BUILD — the entire researched dataset is now on one scrubbable timeline: <span data-count="anchors">586</span> dated anchors across <span data-count="tiersWord">six</span> evidence tiers, <span data-count="routes">114</span> researched migration routes, <span data-count="forcedWord">three</span> forced routes, and <span data-count="textsWord">one</span> text lineage — including the Siberian spine that carries the Ancient North Eurasian line to the Arctic — drawing progressively across their own real date windows, <span data-count="walkbacks">15</span> gold leader walk-back lines, and <span data-count="connectors">6</span> African corridor connectors linking the origin nodes so the story no longer starts abruptly with the southern migration. The timeline reaches back <span data-count="oldestSpan">1.8 million</span> years, so the contested Gibraltar hominin claims and the pre-<em>sapiens</em> Luzon evidence sit at real dated positions rather than floating outside it. Scrub or hit Play below.</div>
+      <h2 class="tier-title" id="tierLegendTitle">Evidence tier &mdash; every one of the 552 anchors carries one</h2>
+      <p class="tier-point" id="tierPoint">Roughly <strong>20%</strong> of this map is flagged contested &mdash; and that is the point, not a defect. The aim is to show <em>how well each claim is supported</em>, not to assert what happened. A contested anchor is drawn as prominently as a solid one, in a different colour, so you can see the shape of the disagreement instead of having it quietly resolved for you.</p>
+      <div class="eyebrow">Full dataset build · Evolution of <code>the_long_walk.html</code> · Companion to Correction #6</div>
+    </details>
+    <details class="fold" id="layersFold">
+      <summary id="layersSummary">Layers</summary>
   <div class="toggle-row" id="layerPanel">
     <div class="sheet-head">
       <span class="sheet-title" id="layerPanelTitle">Layers</span>
@@ -1141,38 +1242,9 @@
     <label class="toggle-item"><input type="checkbox" id="toggleCamera"> <span class="toggle-text">Camera pulls back as the world opens (off by default — the map opens fully zoomed out)</span></label>
     <span class="toggle-item" style="color:var(--parchment-dimmer)">The camera only ever zooms out and never pans. Pause to move the map yourself — the fog eases back while paused so you can read what is underneath.</span>
   </div>
-
-  <div class="sheet-scrim" id="layerScrim" hidden></div>
-
-
-
-  <!-- Visible by default. The static numbers below are the true counts; the
-       script recomputes them from ANCHORS on load so they cannot drift. -->
-  <section class="tier-legend" aria-labelledby="tierLegendTitle">
-    <h2 class="tier-title" id="tierLegendTitle">Evidence tier &mdash; every one of the 552 anchors carries one</h2>
-    <ul class="tier-chips" id="tierChips">
-      <li class="tier-chip"><span class="tier-dot" style="background:#e5a75f"></span><span class="tier-n">407</span> Well-supported</li>
-      <li class="tier-chip"><span class="tier-dot" style="background:#d1725a"></span><span class="tier-n">111</span> Contested / disputed</li>
-      <li class="tier-chip"><span class="tier-dot" style="background:#b6abe0"></span><span class="tier-n">26</span> Pre-<em>sapiens</em> hominin</li>
-      <li class="tier-chip"><span class="tier-dot" style="background:#7fb0a3"></span><span class="tier-n">6</span> Tradition-only &mdash; no independent confirmation</li>
-      <li class="tier-chip"><span class="tier-dot" style="background:#8f897a"></span><span class="tier-n">2</span> No verified evidence</li>
-    </ul>
-    <p class="tier-point" id="tierPoint">Roughly <strong>20%</strong> of this map is flagged contested &mdash; and that is the point, not a defect. The aim is to show <em>how well each claim is supported</em>, not to assert what happened. A contested anchor is drawn as prominently as a solid one, in a different colour, so you can see the shape of the disagreement instead of having it quietly resolved for you.</p>
-  </section>
-  <div class="searchbar">
-    <label class="sr-only" for="anchorSearch">Search anchors by name or site</label>
-    <div class="searchfield">
-      <span class="searchicon" aria-hidden="true">&#9906;</span>
-      <input type="search" id="anchorSearch" autocomplete="off" spellcheck="false"
-             placeholder="Search anchors by name or site"
-             role="combobox" aria-expanded="false" aria-controls="searchResults"
-             aria-autocomplete="list" aria-describedby="searchHint">
-      <button type="button" class="searchclear" id="searchClear" aria-label="Clear search" hidden>&#10005;</button>
-    </div>
-    <p id="searchHint" class="sr-only">Type to search all anchors by label and site name. Use the up and down arrow keys to move through results and Enter to open one on the map. Opening a result moves the timeline to that anchor's earliest dated evidence.</p>
-    <div class="search-results" id="searchResults" role="listbox" aria-label="Anchor search results"></div>
-    <p class="sr-only" id="searchStatus" role="status" aria-live="polite"></p>
+    </details>
   </div>
+
   <div class="sbs">
   <div class="stage">
     <div id="map"></div>
@@ -3339,7 +3411,7 @@ map.setView(START_CENTER, START_ZOOM);
 // Camera choreography that follows the action is a legitimate future idea and is
 // explicitly out of scope here: the reliable always-zoomed-out default ships first.
 let userDriven = false;
-function markUserDriven(){ userDriven = true; }
+function markUserDriven(){ userDriven = true; urlBooting = false; }
 // Only refit while the map is still untouched — once they have moved it, it is theirs.
 window.addEventListener('resize', ()=>{ if(!userDriven) map.setView(START_CENTER, worldZoom()); });
 // The camera ZOOMS OUT ONLY. It never pans.
@@ -4544,9 +4616,19 @@ let urlTimer  = null;
 // Without it, restoring a back/forward entry re-opens a popup, which writes
 // the URL again, which pushes a fresh entry — you could never walk backwards.
 let urlApplying = false;
+// THE ADDRESS IS NOT REWRITTEN ON LOAD (founder ruling, 2026-12-09). A page that
+// opens itself -- the deep link, then the featured moment panel about a second
+// later -- used to write each of those positions into the address bar, so a
+// shared ?t= link was overwritten with ?t=1994 before the reader could read it.
+// writeUrl stays silent until the page has finished opening. That ends when the
+// moment panel's boot settles (window.__urlBootDone, called on both its paths) or
+// the first time a reader touches anything -- without which a page whose
+// moments.json never answered could never write its address again.
+let urlBooting = true;
+window.__urlBootDone = function(){ urlBooting = false; };
 
 function writeUrl(push){
-  if(urlApplying) return;
+  if(urlApplying || urlBooting) return;
   let q;
   if(urlAnchor){
     q = '?a=' + encodeURIComponent(urlAnchor);
@@ -4750,6 +4832,9 @@ function updateLayerCount(){
   let on = 0;
   boxes.forEach(function(b){ if(b.checked) on++; });
   layersBtn.textContent = 'Layers · ' + on + ' of ' + boxes.length + ' on';
+  const foldLabel = document.getElementById('layersSummary');
+  if(foldLabel) foldLabel.textContent = 'Layers · ' + on + ' of '
+                                      + boxes.length + ' on';
 }
 
 let sheetOpen = false;
@@ -8060,7 +8145,11 @@ applyPresapiens();
 
 // A deep link is applied AFTER applyPresapiens(), so the scrubber floor is
 // already correct by the time the link sets the timeline.
-if(!applyUrlState()) writeUrl(false);
+// THE ANSWER IS PUBLISHED: the moment panel lives outside this try block and
+// cannot see a const declared in it, and it must not move a map that a link has
+// already placed. Nothing is written to the address here -- a page that opened at
+// its own default date has a bare address, which is the honest one.
+window.__openedFromLink = !!applyUrlState();
 } catch(e) {
   // The old message always blamed the network, which sent us hunting a
   // connectivity problem when the actual cause was a missing polygon ring.
@@ -10207,7 +10296,18 @@ window.__moment = (function(){
         b.addEventListener("click", function(){ show(m.key); });
         chips.appendChild(b);
       });
-      show((DOC.moments[0] || {}).key);
+      // THE LINK WINS (founder ruling, 2026-12-09). This line used to run on every
+      // load, so a ?t= or ?a= link was dragged to the first featured moment about a
+      // second after it landed and the address was rewritten with it. Measured live
+      // on f31226a: ?t=50000 read 49,985 years ago at 1,006 ms and 1,994 at 1,505 ms.
+      // When a link opened the page the panel FOLLOWS the map rather than moving it.
+      if(window.__openedFromLink){
+        const M = nearestMoment(yearFromYa(yearsAgoFromSlider(+scrub.value)));
+        if(M){ current = M; render(); }
+      } else {
+        show((DOC.moments[0] || {}).key);
+      }
+      if(window.__urlBootDone) window.__urlBootDone();
       // THE MAP IS NOW ON THE DATE IT OPENS ON, which is half of what the opening
       // beat waits for; it plays here if the map is already on screen, and
       // otherwise the moment it is scrolled to. Before this line the beat was
@@ -10222,6 +10322,7 @@ window.__moment = (function(){
       // beat is owed for that age. A load with no moments still gets its one beat,
       // the first time the map is on screen.
       if(window.__beat) window.__beat.arm();
+      if(window.__urlBootDone) window.__urlBootDone();
     });
 
   // A DATE THAT IS NOT A FEATURED MOMENT still gets a panel, on the window of
@@ -10776,6 +10877,69 @@ window.__moment = (function(){
   PRESENT.line(''); PRESENT.callout(null); PRESENT.card('');
 })();
 
+/* ---- the map fits the screen (founder ruling, 2026-12-09) -------------------
+   Supersedes the 760 px map of 2026-11-29, which cannot coexist with the slider on
+   screen at 1366x768. This MEASURES rather than estimates: set a height, look at
+   where the slider actually landed, correct. Two passes settle it, because the only
+   thing moving is the map. 760 stays as the ceiling so nothing grows past the ruled
+   size on a tall screen.
+   The panel is no longer in this row (founder ruling, 2026-12-10): it sits under
+   the scrubber at full width, with a height of its own, so the fitter clears any
+   height it finds there rather than setting one. While the panel WAS in the row,
+   shrinking the map alone left the hud stranded 389 px below it. */
+(function(){
+  const CEIL = 760, FLOOR = 320, MARGIN = 24;   // px of air under the slider
+  const SBS = window.matchMedia('(min-width:1100px)');
+  function boxes(){
+    return {map: document.getElementById('map'),
+            panel: document.querySelector('.sbs > .moment'),
+            slider: document.getElementById('scrub'),
+            bar: document.querySelector('.playbar')};
+  }
+  function fitMap(){
+    const b = boxes();
+    if(!b.map || !b.slider || !b.bar) return null;
+    if(!SBS.matches){
+      // No side-by-side layout here: the stylesheet is in charge again.
+      b.map.style.height = '';
+      if(b.panel) b.panel.style.height = '';
+      return null;
+    }
+    let h = Math.round(b.map.getBoundingClientRect().height);
+    for(let pass = 0; pass < 3; pass++){
+      const barTop = window.innerHeight - b.bar.getBoundingClientRect().height;
+      const slack = barTop - b.slider.getBoundingClientRect().bottom - MARGIN;
+      if(Math.abs(slack) < 2) break;
+      const next = Math.max(FLOOR, Math.min(CEIL, Math.round(h + slack)));
+      if(next === h) break;
+      h = next;
+      b.map.style.height = h + 'px';
+      if(b.panel) b.panel.style.height = '';   // its own row now
+    }
+    if(window.__tlwMap && window.__tlwMap.invalidateSize){
+      window.__tlwMap.invalidateSize({animate:false});
+    }
+    return h;
+  }
+  let timer = null;
+  window.addEventListener('resize', function(){
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(fitMap, 150);
+  });
+  // A font arriving late changes every box above the map, so the first fit is
+  // measured again once the fonts have settled.
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitMap);
+  fitMap();
+  window.__fit = fitMap;
+
+  /* The phone keeps its bottom sheet, so the fold must not hide the panel there. */
+  const fold = document.getElementById('layersFold');
+  const phone = window.matchMedia('(max-width:760px)');
+  function syncFold(){ if(phone.matches && fold) fold.open = true; }
+  if(phone.addEventListener) phone.addEventListener('change', syncFold);
+  else if(phone.addListener) phone.addListener(syncFold);
+  syncFold();
+})();
 </script>
 </body>
 </html>
