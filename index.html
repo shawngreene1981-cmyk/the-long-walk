@@ -3081,6 +3081,32 @@ const walkbackObjs = WALKBACKS.map(w=>{
   return {w, lines};
 });
 
+// SITE MARKS TAKE CLICKS ABOVE ROUTE LINES. Founder ruling, 2026-12-10.
+//
+// Most anchors are circles -- SHAPE_OF gives it to every ordinary site -- and a
+// circle is an L.circleMarker painted by the CANVAS renderer, because this map is
+// built with preferCanvas:true. It shares one canvas with the route lines, and a
+// canvas has no panes to order: Leaflet walks the draw chain and keeps the LAST
+// interactive layer containing the point. Anchors are built above, routes below,
+// so every route was later in the chain than every circle and won every overlap.
+// Measured on 2026-12-10: clicking Tonga / Samoa where it stands opened nothing
+// until the routes layer was switched off, and then opened its card.
+//
+// The div-icon anchors (contested, demographic, tradition, hoax, pre-sapiens,
+// leaders) were never affected: the marker pane is above the overlay pane and they
+// already took the click.
+//
+// This runs once, here, because it has to run after the LAST interactive canvas
+// vector exists -- the walk-backs above -- and because draw order does not change
+// when a radius or an opacity does. Doing it in the date loop would bring 780
+// layers forward on every tick and buy nothing. The lobe copies get it too: they
+// are the same anchor and must answer a click the same way.
+ANCHORS.forEach(a => {
+  [anchorMarkers[a.id], anchorLobeMarkers[a.id]].forEach(m => {
+    if (m && m.bringToFront) m.bringToFront();
+  });
+});
+
 
 // ===================== FOG OF WAR (canvas compositing) =====================
 // Not a polygon with holes. A canvas is filled with fog, then reveals are
