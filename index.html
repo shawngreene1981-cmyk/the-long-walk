@@ -1741,7 +1741,7 @@ const PAUSES = [{"id":"mazama","label":"The Mazama eruption","from":7758,"to":76
 // NOT CARRIED: The file’s third column. Its variable line calls it "Sea level 2S error (m)"; the file’s own description calls columns A-C "fully-propagated chronological uncertainties"; and the values rise monotonically with age from 0.07 to 3.67, which is what a chronological uncertainty in kyr does. One label is wrong and this pass cannot say which, so the number is not put on the page.
 // Built by geowork/m1/build_sea.py. 791 points, 153,004 to 69 years ago.
 const SEA_SRC = {"source": "Grant, K.M., Rohling, E.J., Bar-Matthews, M., Ayalon, A., Medina-Elizalde, M., Bronk Ramsey, C., Satow, C. & Roberts, A.P. (2012). Rapid coupling between ice volume and polar temperature over the past 150,000 years. Nature 491:744-747. doi:10.1038/nature11593", "from": "NOAA/WDS Paleoclimatology study 13685, file grant2012rsl.txt: Grant, K.M. et al. (2013-01-28), Red Sea 150KYr Relative Sea Level Reconstruction. https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/grant2012/grant2012rsl.txt, accessed 2026-11-30.", "column": "Sea level smoothed with a 1 kyr moving Gaussian filter, the file’s fifth column. The unsmoothed column is carried alongside as the third number in each point so the choice can be reversed without another download.", "points": 791, "oldest": 153004, "longestGap": 5635};
-const LOBE_EAST = 240, LOBE_FROM = -140;
+const LOBE_EAST = 260, LOBE_FROM = -140;
 // The width of one world in screen pixels at the current zoom. Everything that draws
 // a lobe copy shifts by this.
 function lobeW(m){ const b = m.getPixelWorldBounds(); return b ? b.getSize().x : 0; }
@@ -1998,10 +1998,11 @@ const map = window.__tlwMap = L.map('map', {
   // The world must NOT repeat horizontally. With repeats on, the fog polygon
   // covers one copy and every neighbouring copy renders fully unmasked — which
   // is exactly why a second, uncovered North America was appearing.
-  // THE EASTERN LOBE, founder-ruled 2026-12-01: the world runs to 240 degrees east,
-  // which is the same ground as -180 to -160 W drawn a second time, so the Pacific
+  // THE EASTERN LOBE, founder-ruled 2026-12-01 and carried east on 2026-12-10:
+  // the world runs to 260 degrees east,
+  // which is the same ground as -180 to -100 W drawn a second time, so the Pacific
   // is one ocean and its anchors can be centred. Ten of twelve could not be before.
-  maxBounds: [[-84,-179], [84,240]], maxBoundsViscosity: 1.0
+  maxBounds: [[-84,-179], [84,260]], maxBoundsViscosity: 1.0
 }).setView([10, 0], 2);
 // DEFAULT CAMERA STATE — deliberately the dumbest thing that works.
 // The map used to open at zoom 3 centred on [20,25], which is a framing choice:
@@ -2135,13 +2136,13 @@ if(RELIEF){
     maxZoom:8, minZoom:2, maxNativeZoom:5, keepBuffer:4,
     // noWrap OFF so Leaflet wraps x itself and serves the lobe from the tiles already
     // on disk; bounds, not noWrap, is what stops the world repeating for ever.
-    noWrap: false, bounds: [[-84,-179],[84,240]], seaFrom: SEA_FROM.relief
+    noWrap: false, bounds: [[-84,-179],[84,260]], seaFrom: SEA_FROM.relief
   }).addTo(map);
 } else {
 tileLayerFor('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom:8, minZoom:2,
-  noWrap: false, bounds: [[-84,-179],[84,240]], seaFrom: SEA_FROM.osm, cssFilter: OSM_FILTER
+  noWrap: false, bounds: [[-84,-179],[84,260]], seaFrom: SEA_FROM.osm, cssFilter: OSM_FILTER
 }).addTo(map);
 }
 
@@ -2593,7 +2594,7 @@ function loadCoasts(){
       FLOOD.tileSet = new Set();
       Object.keys(manifest.tiles).forEach(z => manifest.tiles[z].forEach(xy => FLOOD.tileSet.add(z + '/' + xy)));
       if(!FLOOD.layer) FLOOD.layer = new FloodLayer({pane:'shelfPane', tileSize:256, minZoom:2, maxZoom:8, maxNativeZoom:5,
-        noWrap:false, bounds:[[-85, -180], [85, 240]], updateWhenZooming:false, keepBuffer:2, className:'flood-layer'});
+        noWrap:false, bounds:[[-85, -180], [85, 260]], updateWhenZooming:false, keepBuffer:2, className:'flood-layer'});
       // The fill lives under the overlay canvas, so it is found by the click, not hit by it. A
       // click that no route, marker or ice sheet took, landing on ground drawn as exposed shelf,
       // opens that place's popup: a named shelf's by box, a generic one elsewhere.
@@ -10139,7 +10140,7 @@ window.__moment = (function(){
     const se = m.project(b.getSouthEast(), z);
     // THE LOBE COPY IS THE REACHABLE ONE. An anchor west of LOBE_FROM is drawn twice,
     // at its own longitude and at that plus 360, and only the eastern copy sits
-    // inside a bound that runs to 240. Clamping the raw longitude would aim the
+    // inside a bound that runs to 260. Clamping the raw longitude would aim the
     // flight at the copy a reader cannot be shown.
     const p = m.project([lat, lobeLon(lon)], z);
     const loX = nw.x + size.x, hiX = se.x - size.x;
