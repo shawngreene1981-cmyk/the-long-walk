@@ -3844,20 +3844,35 @@ function render(sliderVal){
 
   // Researched anchors — each appears at its own earliest dated evidence
   ANCHORS.forEach(a=>{
-    const m = anchorMarkers[a.id];
     let on = a.leader ? layerState.leaders : layerState.anchors;
     if(a.appear > SAPIENS_FLOOR && !layerState.presapiens) on = false;
     if(a.appear < TIMELINE_END) on = false;   // post-cutoff: outside this map's story
     const shown = on && yearsAgo <= a.appear;
-    m.setRadius(shown ? (a.leader?7:5.5) : 0);
-    if(!shown){
-      m.setStyle({fillOpacity:0, opacity:0});
-      m._fadeQ = null;                       // so it is repainted when it next appears
-      return;
-    }
-    // Shown means it exists at this date. How BRIGHT it is means how long ago that
-    // was, on the slider — and nothing else. See FADE above.
-    applyFade(m, fadeAt(sliderVal, ANCHOR_SLIDER[a.id]));
+    // THE COPY IS PAINTED WITH THE ORIGINAL, BY THE SAME CODE. Founder-ruled
+    // 2026-12-10. The lobe copy has existed since 2026-12-01 and was never given a
+    // radius or an opacity, so it never appeared: a shapeMarker paints nothing
+    // until someone sets them. A live frame centred on Ra‘iatea to 0.00 degrees
+    // came back as open water, and x1b holds it.
+    //
+    // The decisions above are made ONCE, for the anchor. The body below runs over
+    // every mark that stands for it, so the copy cannot disagree with the original
+    // about its layer, its date, its size or its brightness -- there is no second
+    // opinion for them to differ by. The copy is still not in anchorMarkers: one
+    // id, one entry, two marks on the glass.
+    const marks = anchorLobeMarkers[a.id]
+                ? [anchorMarkers[a.id], anchorLobeMarkers[a.id]]
+                : [anchorMarkers[a.id]];
+    marks.forEach(m=>{
+      m.setRadius(shown ? (a.leader?7:5.5) : 0);
+      if(!shown){
+        m.setStyle({fillOpacity:0, opacity:0});
+        m._fadeQ = null;                     // so it is repainted when it next appears
+        return;
+      }
+      // Shown means it exists at this date. How BRIGHT it is means how long ago that
+      // was, on the slider — and nothing else. See FADE above.
+      applyFade(m, fadeAt(sliderVal, ANCHOR_SLIDER[a.id]));
+    });
   });
 
   // African corridors — humid-gated ones follow the Green Sahara field; a link not drawn leaves the map
