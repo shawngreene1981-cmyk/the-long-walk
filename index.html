@@ -6703,6 +6703,14 @@ if(BORDERS_ON){
 // because a sampling footprint and an island are not the same claim and nothing else on screen
 // distinguishes them.
 let GEN = null, genState = 'idle';
+// ---- ONE WORLD EAST. Leaflet draws a vector once, at its own projected x, so the lobe's
+// second pass -- which every hand-drawn canvas layer here does explicitly -- has no
+// equivalent for a polygon. The copy is in the geometry: the same rings at lon + 360.
+// Recurses because the three shapes nest to three different depths (a multipolygon, a
+// flat ring list, a path) and one function for all three cannot drift from itself.
+function genShift(x){
+  return (typeof x[0] === 'number') ? [x[0], x[1] + 360] : x.map(genShift);
+}
 const genPane = map.createPane('genPane');
 genPane.style.zIndex = '368';
 genPane.style.pointerEvents = 'none';
@@ -6724,10 +6732,15 @@ const genObjs = [];
           + ev.shapeMeans + '</strong></p>'
           + '<p class="pop-note">' + ev.note + '</p>';
         const rings = (ev.polys || []).map(poly => poly.map(r2 => r2.map(p => [p[0], p[1]])));
-        const poly = L.polygon(rings, {pane:'genPane', color:ev.colour, weight:0.8, opacity:0,
-                                       fillColor:ev.colour, fillOpacity:0, interactive:true});
+        // ONE options object, world and lobe, as on natPane.
+        const genOpts = {pane:'genPane', color:ev.colour, weight:0.8, opacity:0,
+                         fillColor:ev.colour, fillOpacity:0, interactive:true};
+        const poly = L.polygon(rings, genOpts);
         poly.bindPopup(head).addTo(map);
-        genObjs.push({ev: ev, poly: poly});
+        const genLobe = L.polygon(genShift(rings),
+                                  Object.assign({}, genOpts, {interactive:false}));
+        genLobe.addTo(map);
+        genObjs.push({ev: ev, poly: poly, lobe: genLobe});
       });
       render(+scrub.value);
     })
@@ -6745,7 +6758,9 @@ window.__geneticsFrame = function(yearsAgo){
       if(yearsAgo < ev.to && ev.fade) a *= (ev.to - yearsAgo >= ev.fade) ? 0 : 1 - (ev.to - yearsAgo) / ev.fade;
     }
     a = Math.max(0, Math.min(0.34, a));
-    o.poly.setStyle({fillOpacity: a, opacity: a > 0.02 ? a * 0.9 : 0, weight: a > 0.02 ? 0.8 : 0});
+    const gst = {fillOpacity: a, opacity: a > 0.02 ? a * 0.9 : 0, weight: a > 0.02 ? 0.8 : 0};
+    o.poly.setStyle(gst);
+    if(o.lobe) o.lobe.setStyle(gst);
   });
 };
 
@@ -6760,6 +6775,14 @@ let NAT = {ceded: null, removal: null, today: null};
 const natPane = map.createPane('natPane');
 natPane.style.zIndex = '366';
 natPane.style.pointerEvents = 'none';
+// ---- ONE WORLD EAST. Leaflet draws a vector once, at its own projected x, so the lobe's
+// second pass -- which every hand-drawn canvas layer here does explicitly -- has no
+// equivalent for a polygon. The copy is in the geometry: the same rings at lon + 360.
+// Recurses because the three shapes nest to three different depths (a multipolygon, a
+// flat ring list, a path) and one function for all three cannot drift from itself.
+function natShift(x){
+  return (typeof x[0] === 'number') ? [x[0], x[1] + 360] : x.map(natShift);
+}
 const natCeded = [], natRoutes = [], natToday = [];
 const NAT_CEDED_COL = '#701d5a', NAT_TODAY_COL = '#cdd18a', NAT_A = 0.55;
 const YA_OF = y => 2026 - y;                       // this map's convention, stated once
@@ -6795,22 +6818,35 @@ Promise.all([
     // over it twice and took p[0], p[1] of each RING -- the first two points -- which left 71
     // polygons drawing a few hundred stray outline pixels and no fill at all. Measured on the
     // pane's own canvas: 437 non-transparent pixels out of 911,232. Do not "tidy" this into a map.
-    const poly = L.polygon(c.polys,
-                           {pane:'natPane', color:NAT_CEDED_COL, weight:0.9, opacity:0,
-                            fillColor:NAT_CEDED_COL, fillOpacity:0, interactive:true});
+    // ONE options object, used for the world and for the lobe, so the treatment --
+    // a FILLED polygon -- cannot drift between them. interactive:true is DEAD here:
+    // natPane is pointer-events:none, so no cession has ever answered a pointer and the
+    // tooltip a reader gets over one belongs to the borders layer underneath. Founder
+    // ruling 2026-12-11 (Q10): the cessions stay silent and clicking is ruled separately,
+    // so this is marked and not changed.
+    const cedOpts = {pane:'natPane', color:NAT_CEDED_COL, weight:0.9, opacity:0,
+                     fillColor:NAT_CEDED_COL, fillOpacity:0, interactive:true};
+    const poly = L.polygon(c.polys, cedOpts);
     poly.bindTooltip(c.nations.join(', ') + ' \u2014 ceded ' + y0 + ' (Royce ' + c.royce + ')', {sticky:true});
     poly.bindPopup(body).addTo(map);
-    natCeded.push({ya: YA_OF(y0), poly: poly});
+    const cedLobe = L.polygon(natShift(c.polys),
+                              Object.assign({}, cedOpts, {interactive:false}));
+    cedLobe.addTo(map);
+    natCeded.push({ya: YA_OF(y0), poly: poly, lobe: cedLobe});
   });
 
   // ---- REMOVAL. The forced-route grammar, and the two routes that are not removals.
   if(rem) (rem.routes || []).forEach(rt => {
     const roundup = /Roundup|Disbandment/i.test(rt.route);
     (rt.paths || []).forEach(path => {
-      const line = L.polyline(path, {pane:'natPane', color:'#000000',
-                                     weight: roundup ? 1.6 : 2.4, opacity:0,
-                                     dashArray: roundup ? '1,5' : '2,7', lineCap:'butt',
-                                     interactive:true});
+      // ONE options object again. The treatment here is the FORCED-ROUTE grammar --
+      // black, dotted, no arrowhead, two weights and two dash patterns -- and the lobe
+      // copy has to carry the dashes, not merely the colour.
+      const remOpts = {pane:'natPane', color:'#000000',
+                       weight: roundup ? 1.6 : 2.4, opacity:0,
+                       dashArray: roundup ? '1,5' : '2,7', lineCap:'butt',
+                       interactive:true};
+      const line = L.polyline(path, remOpts);
       line.bindTooltip(rt.route + (roundup ? ' \u2014 not a removal route' : ' \u2014 coerced transit'), {sticky:true});
       line.bindPopup('<p class="pop-title">' + natEsc(rt.route) + '</p>'
         + '<p class="pop-age">The Cherokee removal, 1838\u201339' + (rt.states.length ? ' &middot; ' + natEsc(rt.states.join(', ')) : '') + '</p>'
@@ -6824,7 +6860,10 @@ Promise.all([
         + '<strong>Cherokee</strong> removal. The Choctaw, Muscogee, Chickasaw and Seminole removals have no '
         + 'equivalent mapped route, and this map does not draw a line it has no source for.</p>');
       line.addTo(map);
-      natRoutes.push({ya: YA_OF(roundup ? 1838 : 1839), line: line});
+      const remLobe = L.polyline(natShift(path),
+                                 Object.assign({}, remOpts, {interactive:false}));
+      remLobe.addTo(map);
+      natRoutes.push({ya: YA_OF(roundup ? 1838 : 1839), line: line, lobe: remLobe});
     });
   });
 
@@ -6836,9 +6875,11 @@ Promise.all([
     // reads ring 0 as the outline and every other ring as a HOLE in it -- the Qualla Boundary's
     // 33 separate parcels would become one parcel with 32 holes punched through it. Each ring is
     // therefore wrapped as its own polygon.
-    const poly = L.polygon(ar.polys.map(r => [r]),
-                           {pane:'natPane', color:NAT_TODAY_COL, weight:2.0, opacity:0,
-                            dashArray:'4,3', fill:false, interactive:true});
+    // ONE options object. The treatment is an UNFILLED DASHED OUTLINE: fill:false is
+    // as load-bearing as the colour, because a filled copy would read as ceded ground.
+    const todOpts = {pane:'natPane', color:NAT_TODAY_COL, weight:2.0, opacity:0,
+                     dashArray:'4,3', fill:false, interactive:true};
+    const poly = L.polygon(ar.polys.map(r => [r]), todOpts);
     poly.bindTooltip(ar.label + ' \u2014 present-day (Census TIGER 2025)', {sticky:true});
     poly.bindPopup('<p class="pop-title">' + natEsc(ar.label) + '</p>'
       + '<p class="pop-age">' + natEsc(ar.nations.join(', ')) + ' &middot; present-day (Census TIGER 2025)</p>'
@@ -6853,7 +6894,10 @@ Promise.all([
       + '. <strong>These are 2025 boundaries and this timeline stops in 1999</strong>, so they are '
       + 'twenty-six years ahead of the map&rsquo;s last date.</p>');
     poly.addTo(map);
-    natToday.push({ya: YA_OF(1900), poly: poly});
+    const todLobe = L.polygon(natShift(ar.polys.map(r => [r])),
+                              Object.assign({}, todOpts, {interactive:false}));
+    todLobe.addTo(map);
+    natToday.push({ya: YA_OF(1900), poly: poly, lobe: todLobe});
   });
 
   render(+scrub.value);
@@ -6869,14 +6913,19 @@ window.__nationsFrame = function(yearsAgo){
       a = NAT_A * 0.62;
       if(yearsAgo > o.ya - 6) a = NAT_A;             // bright in its own few years, then settles
     }
-    o.poly.setStyle({fillOpacity:a, opacity: a > 0.02 ? 0.85 : 0, weight: a > 0.02 ? 0.9 : 0});
+    const st = {fillOpacity:a, opacity: a > 0.02 ? 0.85 : 0, weight: a > 0.02 ? 0.9 : 0};
+    o.poly.setStyle(st);
+    if(o.lobe) o.lobe.setStyle(st);
   });
   natRoutes.forEach(function(o){
     const show = on && yearsAgo <= o.ya;
     o.line.setStyle({opacity: show ? 0.9 : 0});
+    if(o.lobe) o.lobe.setStyle({opacity: show ? 0.9 : 0});
   });
   natToday.forEach(function(o){
-    o.poly.setStyle({opacity: (on && yearsAgo <= o.ya) ? 0.95 : 0});
+    const oa = (on && yearsAgo <= o.ya) ? 0.95 : 0;
+    o.poly.setStyle({opacity: oa});
+    if(o.lobe) o.lobe.setStyle({opacity: oa});
   });
 };
 
